@@ -33,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ backgroundColor, textColor }) => {
       className={`padding-x py-2 absolute z-10 w-full shadow-lg backdrop-blur-sm ${backgroundColor}`}
     >
       <div className="max-w-3/4 mx-auto px-4 py-8">
-        <nav className="flex justify-between items-center">
+        <nav className="flex justify-between items-center text-white">
           <Link href="/" className={`text-3xl font-extrabold ${textColor}`}>
             <Image src={logo} alt="Logo" width={150} />
           </Link>
@@ -50,10 +50,10 @@ const Navbar: React.FC<NavbarProps> = ({ backgroundColor, textColor }) => {
                       <ExpandMoreIcon className="ml-1" />
                     </button>
                     {activeDropdown === item.label && (
-                      <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-md overflow-hidden z-20">
+                      <div className="absolute left-0 mt-2 w-48 bg-green-950 shadow-lg rounded-md overflow-hidden z-20">
                         <Link
                           href={item.href}
-                          className={`block px-4 py-2 text-sm ${textColor} hover:bg-gray-100`}
+                          className={`block px-4 py-2 text-sm text-white hover:bg-gray-700`}
                         >
                           View Categories
                         </Link>
@@ -61,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({ backgroundColor, textColor }) => {
                           <Link
                             key={subItem.label}
                             href={subItem.href}
-                            className={`block px-4 py-2 text-sm ${textColor} hover:bg-gray-100`}
+                            className={`block px-4 py-2 text-sm text-white hover:bg-gray-700`}
                           >
                             {subItem.label}
                           </Link>
@@ -104,11 +104,11 @@ const Navbar: React.FC<NavbarProps> = ({ backgroundColor, textColor }) => {
                     <ExpandMoreIcon className="ml-1" />
                   </button>
                   {activeDropdown === item.label && (
-                    <ul className="mt-2 space-y-2">
+                    <ul className="mt-2 space-y-2 bg-black">
                       <li>
                         <Link
                           href={item.href}
-                          className={`block font-itim leading-normal text-sm hover:text-green-500 transition-colors duration-200 ${textColor}`}
+                          className={`block font-itim leading-normal text-sm text-white hover:bg-gray-700 transition-colors duration-200`}
                         >
                           View Categories
                         </Link>
@@ -117,7 +117,7 @@ const Navbar: React.FC<NavbarProps> = ({ backgroundColor, textColor }) => {
                         <li key={subItem.label}>
                           <Link
                             href={subItem.href}
-                            className={`block font-itim leading-normal text-sm hover:text-green-500 transition-colors duration-200 ${textColor}`}
+                            className={`block font-itim leading-normal text-sm text-white hover:bg-gray-700 transition-colors duration-200`}
                           >
                             {subItem.label}
                           </Link>

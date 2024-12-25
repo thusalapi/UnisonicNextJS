@@ -23,13 +23,18 @@ const services = [
     description:
       "We optimize your living or working areas for maximum functionality and aesthetic appeal.",
   },
-  {
-    icon: FaTools,
-    title: "Furniture Restoration",
-    description:
-      "Breathe new life into your cherished pieces with our professional restoration services.",
-  },
 ];
+
+const getStepDescription = (step: string) => {
+  const descriptions = {
+    Consultation:
+      "We discuss your needs, preferences, and project requirements",
+    Design: "Our team creates detailed designs based on your vision",
+    Creation: "Expert craftsmen bring your furniture to life",
+    Delivery: "Your custom pieces are carefully delivered and installed",
+  };
+  return descriptions[step as keyof typeof descriptions];
+};
 
 const ServicesPage = () => {
   return (
@@ -40,33 +45,62 @@ const ServicesPage = () => {
           Our Services
         </h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service, index) => (
-            <div key={index} className="bg-gray-100 p-6 rounded-lg shadow-md">
-              <service.icon className="text-4xl text-green-600 mb-4" />
-              <h2 className="text-2xl font-semibold text-gray-700 mb-2">
-                {service.title}
-              </h2>
-              <p className="text-gray-600">{service.description}</p>
-            </div>
-          ))}
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex flex-col items-center text-center"
+              >
+                <div className="bg-green-100 p-4 rounded-full mb-6">
+                  <service.icon className="text-5xl text-green-600" />
+                </div>
+                <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+                  {service.title}
+                </h2>
+                <p className="text-gray-600 leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-24">
-          <h2 className="text-3xl font-semibold text-gray-800 mb-12 text-center">
+          <h2 className="text-4xl font-bold text-gray-800 mb-16 text-center">
             Our Process
           </h2>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-            {["Consultation", "Design", "Creation", "Delivery"].map(
-              (step, index) => (
-                <div key={index} className="flex items-center mb-4 md:mb-0">
-                  <div className="bg-green-600 text-white rounded-full w-16 h-16 flex items-center justify-center mr-3">
-                    {index + 1}
+          <div className="relative max-w-7xl mx-auto px-8">
+            {/* Horizontal line */}
+            <div className="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-green-400 to-green-600"></div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {["Consultation", "Design", "Creation", "Delivery"].map(
+                (step, index) => (
+                  <div
+                    key={index}
+                    className="relative flex flex-col items-center"
+                  >
+                    {/* Timeline point */}
+                    <div className="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-full w-16 h-16 flex items-center justify-center z-10 mb-8 shadow-lg">
+                      <span className="text-xl font-bold">{index + 1}</span>
+                    </div>
+
+                    {/* Content */}
+                    <div className="w-full">
+                      <div className="p-6 bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 min-h-[180px] transform hover:scale-105 border border-gray-100">
+                        <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">
+                          {step}
+                        </h3>
+                        <p className="text-gray-600 text-sm leading-relaxed text-center">
+                          {getStepDescription(step)}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-gray-700 font-medium">{step}</span>
-                </div>
-              )
-            )}
+                )
+              )}
+            </div>
           </div>
         </div>
 

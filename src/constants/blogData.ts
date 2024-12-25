@@ -6,6 +6,7 @@ export interface BlogPost {
   author: string;
   date: string;
   imageUrl: string;
+  category: string;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -31,7 +32,8 @@ Unisonic's commitment to sustainability goes beyond materials; their innovative 
 As we stand at the cusp of a more conscientious era, the decision to invest in an eco-friendly customized pantry cupboard becomes not just a choice but a statement. Unisonic empowers you to curate a kitchen space that reflects your style, caters to your needs, and champions the cause of sustainability. So, as you embark on this journey to transform your kitchen, ask yourself: Can your pantry cupboard be more than just storage? Can it be a testament to your commitment to a greener tomorrow?`,
     author: "Thusala Piyarisi",
     date: "2024-09-15",
-    imageUrl: "/api/placeholder/800/400",
+    imageUrl: "/images/pantry2.png",
+    category: "Design",
   },
   {
     id: 2,
@@ -51,6 +53,7 @@ As we stand at the cusp of a more conscientious era, the decision to invest in a
     author: "Alex Green",
     date: "2024-09-18",
     imageUrl: "/api/placeholder/800/400",
+    category: "Design",
   },
   {
     id: 3,
@@ -72,5 +75,6 @@ As we stand at the cusp of a more conscientious era, the decision to invest in a
     author: "Dr. Sarah Johnson",
     date: "2024-09-20",
     imageUrl: "/api/placeholder/800/400",
+    category: "Tips",
   },
 ];
