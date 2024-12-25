@@ -2,7 +2,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import React from "react";
-import { FaCouch, FaPencilRuler, FaHome, FaTools } from "react-icons/fa";
+import { FaCouch, FaPencilRuler, FaHome } from "react-icons/fa";
 
 const services = [
   {
