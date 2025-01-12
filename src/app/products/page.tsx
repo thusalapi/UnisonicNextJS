@@ -8,79 +8,54 @@ import img2 from "../../assets/images/img2.png";
 import img3 from "../../assets/images/img20.png";
 import img4 from "../../assets/images/img21.png";
 
+import livingImg1 from "@/assets/images/living/live1.png";
+import officeImg1 from "@/assets/images/office/1.png";
+import childrenImg1 from "@/assets/images/children/children1.png";
+import pantryImg1 from "@/assets/images/pantry/pantry1.png";
+import stairImg1 from "@/assets/images/stair/stair1.png";
+import customImg1 from "@/assets/images/custom/wardobes1.png";
+
+
+
 const categories = [
   {
     name: "Living Room",
     description: "Stylish and comfortable furniture for your living space.",
-    image: img1,
+    image: livingImg1,
   },
   {
     name: "Office",
     description:
       "Functional and ergonomic solutions for your work environment.",
-    image: img3,
+    image: officeImg1,
   },
   {
     name: "Pantry Cupboard",
     description: "Efficient storage solutions for your kitchen and pantry.",
-    image: img1,
+    image: pantryImg1,
   },
   {
     name: "Children",
     description: "Fun and safe furniture designed for kids of all ages.",
-    image: img4,
+    image: childrenImg1,
   },
   {
     name: "Under Staircase Cabinets",
     description: "Clever storage options to maximize space under staircases.",
-    image: img2,
+    image: stairImg1,
   },
   {
     name: "Custom Made",
     description:
       "Bespoke furniture tailored to your specific needs and preferences.",
-    image: img3,
+    image: customImg1,
   },
 ];
 
-const getProductsByCategory = () => {
-  return [
-    {
-      id: 1,
-      name: "Modern Sofa",
-      price: 999,
-      image: img1,
-    },
-    {
-      id: 2,
-      name: "Leather Armchair",
-      price: 599,
-      image: img2,
-    },
-    {
-      id: 3,
-      name: "Coffee Table",
-      price: 299,
-      image: img3,
-    },
-    {
-      id: 4,
-      name: "Bookshelf",
-      price: 399,
-      image: img4,
-    },
-  ];
-};
-
 const CategoryPage = ({ params }: { params: { category: string } }) => {
-  const products = getProductsByCategory();
   const currentCategory = categories.find(
     (cat) => cat.name.toLowerCase() === params.category
   );
-
-  if (!products || products.length === 0) {
-    return <div>No products found for this category.</div>;
-  }
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-200">
