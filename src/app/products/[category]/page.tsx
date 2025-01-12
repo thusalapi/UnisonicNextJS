@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { categories, getProductsByCategory } from "@/constants";
+import { categories } from "@/constants";
+import { getProductsByCategory } from "@/utils/productUtils";
 
 const CategoryPage = ({ params }: { params: { category: string } }) => {
   const products = getProductsByCategory(params.category);

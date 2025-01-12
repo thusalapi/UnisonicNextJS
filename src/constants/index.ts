@@ -53,8 +53,6 @@ import customImg3 from "@/assets/images/custom/wardobes2.png";
 import customImg4 from "@/assets/images/custom/wardobes3.png";
 import customImg5 from "@/assets/images/custom/wardobes4.png";
 
-
-
 export const navLinks = [
   {
     label: "Home",
@@ -103,9 +101,9 @@ export const categories = [
   { name: "Custom Made", slug: "custom-made" },
 ];
 
-export const products = [
+const livingRoomProducts = [
   {
-    id: "1",
+    id: "living-1",
     name: "Modern Sofa",
     price: 999,
     image: img1,
@@ -114,7 +112,7 @@ export const products = [
       "A comfortable and stylish modern sofa perfect for your living room.",
   },
   {
-    id: "2",
+    id: "living-2",
     name: "Leather Armchair",
     price: 599,
     image: img2,
@@ -123,7 +121,7 @@ export const products = [
       "A luxurious leather armchair that adds elegance to any space.",
   },
   {
-    id: "3",
+    id: "living-3",
     name: "Coffee Table",
     price: 299,
     image: img3,
@@ -131,7 +129,7 @@ export const products = [
     description: "A sleek coffee table ideal for your living area.",
   },
   {
-    id: "4",
+    id: "living-4",
     name: "Bookshelf",
     price: 399,
     image: img4,
@@ -140,7 +138,7 @@ export const products = [
       "A spacious bookshelf to organize your books and display items.",
   },
   {
-    id: "6",
+    id: "living-6",
     name: "Recliner Chair",
     price: 499,
     image: img6,
@@ -149,7 +147,7 @@ export const products = [
       "A comfortable recliner chair perfect for relaxing after a long day.",
   },
   {
-    id: "7",
+    id: "living-7",
     name: "TV Stand",
     price: 199,
     image: img7,
@@ -158,7 +156,7 @@ export const products = [
       "A modern TV stand that provides storage and style for your living room.",
   },
   {
-    id: "8",
+    id: "living-8",
     name: "Coffee Table Set",
     price: 399,
     image: img8,
@@ -167,7 +165,7 @@ export const products = [
       "A set of coffee tables that add functionality and style to your living room.",
   },
   {
-    id: "9",
+    id: "living-9",
     name: "Lounge Chair",
     price: 299,
     image: img9,
@@ -176,7 +174,7 @@ export const products = [
       "A stylish lounge chair that adds a touch of elegance to your living room.",
   },
   {
-    id: "10",
+    id: "living-10",
     name: "Ottoman",
     price: 199,
     image: img10,
@@ -185,7 +183,7 @@ export const products = [
       "A versatile ottoman that can be used as a footrest or extra seating.",
   },
   {
-    id: "11",
+    id: "living-11",
     name: "Entertainment Center",
     price: 799,
     image: img11,
@@ -194,7 +192,7 @@ export const products = [
       "A spacious entertainment center to organize your media devices and decor.",
   },
   {
-    id: "12",
+    id: "living-12",
     name: "Accent Chair",
     price: 349,
     image: img12,
@@ -203,7 +201,7 @@ export const products = [
       "A chic accent chair that adds a pop of color and style to your living room.",
   },
   {
-    id: "13",
+    id: "living-13",
     name: "Console Table",
     price: 249,
     image: img13,
@@ -212,7 +210,7 @@ export const products = [
       "A sleek console table that provides additional storage and display space.",
   },
   {
-    id: "14",
+    id: "living-14",
     name: "Loveseat",
     price: 699,
     image: img14,
@@ -221,7 +219,7 @@ export const products = [
       "A cozy loveseat that offers comfortable seating for two.",
   },
   {
-    id: "15",
+    id: "living-15",
     name: "Side Table",
     price: 149,
     image: img15,
@@ -230,7 +228,7 @@ export const products = [
       "A stylish side table that complements your living room decor.",
   },
   {
-    id: "16",
+    id: "living-16",
     name: "Floor Lamp",
     price: 129,
     image: img16,
@@ -239,7 +237,7 @@ export const products = [
       "A modern floor lamp that provides ample lighting for your living room.",
   },
   {
-    id: "17",
+    id: "living-17",
     name: "Wall Art",
     price: 99,
     image: img17,
@@ -247,8 +245,11 @@ export const products = [
     description:
       "A beautiful piece of wall art that adds character to your living room.",
   },
+];
+
+const officeProducts = [
   {
-    id: "18",
+    id: "office-1",
     name: "Office Desk",
     price: 499,
     image: officeImg1,
@@ -257,7 +258,7 @@ export const products = [
       "A spacious office desk with ample storage for your work essentials.",
   },
   {
-    id: "19",
+    id: "office-2",
     name: "Ergonomic Chair",
     price: 299,
     image: officeImg2,
@@ -266,7 +267,7 @@ export const products = [
       "An ergonomic chair designed for comfort and productivity.",
   },
   {
-    id: "20",
+    id: "office-3",
     name: "Filing Cabinet",
     price: 199,
     image: officeImg3,
@@ -275,7 +276,7 @@ export const products = [
       "A sturdy filing cabinet to keep your documents organized.",
   },
   {
-    id: "21",
+    id: "office-4",
     name: "Bookshelf",
     price: 399,
     image: officeImg4,
@@ -284,7 +285,7 @@ export const products = [
       "A spacious bookshelf to organize your books and display items.",
   },
   {
-    id: "22",
+    id: "office-5",
     name: "Conference Table",
     price: 999,
     image: officeImg5,
@@ -293,7 +294,7 @@ export const products = [
       "A large conference table perfect for meetings and collaborations.",
   },
   {
-    id: "23",
+    id: "office-6",
     name: "Office Chair",
     price: 199,
     image: officeImg6,
@@ -302,7 +303,7 @@ export const products = [
       "A comfortable office chair with adjustable height and lumbar support.",
   },
   {
-    id: "24",
+    id: "office-7",
     name: "Desk Lamp",
     price: 49,
     image: officeImg7,
@@ -311,7 +312,7 @@ export const products = [
       "A sleek desk lamp that provides ample lighting for your workspace.",
   },
   {
-    id: "25",
+    id: "office-8",
     name: "Printer Stand",
     price: 149,
     image: officeImg8,
@@ -320,7 +321,7 @@ export const products = [
       "A compact printer stand with storage for paper and supplies.",
   },
   {
-    id: "26",
+    id: "office-9",
     name: "Office Sofa",
     price: 799,
     image: officeImg9,
@@ -329,7 +330,7 @@ export const products = [
       "A stylish office sofa that provides comfortable seating for visitors.",
   },
   {
-    id: "27",
+    id: "office-10",
     name: "Whiteboard",
     price: 99,
     image: officeImg10,
@@ -338,7 +339,7 @@ export const products = [
       "A large whiteboard for brainstorming and presentations.",
   },
   {
-    id: "28",
+    id: "office-11",
     name: "Office Table",
     price: 299,
     image: officeImg11,
@@ -347,7 +348,7 @@ export const products = [
       "A versatile office table that can be used for various purposes.",
   },
   {
-    id: "29",
+    id: "office-12",
     name: "Storage Cabinet",
     price: 399,
     image: officeImg12,
@@ -356,7 +357,7 @@ export const products = [
       "A spacious storage cabinet to keep your office supplies organized.",
   },
   {
-    id: "30",
+    id: "office-13",
     name: "Office Shelves",
     price: 249,
     image: officeImg13,
@@ -365,7 +366,7 @@ export const products = [
       "A set of office shelves to display your books and decor.",
   },
   {
-    id: "31",
+    id: "office-14",
     name: "Office Couch",
     price: 699,
     image: officeImg14,
@@ -374,7 +375,7 @@ export const products = [
       "A comfortable office couch for relaxation and informal meetings.",
   },
   {
-    id: "32",
+    id: "office-15",
     name: "Office Divider",
     price: 199,
     image: officeImg15,
@@ -383,7 +384,7 @@ export const products = [
       "A stylish office divider to create separate workspaces.",
   },
   {
-    id: "33",
+    id: "office-16",
     name: "Office Rug",
     price: 129,
     image: officeImg16,
@@ -392,7 +393,7 @@ export const products = [
       "A modern office rug that adds a touch of elegance to your workspace.",
   },
   {
-    id: "35",
+    id: "office-18",
     name: "Office Clock",
     price: 79,
     image: officeImg18,
@@ -401,7 +402,7 @@ export const products = [
       "A stylish office clock that keeps you on schedule.",
   },
   {
-    id: "36",
+    id: "office-19",
     name: "Office Art",
     price: 99,
     image: officeImg19,
@@ -410,7 +411,7 @@ export const products = [
       "A piece of office art that adds character to your workspace.",
   },
   {
-    id: "37",
+    id: "office-20",
     name: "Office Organizer",
     price: 59,
     image: officeImg20,
@@ -418,141 +419,151 @@ export const products = [
     description:
       "An office organizer to keep your desk clutter-free.",
   },
+];
+
+const childrenProducts = [
   {
-    id: "38",
+    id: "children-1",
     name: "Study Desk",
     price: 59,
     image: childrenImg1,
     category: "children",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A study desk designed for children to keep their study materials organized.",
   },
   {
-    id: "39",
+    id: "children-2",
     name: "Study Mini",
     price: 59,
     image: childrenImg2,
     category: "children",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A compact study desk for children with ample storage for books and supplies.",
   },
+];
+
+const pantryCupboardProducts = [
   {
-    id: "40",
+    id: "pantry-1",
     name: "Pantry Cupboard",
     price: 59,
     image: pantryImg1,
     category: "pantry-cupboard",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A spacious pantry cupboard to keep your kitchen organized.",
   },
   {
-    id: "41",
+    id: "pantry-2",
     name: "Pantry Cupboard",
     price: 59,
     image: pantryImg2,
     category: "pantry-cupboard",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A stylish pantry cupboard with ample storage for kitchen essentials.",
   },
   {
-    id: "42",
+    id: "pantry-3",
     name: "Pantry Cupboard",
     price: 59,
     image: pantryImg3,
     category: "pantry-cupboard",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A modern pantry cupboard to keep your kitchen clutter-free.",
   },
   {
-    id: "43",
+    id: "pantry-4",
     name: "Pantry Cupboard",
     price: 59,
     image: pantryImg4,
     category: "pantry-cupboard",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A versatile pantry cupboard with adjustable shelves for storage.",
   },
+];
+
+const underStaircaseCabinetsProducts = [
   {
-    id: "44",
+    id: "stair-1",
     name: "Under Staircase Cabinet",
     price: 59,
     image: stairImg1,
     category: "under-stairbase-cabinets",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A custom-made cabinet to utilize the space under your staircase.",
   },
   {
-    id: "45",
+    id: "stair-2",
     name: "Under Staircase Cabinet",
     price: 59,
     image: stairImg2,
     category: "under-stairbase-cabinets",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A stylish cabinet designed to fit under your staircase.",
   },
   {
-    id: "46",
+    id: "stair-3",
     name: "Under Staircase Cabinet",
     price: 59,
     image: stairImg3,
     category: "under-stairbase-cabinets",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A functional cabinet to maximize storage space under your staircase.",
   },
+];
+
+const customMadeProducts = [
   {
-    id: "47",
+    id: "custom-1",
     name: "Shoe Rack",
     price: 59,
     image: customImg1,
     category: "custom-made",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A custom-made shoe rack to keep your footwear organized.",
   },
   {
-    id: "48",
+    id: "custom-2",
     name: "Wardrobe",
     price: 59,
     image: customImg2,
     category: "custom-made",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A spacious custom-made wardrobe for your clothing and accessories.",
   },
   {
-    id: "48",
+    id: "custom-3",
     name: "Wardrobe",
     price: 59,
     image: customImg3,
     category: "custom-made",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A stylish custom-made wardrobe with ample storage space.",
   },
   {
-    id: "48",
+    id: "custom-4",
     name: "Wardrobe",
     price: 59,
     image: customImg4,
     category: "custom-made",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A modern custom-made wardrobe to keep your clothes organized.",
   },
   {
-    id: "48",
+    id: "custom-5",
     name: "Wardrobe",
     price: 59,
     image: customImg5,
     category: "custom-made",
     description:
-      "An office organizer to keep your desk clutter-free.",
+      "A versatile custom-made wardrobe with adjustable shelves.",
   },
 ];
 
-export const getProductsByCategory = (category: string) => {
-  if (category === "all") {
-    return products;
-  }
-  return products.filter((product) => product.category === category);
-};
-
-export const getProductById = (id: string) => {
-  return products.find((p) => p.id.toLowerCase() === id.toLowerCase());
-};
+export const products = [
+  ...livingRoomProducts,
+  ...officeProducts,
+  ...childrenProducts,
+  ...pantryCupboardProducts,
+  ...underStaircaseCabinetsProducts,
+  ...customMadeProducts,
+];
