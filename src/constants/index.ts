@@ -1,7 +1,59 @@
-import img1 from "@/assets/images/img3.png";
-import img2 from "@/assets/images/img2.png";
-import img3 from "@/assets/images/img20.png";
-import img4 from "@/assets/images/img21.png";
+import img1 from "@/assets/images/living/live1.png";
+import img2 from "@/assets/images/living/live2.png";
+import img3 from "@/assets/images/living/live3.png";
+import img4 from "@/assets/images/living/live4.png";
+import img6 from "@/assets/images/living/live6.png";
+import img7 from "@/assets/images/living/live7.png";
+import img8 from "@/assets/images/living/live8.png";
+import img9 from "@/assets/images/living/live9.png";
+import img10 from "@/assets/images/living/live10.png";
+import img11 from "@/assets/images/living/live11.png";
+import img12 from "@/assets/images/living/live12.png";
+import img13 from "@/assets/images/living/live13.png";
+import img14 from "@/assets/images/living/live14.png";
+import img15 from "@/assets/images/living/live15.png";
+import img16 from "@/assets/images/living/live16.png";
+import img17 from "@/assets/images/living/live17.png";
+
+import officeImg1 from "@/assets/images/office/1.png";
+import officeImg2 from "@/assets/images/office/2.png";
+import officeImg3 from "@/assets/images/office/3.png";
+import officeImg4 from "@/assets/images/office/4.png";
+import officeImg5 from "@/assets/images/office/5.png";
+import officeImg6 from "@/assets/images/office/6.png";
+import officeImg7 from "@/assets/images/office/7.png";
+import officeImg8 from "@/assets/images/office/8.png";
+import officeImg9 from "@/assets/images/office/9.png";
+import officeImg10 from "@/assets/images/office/10.png";
+import officeImg11 from "@/assets/images/office/11.png";
+import officeImg12 from "@/assets/images/office/12.png";
+import officeImg13 from "@/assets/images/office/13.png";
+import officeImg14 from "@/assets/images/office/14.png";
+import officeImg15 from "@/assets/images/office/15.png";
+import officeImg16 from "@/assets/images/office/16.png";
+import officeImg18 from "@/assets/images/office/18.png";
+import officeImg19 from "@/assets/images/office/19.png";
+import officeImg20 from "@/assets/images/office/20.png";
+
+import childrenImg1 from "@/assets/images/children/children1.png";
+import childrenImg2 from "@/assets/images/children/children2.png";
+
+import pantryImg1 from "@/assets/images/pantry/pantry1.png";
+import pantryImg2 from "@/assets/images/pantry/pantry2.png";
+import pantryImg3 from "@/assets/images/pantry/pantry3.png";
+import pantryImg4 from "@/assets/images/pantry/pantry4.png";
+
+import stairImg1 from "@/assets/images/stair/stair1.png";
+import stairImg2 from "@/assets/images/stair/stair2.png";
+import stairImg3 from "@/assets/images/stair/stair3.png";
+
+import customImg1 from "@/assets/images/custom/shoes1.png";
+import customImg2 from "@/assets/images/custom/wardobes1.png";
+import customImg3 from "@/assets/images/custom/wardobes2.png";
+import customImg4 from "@/assets/images/custom/wardobes3.png";
+import customImg5 from "@/assets/images/custom/wardobes4.png";
+
+
 
 export const navLinks = [
   {
@@ -35,10 +87,6 @@ export const navLinks = [
     label: "Blogs",
     href: "/blogs",
   },
-  // {
-  //   label: "Projects",
-  //   href: "/projects",
-  // },
   {
     label: "Contact",
     href: "/contact",
@@ -79,17 +127,422 @@ export const products = [
     name: "Coffee Table",
     price: 299,
     image: img3,
-    category: "office",
-    description: "A sleek coffee table ideal for your office or living area.",
+    category: "living-room",
+    description: "A sleek coffee table ideal for your living area.",
   },
   {
     id: "4",
     name: "Bookshelf",
     price: 399,
     image: img4,
+    category: "living-room",
+    description:
+      "A spacious bookshelf to organize your books and display items.",
+  },
+  {
+    id: "6",
+    name: "Recliner Chair",
+    price: 499,
+    image: img6,
+    category: "living-room",
+    description:
+      "A comfortable recliner chair perfect for relaxing after a long day.",
+  },
+  {
+    id: "7",
+    name: "TV Stand",
+    price: 199,
+    image: img7,
+    category: "living-room",
+    description:
+      "A modern TV stand that provides storage and style for your living room.",
+  },
+  {
+    id: "8",
+    name: "Coffee Table Set",
+    price: 399,
+    image: img8,
+    category: "living-room",
+    description:
+      "A set of coffee tables that add functionality and style to your living room.",
+  },
+  {
+    id: "9",
+    name: "Lounge Chair",
+    price: 299,
+    image: img9,
+    category: "living-room",
+    description:
+      "A stylish lounge chair that adds a touch of elegance to your living room.",
+  },
+  {
+    id: "10",
+    name: "Ottoman",
+    price: 199,
+    image: img10,
+    category: "living-room",
+    description:
+      "A versatile ottoman that can be used as a footrest or extra seating.",
+  },
+  {
+    id: "11",
+    name: "Entertainment Center",
+    price: 799,
+    image: img11,
+    category: "living-room",
+    description:
+      "A spacious entertainment center to organize your media devices and decor.",
+  },
+  {
+    id: "12",
+    name: "Accent Chair",
+    price: 349,
+    image: img12,
+    category: "living-room",
+    description:
+      "A chic accent chair that adds a pop of color and style to your living room.",
+  },
+  {
+    id: "13",
+    name: "Console Table",
+    price: 249,
+    image: img13,
+    category: "living-room",
+    description:
+      "A sleek console table that provides additional storage and display space.",
+  },
+  {
+    id: "14",
+    name: "Loveseat",
+    price: 699,
+    image: img14,
+    category: "living-room",
+    description:
+      "A cozy loveseat that offers comfortable seating for two.",
+  },
+  {
+    id: "15",
+    name: "Side Table",
+    price: 149,
+    image: img15,
+    category: "living-room",
+    description:
+      "A stylish side table that complements your living room decor.",
+  },
+  {
+    id: "16",
+    name: "Floor Lamp",
+    price: 129,
+    image: img16,
+    category: "living-room",
+    description:
+      "A modern floor lamp that provides ample lighting for your living room.",
+  },
+  {
+    id: "17",
+    name: "Wall Art",
+    price: 99,
+    image: img17,
+    category: "living-room",
+    description:
+      "A beautiful piece of wall art that adds character to your living room.",
+  },
+  {
+    id: "18",
+    name: "Office Desk",
+    price: 499,
+    image: officeImg1,
+    category: "office",
+    description:
+      "A spacious office desk with ample storage for your work essentials.",
+  },
+  {
+    id: "19",
+    name: "Ergonomic Chair",
+    price: 299,
+    image: officeImg2,
+    category: "office",
+    description:
+      "An ergonomic chair designed for comfort and productivity.",
+  },
+  {
+    id: "20",
+    name: "Filing Cabinet",
+    price: 199,
+    image: officeImg3,
+    category: "office",
+    description:
+      "A sturdy filing cabinet to keep your documents organized.",
+  },
+  {
+    id: "21",
+    name: "Bookshelf",
+    price: 399,
+    image: officeImg4,
     category: "office",
     description:
       "A spacious bookshelf to organize your books and display items.",
+  },
+  {
+    id: "22",
+    name: "Conference Table",
+    price: 999,
+    image: officeImg5,
+    category: "office",
+    description:
+      "A large conference table perfect for meetings and collaborations.",
+  },
+  {
+    id: "23",
+    name: "Office Chair",
+    price: 199,
+    image: officeImg6,
+    category: "office",
+    description:
+      "A comfortable office chair with adjustable height and lumbar support.",
+  },
+  {
+    id: "24",
+    name: "Desk Lamp",
+    price: 49,
+    image: officeImg7,
+    category: "office",
+    description:
+      "A sleek desk lamp that provides ample lighting for your workspace.",
+  },
+  {
+    id: "25",
+    name: "Printer Stand",
+    price: 149,
+    image: officeImg8,
+    category: "office",
+    description:
+      "A compact printer stand with storage for paper and supplies.",
+  },
+  {
+    id: "26",
+    name: "Office Sofa",
+    price: 799,
+    image: officeImg9,
+    category: "office",
+    description:
+      "A stylish office sofa that provides comfortable seating for visitors.",
+  },
+  {
+    id: "27",
+    name: "Whiteboard",
+    price: 99,
+    image: officeImg10,
+    category: "office",
+    description:
+      "A large whiteboard for brainstorming and presentations.",
+  },
+  {
+    id: "28",
+    name: "Office Table",
+    price: 299,
+    image: officeImg11,
+    category: "office",
+    description:
+      "A versatile office table that can be used for various purposes.",
+  },
+  {
+    id: "29",
+    name: "Storage Cabinet",
+    price: 399,
+    image: officeImg12,
+    category: "office",
+    description:
+      "A spacious storage cabinet to keep your office supplies organized.",
+  },
+  {
+    id: "30",
+    name: "Office Shelves",
+    price: 249,
+    image: officeImg13,
+    category: "office",
+    description:
+      "A set of office shelves to display your books and decor.",
+  },
+  {
+    id: "31",
+    name: "Office Couch",
+    price: 699,
+    image: officeImg14,
+    category: "office",
+    description:
+      "A comfortable office couch for relaxation and informal meetings.",
+  },
+  {
+    id: "32",
+    name: "Office Divider",
+    price: 199,
+    image: officeImg15,
+    category: "office",
+    description:
+      "A stylish office divider to create separate workspaces.",
+  },
+  {
+    id: "33",
+    name: "Office Rug",
+    price: 129,
+    image: officeImg16,
+    category: "office",
+    description:
+      "A modern office rug that adds a touch of elegance to your workspace.",
+  },
+  {
+    id: "35",
+    name: "Office Clock",
+    price: 79,
+    image: officeImg18,
+    category: "office",
+    description:
+      "A stylish office clock that keeps you on schedule.",
+  },
+  {
+    id: "36",
+    name: "Office Art",
+    price: 99,
+    image: officeImg19,
+    category: "office",
+    description:
+      "A piece of office art that adds character to your workspace.",
+  },
+  {
+    id: "37",
+    name: "Office Organizer",
+    price: 59,
+    image: officeImg20,
+    category: "office",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "38",
+    name: "Study Desk",
+    price: 59,
+    image: childrenImg1,
+    category: "children",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "39",
+    name: "Study Mini",
+    price: 59,
+    image: childrenImg2,
+    category: "children",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "40",
+    name: "Pantry Cupboard",
+    price: 59,
+    image: pantryImg1,
+    category: "pantry-cupboard",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "41",
+    name: "Pantry Cupboard",
+    price: 59,
+    image: pantryImg2,
+    category: "pantry-cupboard",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "42",
+    name: "Pantry Cupboard",
+    price: 59,
+    image: pantryImg3,
+    category: "pantry-cupboard",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "43",
+    name: "Pantry Cupboard",
+    price: 59,
+    image: pantryImg4,
+    category: "pantry-cupboard",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "44",
+    name: "Under Staircase Cabinet",
+    price: 59,
+    image: stairImg1,
+    category: "under-stairbase-cabinets",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "45",
+    name: "Under Staircase Cabinet",
+    price: 59,
+    image: stairImg2,
+    category: "under-stairbase-cabinets",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "46",
+    name: "Under Staircase Cabinet",
+    price: 59,
+    image: stairImg3,
+    category: "under-stairbase-cabinets",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "47",
+    name: "Shoe Rack",
+    price: 59,
+    image: customImg1,
+    category: "custom-made",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "48",
+    name: "Wardrobe",
+    price: 59,
+    image: customImg2,
+    category: "custom-made",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "48",
+    name: "Wardrobe",
+    price: 59,
+    image: customImg3,
+    category: "custom-made",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "48",
+    name: "Wardrobe",
+    price: 59,
+    image: customImg4,
+    category: "custom-made",
+    description:
+      "An office organizer to keep your desk clutter-free.",
+  },
+  {
+    id: "48",
+    name: "Wardrobe",
+    price: 59,
+    image: customImg5,
+    category: "custom-made",
+    description:
+      "An office organizer to keep your desk clutter-free.",
   },
 ];
 
