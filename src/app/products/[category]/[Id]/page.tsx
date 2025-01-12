@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getProductById } from "@/constants";
+import { getProductById } from "@/utils/productUtils";
 
 export default function ProductPage({
   params,
