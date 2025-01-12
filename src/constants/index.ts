@@ -14,6 +14,10 @@ import img14 from "@/assets/images/living/live14.png";
 import img15 from "@/assets/images/living/live15.png";
 import img16 from "@/assets/images/living/live16.png";
 import img17 from "@/assets/images/living/live17.png";
+import tv1 from "@/assets/images/living/tv1.png";
+import tv2 from "@/assets/images/living/tv2.png";
+import tv3 from "@/assets/images/living/tv3.png";
+import tv4 from "@/assets/images/living/tv4.png";
 
 import officeImg1 from "@/assets/images/office/1.png";
 import officeImg2 from "@/assets/images/office/2.png";
@@ -104,74 +108,74 @@ export const categories = [
 const livingRoomProducts = [
   {
     id: "living-1",
-    name: "Modern Sofa",
-    price: 999,
+    name: "DC 001-48/3D",
+    price: 59550,
     image: img1,
     category: "living-room",
     description:
-      "A comfortable and stylish modern sofa perfect for your living room.",
+      `48" x 16" x 80" `,
   },
   {
     id: "living-2",
-    name: "Leather Armchair",
-    price: 599,
+    name: "FR-1",
+    price: 19500,
     image: img2,
     category: "living-room",
     description:
-      "A luxurious leather armchair that adds elegance to any space.",
+      `32" X 14" X 48" `,
   },
   {
     id: "living-3",
-    name: "Coffee Table",
-    price: 299,
+    name: "DRS 002",
+    price: 16350,
     image: img3,
     category: "living-room",
-    description: "A sleek coffee table ideal for your living area.",
+    description: `24" x 16" x 72" `,
   },
   {
     id: "living-4",
-    name: "Bookshelf",
-    price: 399,
+    name: "WR 005-18",
+    price: 53650,
     image: img4,
     category: "living-room",
     description:
-      "A spacious bookshelf to organize your books and display items.",
+      `48" x 18" x 72" `,
   },
   {
     id: "living-6",
-    name: "Recliner Chair",
-    price: 499,
+    name: "IRT-FD",
+    price: 16800,
     image: img6,
     category: "living-room",
     description:
-      "A comfortable recliner chair perfect for relaxing after a long day.",
+      `48" x 16" x 34" `,
   },
   {
     id: "living-7",
-    name: "TV Stand",
-    price: 199,
+    name: "WR 001-18",
+    price: 35900,
     image: img7,
     category: "living-room",
     description:
-      "A modern TV stand that provides storage and style for your living room.",
+      `32" x 18" x 72" `,
   },
   {
     id: "living-8",
-    name: "Coffee Table Set",
-    price: 399,
+    name: "WR-001-18M",
+    price: 37550,
     image: img8,
     category: "living-room",
     description:
-      "A set of coffee tables that add functionality and style to your living room.",
+      `32" x 18" x 72" `,
   },
   {
     id: "living-9",
-    name: "Lounge Chair",
-    price: 299,
+    name: "WR 004",
+    price: 58000,
     image: img9,
     category: "living-room",
     description:
-      "A stylish lounge chair that adds a touch of elegance to your living room.",
+      `48" x 18" x 72" `,
   },
   {
     id: "living-10",
@@ -220,30 +224,66 @@ const livingRoomProducts = [
   },
   {
     id: "living-15",
-    name: "Side Table",
-    price: 149,
+    name: "DCU 18",
+    price: 19700,
     image: img15,
     category: "living-room",
     description:
-      "A stylish side table that complements your living room decor.",
+      `18" x 18" x 32" `,
   },
   {
     id: "living-16",
-    name: "Floor Lamp",
-    price: 129,
+    name: "DRS 003",
+    price: 21050,
     image: img16,
     category: "living-room",
     description:
-      "A modern floor lamp that provides ample lighting for your living room.",
+      `32" x 16" x 75" `,
   },
   {
     id: "living-17",
-    name: "Wall Art",
-    price: 99,
+    name: "KB 100SP",
+    price: 31500,
     image: img17,
     category: "living-room",
     description:
-      "A beautiful piece of wall art that adds character to your living room.",
+      `48" x 16" x 30" `,
+  },
+  {
+    id: "tv-1",
+    name: "AVR 54 G",
+    price: 22950,
+    image: tv1,
+    category: "living-room",
+    description:
+      `54" x 14" x 51" `,
+  },
+  {
+    id: "tv-2",
+    name: "AVR 48 RG",
+    price: 15200,
+    image: tv2,
+    category: "living-room",
+    description:
+      `36" x 14" x 21" `,
+  },
+  {
+    id: "tv-3",
+    name: "AVR 72/64",
+    price: 42500,
+    image: tv3,
+    category: "living-room",
+    description:
+      `72" x 14" x 64"`,
+  },
+  {
+    id: "tv-4",
+    name: "AVR 36",
+    price: 8050,
+    image: tv4,
+    category: "living-room",
+    description:
+      `36" x 14" x 21"`,
   },
 ];
 
