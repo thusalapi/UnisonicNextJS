@@ -3,11 +3,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CategoryCard from "@/components/CategoryCard";
 
-import img1 from "../../assets/images/img3.png";
-import img2 from "../../assets/images/img2.png";
-import img3 from "../../assets/images/img20.png";
-import img4 from "../../assets/images/img21.png";
-
 import livingImg1 from "@/assets/images/living/live1.png";
 import officeImg1 from "@/assets/images/office/1.png";
 import childrenImg1 from "@/assets/images/children/children1.png";
