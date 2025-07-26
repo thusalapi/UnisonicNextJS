@@ -79,8 +79,7 @@ export const metadata: Metadata = {
     creator: "@unisonicfurniture",
   },
   verification: {
-    google:
-      "google-site-verification=UCntjn_8poASQw1RCTVjVZDoe5mHtbzKC1JCfj7-vME",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   alternates: {
     canonical: "https://unisonic.lk",
