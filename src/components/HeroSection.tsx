@@ -4,20 +4,20 @@ import React, { useState, useEffect } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import Image from "next/image";
 
-import slide1 from "../assets/images/hero-bg-1.png";
-import slide2 from "../assets/images/pantry3.png";
+import slide1 from "../assets/images/pantry3.png";
+import slide2 from "../assets/images/hero-bg-1.png";
 import slide3 from "../assets/images/pantry2.png";
 
 const slides = [
   {
-    image: slide1,
-    title: "Home",
-    description: "Style meets comfort at Home & Living.",
-  },
-  {
     image: slide2,
     title: "Office",
     description: "Redefine your environment stylishly.",
+  },
+  {
+    image: slide1,
+    title: "Home",
+    description: "Style meets comfort at Home & Living.",
   },
   {
     image: slide3,
