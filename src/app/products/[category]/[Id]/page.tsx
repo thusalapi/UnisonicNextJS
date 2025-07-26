@@ -85,7 +85,7 @@ export default function ProductPage({
               </h1>
               {product.price && (
                 <p className="mt-4 text-4xl font-bold text-green-800">
-                  Rs.{product.price}
+                  Rs.{Number(product.price).toLocaleString()}
                 </p>
               )}
               <div className="mt-6 space-y-4">

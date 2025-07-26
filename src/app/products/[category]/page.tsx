@@ -89,7 +89,9 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                     {product.name}
                   </h3>
                   {product.price && (
-                    <p className="text-gray-600 text-lg">Rs.{product.price}</p>
+                    <p className="text-gray-600 text-lg">
+                      Rs.{Number(product.price).toLocaleString()}
+                    </p>
                   )}
                 </div>
               </div>
