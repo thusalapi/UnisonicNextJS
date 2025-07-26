@@ -1,6 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import { FaHome, FaSearch } from "react-icons/fa";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page Not Found (404) | Unisonic Furniture",
+  description:
+    "The page you're looking for could not be found. Explore our custom furniture collections or return to the homepage.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const Custom404: React.FC = () => {
   return (

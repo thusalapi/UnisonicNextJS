@@ -21,6 +21,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
           logo: "https://unisonic.lk/logo.png",
           description:
             "Premium custom furniture design and manufacturing in Sri Lanka since 1995",
+          foundingDate: "1995",
           address: {
             "@type": "PostalAddress",
             addressCountry: "LK",
@@ -30,11 +31,28 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
             "@type": "ContactPoint",
             contactType: "customer service",
             url: "https://unisonic.lk/contact",
+            telephone: "+94-77-123-4567",
+            areaServed: "LK",
+            availableLanguage: ["English", "Sinhala"],
           },
           sameAs: [
             "https://www.facebook.com/unisonicsolutions",
             "https://www.instagram.com/unisonicfurniture/",
           ],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Custom Furniture Catalog",
+            itemListElement: [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "Custom Furniture Design",
+                  description: "Bespoke furniture design services",
+                },
+              },
+            ],
+          },
           ...data,
         };
 

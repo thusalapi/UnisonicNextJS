@@ -3,6 +3,26 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import React from "react";
 import { FaCouch, FaPencilRuler, FaHome } from "react-icons/fa";
+import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = generatePageMetadata({
+  title: "Furniture Design Services - Custom Design & Interior Consultation",
+  description:
+    "Comprehensive furniture design services including custom furniture design, interior design consultation, and space planning. Transform your space with our expert team.",
+  path: "/services",
+  keywords: [
+    ...furnitureKeywords.general,
+    "furniture design services",
+    "interior design consultation",
+    "space planning services",
+    "custom furniture design",
+    "bespoke furniture services",
+    "furniture consultation",
+    "design services Sri Lanka",
+    "interior design solutions",
+  ],
+});
 
 const services = [
   {

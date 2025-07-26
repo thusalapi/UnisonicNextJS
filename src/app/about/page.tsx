@@ -3,6 +3,25 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import aboutus from "@/assets/images/aboutus.png";
+import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = generatePageMetadata({
+  title: "About Unisonic - Our Story & Mission",
+  description:
+    "Learn about Unisonic's 30-year journey in furniture design and manufacturing. Founded in 1995, we've been creating innovative, high-quality custom furniture in Sri Lanka with expert craftsmanship.",
+  path: "/about",
+  keywords: [
+    ...furnitureKeywords.general,
+    "furniture company history",
+    "Sri Lankan furniture manufacturer",
+    "furniture craftsmanship",
+    "furniture design expertise",
+    "established furniture company",
+    "furniture innovation",
+    "quality furniture maker",
+  ],
+});
 
 const AboutPage = () => {
   return (

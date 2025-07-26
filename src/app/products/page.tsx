@@ -2,6 +2,8 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CategoryCard from "@/components/CategoryCard";
+import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
+import type { Metadata } from "next";
 
 import livingImg1 from "@/assets/images/living/live1.png";
 import officeImg1 from "@/assets/images/office/1.png";
@@ -10,7 +12,24 @@ import pantryImg1 from "@/assets/images/pantry/pantry1.png";
 import stairImg1 from "@/assets/images/stair/stair1.png";
 import customImg1 from "@/assets/images/custom/wardobes1.png";
 
-
+export const metadata: Metadata = generatePageMetadata({
+  title: "Custom Furniture Products - Living Room, Office & More",
+  description:
+    "Explore Unisonic's extensive range of custom furniture including living room, office, pantry cupboards, children's furniture, under staircase cabinets, and bespoke designs.",
+  path: "/products",
+  keywords: [
+    ...furnitureKeywords.general,
+    ...furnitureKeywords.home,
+    ...furnitureKeywords.office,
+    ...furnitureKeywords.pantry,
+    ...furnitureKeywords.custom,
+    "furniture categories",
+    "living room furniture",
+    "children furniture",
+    "staircase storage",
+    "furniture collections",
+  ],
+});
 
 const categories = [
   {

@@ -46,12 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Product category pages
   const productCategories = [
-    "living",
+    "living-room",
     "office",
-    "pantry",
-    "stair",
+    "pantry-cupboard",
+    "under-staircase-cabinets",
     "children",
-    "custom",
+    "custom-made",
   ];
   const productCategoryPages = productCategories.map((category) => ({
     url: `${baseUrl}/products/${category}`,

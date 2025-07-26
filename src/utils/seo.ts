@@ -110,3 +110,137 @@ export const furnitureKeywords = {
     "unique furniture pieces",
   ],
 };
+
+// Category-specific SEO data
+export const categoryMetadata = {
+  "living-room": {
+    title: "Living Room Furniture - Custom Sofas, Tables & Storage",
+    description:
+      "Discover Unisonic's premium living room furniture collection. Custom sofas, coffee tables, TV units, and storage solutions designed for comfort and style.",
+    keywords: [
+      ...furnitureKeywords.home,
+      "living room sofas",
+      "coffee tables",
+      "TV units",
+      "entertainment centers",
+      "living room storage",
+    ],
+  },
+  office: {
+    title: "Office Furniture - Ergonomic Desks, Chairs & Storage",
+    description:
+      "Professional office furniture solutions including ergonomic desks, chairs, storage cabinets, and workstations. Boost productivity with quality office furniture.",
+    keywords: [
+      ...furnitureKeywords.office,
+      "office desks",
+      "ergonomic chairs",
+      "office storage",
+      "workstations",
+      "reception furniture",
+    ],
+  },
+  "pantry-cupboard": {
+    title: "Pantry Cupboards - Custom Kitchen Storage Solutions",
+    description:
+      "Maximize your kitchen storage with Unisonic's custom pantry cupboards. Modular designs, efficient organization, and premium materials.",
+    keywords: [
+      ...furnitureKeywords.pantry,
+      "kitchen cupboards",
+      "pantry storage",
+      "kitchen cabinets",
+      "modular pantry",
+      "kitchen organization",
+    ],
+  },
+  children: {
+    title: "Children's Furniture - Safe & Fun Kids' Bedroom Sets",
+    description:
+      "Child-safe furniture designed for growing kids. Beds, desks, storage, and play furniture with safety as our top priority.",
+    keywords: [
+      ...furnitureKeywords.general,
+      "children furniture",
+      "kids bedroom sets",
+      "child safe furniture",
+      "kids desks",
+      "children storage",
+    ],
+  },
+  "under-staircase-cabinets": {
+    title: "Under Staircase Cabinets - Smart Space Storage Solutions",
+    description:
+      "Transform unused space under stairs into functional storage. Custom-designed under staircase cabinets and storage solutions.",
+    keywords: [
+      ...furnitureKeywords.custom,
+      "under stair storage",
+      "staircase cabinets",
+      "space saving furniture",
+      "hidden storage",
+      "custom storage solutions",
+    ],
+  },
+  "custom-made": {
+    title: "Custom Made Furniture - Bespoke Design Solutions",
+    description:
+      "Completely custom furniture designed and crafted to your exact specifications. Unique pieces that perfectly fit your space and style.",
+    keywords: [
+      ...furnitureKeywords.custom,
+      "bespoke furniture",
+      "made to order",
+      "custom design",
+      "unique furniture",
+      "personalized furniture",
+    ],
+  },
+};
+
+// Generate blog post metadata
+export const generateBlogMetadata = (post: {
+  title: string;
+  excerpt: string;
+  author: string;
+  category: string;
+  tags?: string[];
+}) => {
+  return generatePageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/blogs/${post.title.toLowerCase().replace(/\s+/g, "-")}`,
+    type: "article",
+    keywords: [
+      ...furnitureKeywords.general,
+      "furniture blog",
+      "interior design tips",
+      post.category.toLowerCase(),
+      ...(post.tags || []),
+    ],
+  });
+};
+
+// Generate category page metadata
+export const generateCategoryMetadata = (category: string) => {
+  const categoryData =
+    categoryMetadata[category as keyof typeof categoryMetadata];
+
+  if (!categoryData) {
+    return generatePageMetadata({
+      title: `${category.replace("-", " ")} Furniture Collection`,
+      description: `Explore our ${category.replace(
+        "-",
+        " "
+      )} furniture collection. Custom designs and premium quality furniture.`,
+      path: `/products/${category}`,
+      keywords: [
+        ...furnitureKeywords.general,
+        category.replace("-", " "),
+        "furniture collection",
+      ],
+    });
+  }
+
+  return generatePageMetadata({
+    title: categoryData.title,
+    description: categoryData.description,
+    path: `/products/${category}`,
+    keywords: categoryData.keywords,
+  });
+};

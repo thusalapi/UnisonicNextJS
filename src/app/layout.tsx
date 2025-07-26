@@ -36,6 +36,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Unisonic Furniture" }],
   creator: "Unisonic Furniture",
   publisher: "Unisonic",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   robots: {
     index: true,
     follow: true,
@@ -70,11 +75,17 @@ export const metadata: Metadata = {
     description:
       "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship since 1995.",
     images: ["https://unisonic.lk/images/unisonic.png"],
+    creator: "@unisonicfurniture",
   },
   verification: {
     google:
       "google-site-verification=UCntjn_8poASQw1RCTVjVZDoe5mHtbzKC1JCfj7-vME",
   },
+  alternates: {
+    canonical: "https://unisonic.lk",
+  },
+  category: "Business",
+  classification: "Furniture Design and Manufacturing",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
