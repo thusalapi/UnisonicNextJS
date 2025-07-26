@@ -23,24 +23,10 @@ const firebaseConfig = {
     process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-XTN07W5KY0",
 };
 
-// Log warning if using fallback values
-if (typeof window !== "undefined") {
-  const usingFallback = !process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-  if (usingFallback) {
-    console.warn(
-      "Using fallback Firebase configuration. Please set environment variables in .env.local for production."
-    );
-  }
-}
-
 // Initialize Firebase only once
 let app: FirebaseApp | null = null;
 
-try {
-  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-} catch (error) {
-  console.error("Failed to initialize Firebase:", error);
-}
+app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 // Initialize Analytics only on client side
 let analytics: Analytics | null = null;
@@ -48,11 +34,7 @@ let analytics: Analytics | null = null;
 // Function to get analytics instance
 export const getAnalyticsInstance = (): Analytics | null => {
   if (typeof window !== "undefined" && !analytics && app) {
-    try {
-      analytics = getAnalytics(app);
-    } catch (error) {
-      console.error("Failed to initialize Firebase Analytics:", error);
-    }
+    analytics = getAnalytics(app);
   }
   return analytics;
 };

@@ -27,9 +27,6 @@ const ContactUs = () => {
     // Track button click
     trackButtonClick("contact_form_submit", window.location.href);
 
-    // Here you would typically send the form data to your backend
-    console.log("Form submitted:", formData);
-
     // Reset form after submission
     setFormData({
       name: "",
