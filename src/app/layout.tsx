@@ -71,7 +71,8 @@ export const metadata: Metadata = {
     images: ["https://unisonic.lk/images/unisonic.png"],
   },
   verification: {
-    google: "your-google-verification-code", // Add your Google Search Console verification code
+    google:
+      "google-site-verification=UCntjn_8poASQw1RCTVjVZDoe5mHtbzKC1JCfj7-vME",
   },
   icons: {
     icon: [
