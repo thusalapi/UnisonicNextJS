@@ -35,7 +35,7 @@ const HeroSection = () => {
   );
 
   const handleImageLoad = (index: number) => {
-    setImageLoadingStates(prev => {
+    setImageLoadingStates((prev) => {
       const newStates = [...prev];
       newStates[index] = false;
       return newStates;
@@ -88,11 +88,12 @@ const HeroSection = () => {
             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-60">
               <div className="text-center text-white px-6 md:px-12 max-w-4xl">
                 <h1
-                  className={`text-8xl md:text-6xl sm:text-lg font-extrabold mb-4 transition-transform duration-500 ${
+                  className={`text-6xl md:text-8xl lg:text-9xl font-extrabold mb-4 transition-transform duration-500 ${
                     textAnimation
                       ? "translate-x-full opacity-0"
                       : "translate-x-0 opacity-100"
                   }`}
+                  style={{ fontSize: "clamp(2rem, 8vw, 6rem)" }}
                 >
                   {slide.title}
                 </h1>

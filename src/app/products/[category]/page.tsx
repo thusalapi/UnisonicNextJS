@@ -11,14 +11,14 @@ import { getProductsByCategory } from "@/utils/productUtils";
 
 const CategoryPage = ({ params }: { params: { category: string } }) => {
   const products = getProductsByCategory(params.category);
-  const [imageLoadingStates, setImageLoadingStates] = useState<{[key: string]: boolean}>(
-    products.reduce((acc, product) => ({ ...acc, [product.id]: true }), {})
-  );
+  const [imageLoadingStates, setImageLoadingStates] = useState<{
+    [key: string]: boolean;
+  }>(products.reduce((acc, product) => ({ ...acc, [product.id]: true }), {}));
 
   const handleImageLoad = (productId: string) => {
-    setImageLoadingStates(prev => ({
+    setImageLoadingStates((prev) => ({
       ...prev,
-      [productId]: false
+      [productId]: false,
     }));
   };
 
@@ -75,7 +75,9 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                       alt={product.name}
                       fill
                       className={`transition-all duration-300 hover:scale-105 object-contain ${
-                        imageLoadingStates[product.id] ? "opacity-0" : "opacity-100"
+                        imageLoadingStates[product.id]
+                          ? "opacity-0"
+                          : "opacity-100"
                       }`}
                       onLoad={() => handleImageLoad(product.id)}
                       loading="lazy"

@@ -49,7 +49,7 @@ const Portfolio = () => {
   );
 
   const handleImageLoad = (index: number) => {
-    setImageLoadingStates(prev => {
+    setImageLoadingStates((prev) => {
       const newStates = [...prev];
       newStates[index] = false;
       return newStates;
@@ -124,7 +124,9 @@ const Portfolio = () => {
                     alt={projects[currentIndex].title}
                     fill
                     className={`rounded-lg object-cover transition-opacity duration-300 ${
-                      imageLoadingStates[currentIndex] ? "opacity-0" : "opacity-100"
+                      imageLoadingStates[currentIndex]
+                        ? "opacity-0"
+                        : "opacity-100"
                     }`}
                     onLoad={() => handleImageLoad(currentIndex)}
                     priority={currentIndex === 0}

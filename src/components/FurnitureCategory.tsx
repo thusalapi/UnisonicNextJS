@@ -42,7 +42,7 @@ const FurnitureCategory = () => {
   );
 
   const handleImageLoad = (index: number) => {
-    setImageLoadingStates(prev => {
+    setImageLoadingStates((prev) => {
       const newStates = [...prev];
       newStates[index] = false;
       return newStates;
