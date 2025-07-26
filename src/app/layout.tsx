@@ -16,8 +16,8 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
-    template: "%s | Unisonic Furniture",
+    default: "Unisonic",
+    template: "Unisonic | %s",
   },
   description:
     "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving worldwide.",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://unisonic.lk",
-    title: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
+    title: "Unisonic | Premium Custom Furniture Design in Sri Lanka",
     description:
       "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995.",
     siteName: "Unisonic Furniture",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unisonic - Premium Custom Furniture Design",
+    title: "Unisonic | Premium Custom Furniture Design",
     description:
       "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship since 1995.",
     images: ["https://unisonic.lk/images/unisonic.png"],

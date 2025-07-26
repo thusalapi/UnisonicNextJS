@@ -13,7 +13,7 @@ import stairImg1 from "@/assets/images/stair/stair1.png";
 import customImg1 from "@/assets/images/custom/wardobes1.png";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Custom Furniture Products - Living Room, Office & More",
+  title: "Products",
   description:
     "Explore Unisonic's extensive range of custom furniture including living room, office, pantry cupboards, children's furniture, under staircase cabinets, and bespoke designs.",
   path: "/products",

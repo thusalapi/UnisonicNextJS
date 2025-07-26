@@ -12,7 +12,7 @@ import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Premium Custom Furniture Design in Sri Lanka",
+  title: "",
   description:
     "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving worldwide.",
   path: "/",

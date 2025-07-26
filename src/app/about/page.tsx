@@ -7,7 +7,7 @@ import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "About Unisonic - Our Story & Mission",
+  title: "About",
   description:
     "Learn about Unisonic's 30-year journey in furniture design and manufacturing. Founded in 1995, we've been creating innovative, high-quality custom furniture in Sri Lanka with expert craftsmanship.",
   path: "/about",

@@ -1,7 +1,7 @@
 export const seoConfig = {
   siteName: "Unisonic Furniture",
   siteUrl: "https://unisonic.lk",
-  defaultTitle: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
+  defaultTitle: "Unisonic",
   defaultDescription:
     "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995.",
   defaultImage: "/images/unisonic.png",
@@ -26,9 +26,7 @@ export const generatePageMetadata = ({
   type?: "website" | "article";
   keywords?: string[];
 }) => {
-  const fullTitle = title
-    ? `${title} | ${seoConfig.siteName}`
-    : seoConfig.defaultTitle;
+  const fullTitle = title || seoConfig.defaultTitle;
 
   const fullDescription = description || seoConfig.defaultDescription;
   const fullUrl = `${seoConfig.siteUrl}${path}`;
@@ -114,7 +112,7 @@ export const furnitureKeywords = {
 // Category-specific SEO data
 export const categoryMetadata = {
   "living-room": {
-    title: "Living Room Furniture - Custom Sofas, Tables & Storage",
+    title: "Living Room Furniture",
     description:
       "Discover Unisonic's premium living room furniture collection. Custom sofas, coffee tables, TV units, and storage solutions designed for comfort and style.",
     keywords: [
@@ -127,7 +125,7 @@ export const categoryMetadata = {
     ],
   },
   office: {
-    title: "Office Furniture - Ergonomic Desks, Chairs & Storage",
+    title: "Office Furniture",
     description:
       "Professional office furniture solutions including ergonomic desks, chairs, storage cabinets, and workstations. Boost productivity with quality office furniture.",
     keywords: [
@@ -140,7 +138,7 @@ export const categoryMetadata = {
     ],
   },
   "pantry-cupboard": {
-    title: "Pantry Cupboards - Custom Kitchen Storage Solutions",
+    title: "Pantry Cupboards",
     description:
       "Maximize your kitchen storage with Unisonic's custom pantry cupboards. Modular designs, efficient organization, and premium materials.",
     keywords: [
@@ -153,7 +151,7 @@ export const categoryMetadata = {
     ],
   },
   children: {
-    title: "Children's Furniture - Safe & Fun Kids' Bedroom Sets",
+    title: "Children's Furniture",
     description:
       "Child-safe furniture designed for growing kids. Beds, desks, storage, and play furniture with safety as our top priority.",
     keywords: [
@@ -166,7 +164,7 @@ export const categoryMetadata = {
     ],
   },
   "under-staircase-cabinets": {
-    title: "Under Staircase Cabinets - Smart Space Storage Solutions",
+    title: "Under Staircase Cabinets",
     description:
       "Transform unused space under stairs into functional storage. Custom-designed under staircase cabinets and storage solutions.",
     keywords: [
@@ -179,7 +177,7 @@ export const categoryMetadata = {
     ],
   },
   "custom-made": {
-    title: "Custom Made Furniture - Bespoke Design Solutions",
+    title: "Custom Made Furniture",
     description:
       "Completely custom furniture designed and crafted to your exact specifications. Unique pieces that perfectly fit your space and style.",
     keywords: [
@@ -223,7 +221,9 @@ export const generateCategoryMetadata = (category: string) => {
 
   if (!categoryData) {
     return generatePageMetadata({
-      title: `${category.replace("-", " ")} Furniture Collection`,
+      title: `${category
+        .replace("-", " ")
+        .replace(/\b\w/g, (l) => l.toUpperCase())} Furniture Collection`,
       description: `Explore our ${category.replace(
         "-",
         " "

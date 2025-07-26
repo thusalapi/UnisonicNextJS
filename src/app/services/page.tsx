@@ -7,7 +7,7 @@ import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Furniture Design Services - Custom Design & Interior Consultation",
+  title: "Services",
   description:
     "Comprehensive furniture design services including custom furniture design, interior design consultation, and space planning. Transform your space with our expert team.",
   path: "/services",
