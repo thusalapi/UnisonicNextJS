@@ -28,10 +28,11 @@ const FurnitureBlogPage: React.FC = () => {
   }, [searchQuery, activeCategory]);
 
   // Pagination logic
-  const totalPages = Math.ceil((filteredPosts.length - 1) / ITEMS_PER_PAGE);
-  const paginatedPosts = filteredPosts
-    .slice(1) // Exclude featured post
-    .slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
+  const paginatedPosts = filteredPosts.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
