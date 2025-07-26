@@ -2,7 +2,7 @@ import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Furniture Design Blog - Tips, Trends & Inspiration",
+  title: "Blogs",
   description:
     "Discover the latest furniture design trends, interior decorating tips, and custom furniture inspiration. Expert insights on home and office furniture from Unisonic designers.",
   path: "/blogs",

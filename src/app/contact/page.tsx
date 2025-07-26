@@ -127,6 +127,7 @@ const ContactPage = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="rounded-lg shadow-lg"
+                title="Unisonic Interior Solutions location map"
               ></iframe>
             </div>
           </div>

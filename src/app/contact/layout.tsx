@@ -2,7 +2,7 @@ import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Contact Unisonic - Get a Custom Furniture Quote",
+  title: "Contact",
   description:
     "Contact Unisonic for custom furniture design and manufacturing. Get a quote for your bespoke furniture project. Phone: +94 77 123 4567 | Email: info@unisonic.lk",
   path: "/contact",
