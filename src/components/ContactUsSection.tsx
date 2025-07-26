@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 const ContactUs = () => {
+  const { trackContactFormSubmission, trackButtonClick } = useAnalytics();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -16,6 +18,29 @@ const ContactUs = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Track the form submission
+    trackContactFormSubmission("contact_form");
+
+    // Track button click
+    trackButtonClick("contact_form_submit", window.location.href);
+
+    // Here you would typically send the form data to your backend
+    console.log("Form submitted:", formData);
+
+    // Reset form after submission
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+
+    // You can add success message or redirect logic here
+    alert("Thank you for your message! We'll get back to you soon.");
+  };
+
   return (
     <div className="py-20 bg-gradient-to-b from-green-950 to-black text-white">
       <div className="container mx-auto px-4 pb-6">
@@ -24,7 +49,10 @@ const ContactUs = () => {
         <div className="flex flex-wrap -mx-4">
           {/* Contact Form */}
           <div className="w-full lg:w-1/2 px-4 mb-12 lg:mb-0">
-            <form className="bg-white text-gray-800 p-8 rounded-lg shadow-xl">
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white text-gray-800 p-8 rounded-lg shadow-xl"
+            >
               <div className="mb-6">
                 <label className="block text-lg mb-2 font-semibold">Name</label>
                 <input

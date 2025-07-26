@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -109,6 +110,7 @@ export default function RootLayout({
       >
         {children}
         <Analytics />
+        <AnalyticsProvider />
       </body>
     </html>
   );
