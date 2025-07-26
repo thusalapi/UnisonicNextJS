@@ -23,8 +23,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
           src={image}
           alt={name}
           fill
-          style={{ objectFit: "contain" }}
-          className="transition-transform duration-300 hover:scale-105"
+          className="transition-transform duration-300 hover:scale-105 object-contain"
         />
       </div>
       <div className="p-6">

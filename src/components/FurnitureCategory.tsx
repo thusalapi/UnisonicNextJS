@@ -52,9 +52,8 @@ const FurnitureCategory = () => {
                 <Image
                   src={category.image}
                   alt={category.title}
-                  layout="fill"
-                  objectFit="cover"
-                  className="w-full h-full"
+                  fill
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-6 flex flex-col justify-center">

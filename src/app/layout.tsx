@@ -14,14 +14,74 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Unisonic",
-  description:
-    "Crafting bespoke furniture solutions since 1995. Your vision, our expertise.",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+  title: {
+    default: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
+    template: "%s | Unisonic Furniture",
   },
+  description:
+    "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving worldwide.",
+  keywords: [
+    "custom furniture Sri Lanka",
+    "office furniture design",
+    "home furniture",
+    "pantry cupboards",
+    "bespoke furniture",
+    "interior design",
+    "sustainable furniture",
+    "aluminum furniture",
+    "eco-friendly furniture",
+    "furniture manufacturer Sri Lanka",
+  ],
+  authors: [{ name: "Unisonic Furniture" }],
+  creator: "Unisonic Furniture",
+  publisher: "Unisonic",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://unisonic.lk",
+    title: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
+    description:
+      "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995.",
+    siteName: "Unisonic Furniture",
+    images: [
+      {
+        url: "https://unisonic.lk/images/pantry2.png",
+        width: 1200,
+        height: 630,
+        alt: "Unisonic Custom Furniture Design",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Unisonic - Premium Custom Furniture Design",
+    description:
+      "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship since 1995.",
+    images: ["https://unisonic.lk/images/pantry2.png"],
+  },
+  verification: {
+    google: "your-google-verification-code", // Add your Google Search Console verification code
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "16x16" },
+    ],
+    apple: [{ url: "/favicon.ico", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({

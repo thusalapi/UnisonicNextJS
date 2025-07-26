@@ -54,9 +54,8 @@ export default function ProductPage({
                 <Image
                   src={product.image}
                   alt={product.name}
-                  layout="fill"
-                  objectFit="cover"
-                  className="transition-transform duration-300 hover:scale-105"
+                  fill
+                  className="transition-transform duration-300 hover:scale-105 object-cover"
                 />
               </div>
             </div>

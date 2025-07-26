@@ -63,8 +63,8 @@ const HeroSection = () => {
             <Image
               src={slide.image}
               alt={slide.title}
-              layout="fill"
-              objectFit="cover"
+              fill
+              className="object-cover"
             />
             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-60">
               <div className="text-center text-white px-6 md:px-12 max-w-4xl">
@@ -94,6 +94,7 @@ const HeroSection = () => {
       <div className="absolute inset-y-0 left-0 md:flex hidden items-center">
         <button
           onClick={goToPreviousSlide}
+          aria-label="Previous slide"
           className="text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-r-full p-2 ml-4"
         >
           <FaArrowLeft className="h-8 w-8" />
@@ -102,6 +103,7 @@ const HeroSection = () => {
       <div className="absolute inset-y-0 right-0 md:flex hidden items-center">
         <button
           onClick={goToNextSlide}
+          aria-label="Next slide"
           className="text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-l-full p-2 mr-4"
         >
           <FaArrowRight className="h-8 w-8" />
@@ -109,8 +111,9 @@ const HeroSection = () => {
       </div>
       <div className="absolute bottom-4 w-full flex justify-center gap-2">
         {slides.map((_, index) => (
-          <div
+          <button
             key={index}
+            aria-label={`Go to slide ${index + 1} - ${slides[index].title}`}
             className={`w-3 h-3 rounded-full cursor-pointer transition-colors duration-300 ${
               index === currentSlide
                 ? "bg-green-600"

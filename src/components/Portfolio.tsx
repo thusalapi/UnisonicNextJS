@@ -107,9 +107,8 @@ const Portfolio = () => {
                   <Image
                     src={projects[currentIndex].image}
                     alt={projects[currentIndex].title}
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-lg"
+                    fill
+                    className="rounded-lg object-cover"
                   />
                 </div>
                 <div className="md:w-1/2 flex flex-col justify-center p-8">
@@ -141,6 +140,7 @@ const Portfolio = () => {
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
+              aria-label={`Go to slide ${index + 1} of ${projects.length}`}
               className={`w-3 h-3 rounded-full mx-2 transition-all duration-300 ${
                 index === currentIndex ? "bg-gray-800" : "bg-gray-400"
               }`}

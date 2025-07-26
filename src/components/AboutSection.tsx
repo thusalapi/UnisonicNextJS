@@ -31,8 +31,8 @@ const AboutSection = () => {
               <Image
                 src={aboutImage}
                 alt="About Us"
-                layout="fill"
-                objectFit="cover"
+                fill
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-black bg-opacity-30 flex items-end">
                 <div className="p-6 bg-gradient-to-t from-black to-transparent w-full">

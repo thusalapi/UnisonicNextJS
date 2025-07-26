@@ -58,8 +58,7 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                       src={product.image}
                       alt={product.name}
                       fill
-                      style={{ objectFit: "contain" }}
-                      className="transition-transform duration-300 hover:scale-105"
+                      className="transition-transform duration-300 hover:scale-105 object-contain"
                     />
                   </Link>
                 </div>
