@@ -57,7 +57,9 @@ import customImg3 from "@/assets/images/custom/wardobes2.png";
 import customImg4 from "@/assets/images/custom/wardobes3.png";
 import customImg5 from "@/assets/images/custom/wardobes4.png";
 
-export const navLinks = [
+import { Product, Category, NavLink } from "@/types";
+
+export const navLinks: NavLink[] = [
   {
     label: "Home",
     href: "/",
@@ -95,7 +97,7 @@ export const navLinks = [
   },
 ];
 
-export const categories = [
+export const categories: Category[] = [
   { name: "All", slug: "all" },
   { name: "Living Room", slug: "living-room" },
   { name: "Office", slug: "office" },
@@ -105,15 +107,14 @@ export const categories = [
   { name: "Custom Made", slug: "custom-made" },
 ];
 
-const livingRoomProducts = [
+const livingRoomProducts: Product[] = [
   {
     id: "living-1",
     name: "DC 001-48/3D",
     price: 59550,
     image: img1,
     category: "living-room",
-    description:
-      `48" x 16" x 80" `,
+    description: `48" x 16" x 80" `,
   },
   {
     id: "living-2",
@@ -121,8 +122,7 @@ const livingRoomProducts = [
     price: 19500,
     image: img2,
     category: "living-room",
-    description:
-      `32" X 14" X 48" `,
+    description: `32" X 14" X 48" `,
   },
   {
     id: "living-3",
@@ -138,8 +138,7 @@ const livingRoomProducts = [
     price: 53650,
     image: img4,
     category: "living-room",
-    description:
-      `48" x 18" x 72" `,
+    description: `48" x 18" x 72" `,
   },
   {
     id: "living-6",
@@ -147,8 +146,7 @@ const livingRoomProducts = [
     price: 16800,
     image: img6,
     category: "living-room",
-    description:
-      `48" x 16" x 34" `,
+    description: `48" x 16" x 34" `,
   },
   {
     id: "living-7",
@@ -156,8 +154,7 @@ const livingRoomProducts = [
     price: 35900,
     image: img7,
     category: "living-room",
-    description:
-      `32" x 18" x 72" `,
+    description: `32" x 18" x 72" `,
   },
   {
     id: "living-8",
@@ -165,8 +162,7 @@ const livingRoomProducts = [
     price: 37550,
     image: img8,
     category: "living-room",
-    description:
-      `32" x 18" x 72" `,
+    description: `32" x 18" x 72" `,
   },
   {
     id: "living-9",
@@ -174,8 +170,7 @@ const livingRoomProducts = [
     price: 58000,
     image: img9,
     category: "living-room",
-    description:
-      `48" x 18" x 72" `,
+    description: `48" x 18" x 72" `,
   },
   {
     id: "living-10",
@@ -219,8 +214,7 @@ const livingRoomProducts = [
     price: 699,
     image: img14,
     category: "living-room",
-    description:
-      "A cozy loveseat that offers comfortable seating for two.",
+    description: "A cozy loveseat that offers comfortable seating for two.",
   },
   {
     id: "living-15",
@@ -228,8 +222,7 @@ const livingRoomProducts = [
     price: 19700,
     image: img15,
     category: "living-room",
-    description:
-      `18" x 18" x 32" `,
+    description: `18" x 18" x 32" `,
   },
   {
     id: "living-16",
@@ -237,8 +230,7 @@ const livingRoomProducts = [
     price: 21050,
     image: img16,
     category: "living-room",
-    description:
-      `32" x 16" x 75" `,
+    description: `32" x 16" x 75" `,
   },
   {
     id: "living-17",
@@ -246,8 +238,7 @@ const livingRoomProducts = [
     price: 31500,
     image: img17,
     category: "living-room",
-    description:
-      `48" x 16" x 30" `,
+    description: `48" x 16" x 30" `,
   },
   {
     id: "tv-1",
@@ -255,8 +246,7 @@ const livingRoomProducts = [
     price: 22950,
     image: tv1,
     category: "living-room",
-    description:
-      `54" x 14" x 51" `,
+    description: `54" x 14" x 51" `,
   },
   {
     id: "tv-2",
@@ -264,8 +254,7 @@ const livingRoomProducts = [
     price: 15200,
     image: tv2,
     category: "living-room",
-    description:
-      `36" x 14" x 21" `,
+    description: `36" x 14" x 21" `,
   },
   {
     id: "tv-3",
@@ -273,8 +262,7 @@ const livingRoomProducts = [
     price: 42500,
     image: tv3,
     category: "living-room",
-    description:
-      `72" x 14" x 64"`,
+    description: `72" x 14" x 64"`,
   },
   {
     id: "tv-4",
@@ -282,20 +270,18 @@ const livingRoomProducts = [
     price: 8050,
     image: tv4,
     category: "living-room",
-    description:
-      `36" x 14" x 21"`,
+    description: `36" x 14" x 21"`,
   },
 ];
 
-const officeProducts = [
+const officeProducts: Product[] = [
   {
     id: "office-1",
     name: "PRESTIGE 004",
     price: 37400,
     image: officeImg1,
     category: "office",
-    description:
-      `60" x 48" x 30" `,
+    description: `60" x 48" x 30" `,
   },
   {
     id: "office-2",
@@ -303,8 +289,7 @@ const officeProducts = [
     price: 12750,
     image: officeImg2,
     category: "office",
-    description:
-      `48" x 30" `,
+    description: `48" x 30" `,
   },
   {
     id: "office-3",
@@ -312,8 +297,7 @@ const officeProducts = [
     price: 22300,
     image: officeImg3,
     category: "office",
-    description:
-      `72" x 40" x 30" `,
+    description: `72" x 40" x 30" `,
   },
   {
     id: "office-4",
@@ -321,8 +305,7 @@ const officeProducts = [
     price: 18900,
     image: officeImg4,
     category: "office",
-    description:
-      `16" x 18" x 27" `,
+    description: `16" x 18" x 27" `,
   },
   {
     id: "office-5",
@@ -330,8 +313,7 @@ const officeProducts = [
     price: 9850,
     image: officeImg5,
     category: "office",
-    description:
-      `24" x 12" x 48" `,
+    description: `24" x 12" x 48" `,
   },
   {
     id: "office-6",
@@ -339,8 +321,7 @@ const officeProducts = [
     price: 12650,
     image: officeImg6,
     category: "office",
-    description:
-      `24" x 12" x 64" `,
+    description: `24" x 12" x 64" `,
   },
   {
     id: "office-7",
@@ -348,8 +329,7 @@ const officeProducts = [
     price: 14100,
     image: officeImg7,
     category: "office",
-    description:
-      `24" x 12" x 76" `,
+    description: `24" x 12" x 76" `,
   },
   {
     id: "office-8",
@@ -357,8 +337,7 @@ const officeProducts = [
     price: 22200,
     image: officeImg8,
     category: "office",
-    description:
-      `32" x 14" x 72" `,
+    description: `32" x 14" x 72" `,
   },
   {
     id: "office-9",
@@ -366,8 +345,7 @@ const officeProducts = [
     price: 28950,
     image: officeImg9,
     category: "office",
-    description:
-      `32" x 14" x 72" `,
+    description: `32" x 14" x 72" `,
   },
   {
     id: "office-10",
@@ -375,8 +353,7 @@ const officeProducts = [
     price: 21050,
     image: officeImg10,
     category: "office",
-    description:
-      `32" x 12" x 48" `,
+    description: `32" x 12" x 48" `,
   },
   {
     id: "office-11",
@@ -384,8 +361,7 @@ const officeProducts = [
     price: 12150,
     image: officeImg11,
     category: "office",
-    description:
-      `16" x 16" x 48" `,
+    description: `16" x 16" x 48" `,
   },
   {
     id: "office-12",
@@ -393,8 +369,7 @@ const officeProducts = [
     price: 16550,
     image: officeImg12,
     category: "office",
-    description:
-      `16" x 16" x 64" `,
+    description: `16" x 16" x 64" `,
   },
   {
     id: "office-13",
@@ -402,8 +377,7 @@ const officeProducts = [
     price: 19950,
     image: officeImg13,
     category: "office",
-    description:
-      `16" x 16" x 80" `,
+    description: `16" x 16" x 80" `,
   },
   {
     id: "office-14",
@@ -411,8 +385,7 @@ const officeProducts = [
     price: 27800,
     image: officeImg14,
     category: "office",
-    description:
-      `32" x 14" x 72" `,
+    description: `32" x 14" x 72" `,
   },
   {
     id: "office-15",
@@ -420,8 +393,7 @@ const officeProducts = [
     price: 31200,
     image: officeImg15,
     category: "office",
-    description:
-      `32" x 14" x 72" `,
+    description: `32" x 14" x 72" `,
   },
   {
     id: "office-16",
@@ -429,8 +401,7 @@ const officeProducts = [
     price: 31500,
     image: officeImg16,
     category: "office",
-    description:
-      `48" x 24" x 48" `,
+    description: `48" x 24" x 48" `,
   },
   {
     id: "office-18",
@@ -438,8 +409,7 @@ const officeProducts = [
     price: 17400,
     image: officeImg18,
     category: "office",
-    description:
-      `48" x 24" x 30" `,
+    description: `48" x 24" x 30" `,
   },
   {
     id: "office-19",
@@ -447,8 +417,7 @@ const officeProducts = [
     price: 18950,
     image: officeImg19,
     category: "office",
-    description:
-      `39" x 20" x 48" `,
+    description: `39" x 20" x 48" `,
   },
   {
     id: "office-20",
@@ -456,12 +425,11 @@ const officeProducts = [
     price: 19350,
     image: officeImg20,
     category: "office",
-    description:
-      `48" x 24" x 30" `,
+    description: `48" x 24" x 30" `,
   },
 ];
 
-const childrenProducts = [
+const childrenProducts: Product[] = [
   {
     id: "children-1",
     name: "Study Desk",
@@ -482,20 +450,19 @@ const childrenProducts = [
   },
 ];
 
-const pantryCupboardProducts = [
+const pantryCupboardProducts: Product[] = [
   {
     id: "pantry-1",
     name: "Pantry Cupboard",
-    price: 59,
+    price: "",
     image: pantryImg1,
     category: "pantry-cupboard",
-    description:
-      "A spacious pantry cupboard to keep your kitchen organized.",
+    description: "A spacious pantry cupboard to keep your kitchen organized.",
   },
   {
     id: "pantry-2",
     name: "Pantry Cupboard",
-    price: 59,
+    price: "",
     image: pantryImg2,
     category: "pantry-cupboard",
     description:
@@ -504,16 +471,15 @@ const pantryCupboardProducts = [
   {
     id: "pantry-3",
     name: "Pantry Cupboard",
-    price: 59,
+    price: "",
     image: pantryImg3,
     category: "pantry-cupboard",
-    description:
-      "A modern pantry cupboard to keep your kitchen clutter-free.",
+    description: "A modern pantry cupboard to keep your kitchen clutter-free.",
   },
   {
     id: "pantry-4",
     name: "Pantry Cupboard",
-    price: 59,
+    price: "",
     image: pantryImg4,
     category: "pantry-cupboard",
     description:
@@ -521,11 +487,11 @@ const pantryCupboardProducts = [
   },
 ];
 
-const underStaircaseCabinetsProducts = [
+const underStaircaseCabinetsProducts: Product[] = [
   {
     id: "stair-1",
     name: "Under Staircase Cabinet",
-    price: 59,
+    price: "",
     image: stairImg1,
     category: "under-stairbase-cabinets",
     description:
@@ -534,16 +500,15 @@ const underStaircaseCabinetsProducts = [
   {
     id: "stair-2",
     name: "Under Staircase Cabinet",
-    price: 59,
+    price: "",
     image: stairImg2,
     category: "under-stairbase-cabinets",
-    description:
-      "A stylish cabinet designed to fit under your staircase.",
+    description: "A stylish cabinet designed to fit under your staircase.",
   },
   {
     id: "stair-3",
     name: "Under Staircase Cabinet",
-    price: 59,
+    price: "",
     image: stairImg3,
     category: "under-stairbase-cabinets",
     description:
@@ -551,20 +516,19 @@ const underStaircaseCabinetsProducts = [
   },
 ];
 
-const customMadeProducts = [
+const customMadeProducts: Product[] = [
   {
     id: "custom-1",
     name: "Shoe Rack",
-    price: 59,
+    price: "",
     image: customImg1,
     category: "custom-made",
-    description:
-      "A custom-made shoe rack to keep your footwear organized.",
+    description: "A custom-made shoe rack to keep your footwear organized.",
   },
   {
     id: "custom-2",
     name: "Wardrobe",
-    price: 59,
+    price: "",
     image: customImg2,
     category: "custom-made",
     description:
@@ -573,16 +537,15 @@ const customMadeProducts = [
   {
     id: "custom-3",
     name: "Wardrobe",
-    price: 59,
+    price: "",
     image: customImg3,
     category: "custom-made",
-    description:
-      "A stylish custom-made wardrobe with ample storage space.",
+    description: "A stylish custom-made wardrobe with ample storage space.",
   },
   {
     id: "custom-4",
     name: "Wardrobe",
-    price: 59,
+    price: "",
     image: customImg4,
     category: "custom-made",
     description:
@@ -591,15 +554,14 @@ const customMadeProducts = [
   {
     id: "custom-5",
     name: "Wardrobe",
-    price: 59,
+    price: "",
     image: customImg5,
     category: "custom-made",
-    description:
-      "A versatile custom-made wardrobe with adjustable shelves.",
+    description: "A versatile custom-made wardrobe with adjustable shelves.",
   },
 ];
 
-export const products = [
+export const products: Product[] = [
   ...livingRoomProducts,
   ...officeProducts,
   ...childrenProducts,

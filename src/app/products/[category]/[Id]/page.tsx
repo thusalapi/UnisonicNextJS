@@ -69,9 +69,11 @@ export default function ProductPage({
               <h1 className="mt-2 text-3xl font-bold text-gray-900 leading-tight">
                 {product.name}
               </h1>
-              <p className="mt-4 text-4xl font-bold text-green-800">
-                ${product.price}
-              </p>
+              {product.price && (
+                <p className="mt-4 text-4xl font-bold text-green-800">
+                  Rs.{product.price}
+                </p>
+              )}
               <div className="mt-6 space-y-4">
                 <h2 className="text-xl font-semibold text-gray-700">
                   Description

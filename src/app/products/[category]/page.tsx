@@ -67,7 +67,9 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">
                     {product.name}
                   </h3>
-                  <p className="text-gray-600 text-lg">Rs.{product.price}</p>
+                  {product.price && (
+                    <p className="text-gray-600 text-lg">Rs.{product.price}</p>
+                  )}
                 </div>
               </div>
             ))}
