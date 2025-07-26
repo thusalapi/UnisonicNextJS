@@ -1,8 +1,11 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ImageSkeleton from "@/components/ImageSkeleton";
 import { getProductById } from "@/utils/productUtils";
 
 export default function ProductPage({
@@ -12,6 +15,11 @@ export default function ProductPage({
 }) {
   const productId = params.id || params.Id;
   const product = productId ? getProductById(productId) : null;
+  const [imageLoading, setImageLoading] = useState(true);
+
+  const handleImageLoad = () => {
+    setImageLoading(false);
+  };
 
   if (!product) {
     return (
@@ -51,11 +59,18 @@ export default function ProductPage({
             {/* Large Product Image */}
             <div className="md:w-2/3">
               <div className="relative h-96 md:h-full">
+                {imageLoading && (
+                  <ImageSkeleton className="absolute inset-0 w-full h-full" />
+                )}
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
-                  className="transition-transform duration-300 hover:scale-105 object-cover"
+                  className={`transition-all duration-300 hover:scale-105 object-cover ${
+                    imageLoading ? "opacity-0" : "opacity-100"
+                  }`}
+                  onLoad={handleImageLoad}
+                  priority
                 />
               </div>
             </div>

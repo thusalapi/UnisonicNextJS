@@ -1,4 +1,8 @@
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
+import ImageSkeleton from "./ImageSkeleton";
 import img1 from "../assets/images/img3.png"; // Adjust paths as necessary
 import img2 from "../assets/images/img2.png";
 import img3 from "../assets/images/img20.png";
@@ -33,6 +37,17 @@ const categories = [
 ];
 
 const FurnitureCategory = () => {
+  const [imageLoadingStates, setImageLoadingStates] = useState<boolean[]>(
+    new Array(categories.length).fill(true)
+  );
+
+  const handleImageLoad = (index: number) => {
+    setImageLoadingStates(prev => {
+      const newStates = [...prev];
+      newStates[index] = false;
+      return newStates;
+    });
+  };
   return (
     <div className="py-20 bg-gray-200">
       <div className="container mx-auto px-4">
@@ -49,11 +64,18 @@ const FurnitureCategory = () => {
               className="relative bg-white shadow-lg rounded-lg overflow-hidden w-full sm:w-1/2 md:w-1/3 flex flex-col text-center transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
             >
               <div className="relative h-64">
+                {imageLoadingStates[index] && (
+                  <ImageSkeleton className="absolute inset-0 w-full h-full" />
+                )}
                 <Image
                   src={category.image}
                   alt={category.title}
                   fill
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover transition-opacity duration-300 ${
+                    imageLoadingStates[index] ? "opacity-0" : "opacity-100"
+                  }`}
+                  onLoad={() => handleImageLoad(index)}
+                  loading="lazy"
                 />
               </div>
               <div className="p-6 flex flex-col justify-center">

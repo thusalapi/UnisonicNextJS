@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import Image from "next/image";
+import ImageSkeleton from "./ImageSkeleton";
 
 import slide1 from "../assets/images/pantry3.png";
 import slide2 from "../assets/images/hero-bg-1.png";
@@ -29,6 +30,17 @@ const slides = [
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [textAnimation, setTextAnimation] = useState(false);
+  const [imageLoadingStates, setImageLoadingStates] = useState<boolean[]>(
+    new Array(slides.length).fill(true)
+  );
+
+  const handleImageLoad = (index: number) => {
+    setImageLoadingStates(prev => {
+      const newStates = [...prev];
+      newStates[index] = false;
+      return newStates;
+    });
+  };
 
   const goToPreviousSlide = () => {
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -60,11 +72,18 @@ const HeroSection = () => {
       >
         {slides.map((slide, index) => (
           <div key={index} className="relative w-full h-full flex-shrink-0">
+            {imageLoadingStates[index] && (
+              <ImageSkeleton className="absolute inset-0 w-full h-full" />
+            )}
             <Image
               src={slide.image}
               alt={slide.title}
               fill
-              className="object-cover"
+              className={`object-cover transition-opacity duration-300 ${
+                imageLoadingStates[index] ? "opacity-0" : "opacity-100"
+              }`}
+              onLoad={() => handleImageLoad(index)}
+              priority={index === 0}
             />
             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-60">
               <div className="text-center text-white px-6 md:px-12 max-w-4xl">

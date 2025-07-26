@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import ImageSkeleton from "./ImageSkeleton";
 
 import img1 from "../assets/images/img3.png";
 import img2 from "../assets/images/img2.png";
@@ -43,6 +44,17 @@ const projects = [
 const Portfolio = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const [imageLoadingStates, setImageLoadingStates] = useState<boolean[]>(
+    new Array(projects.length).fill(true)
+  );
+
+  const handleImageLoad = (index: number) => {
+    setImageLoadingStates(prev => {
+      const newStates = [...prev];
+      newStates[index] = false;
+      return newStates;
+    });
+  };
 
   const slideVariants = {
     enter: (direction: number) => ({
@@ -104,11 +116,18 @@ const Portfolio = () => {
             >
               <div className="flex flex-col md:flex-row h-full">
                 <div className="md:w-1/2 relative">
+                  {imageLoadingStates[currentIndex] && (
+                    <ImageSkeleton className="absolute inset-0 w-full h-full rounded-lg" />
+                  )}
                   <Image
                     src={projects[currentIndex].image}
                     alt={projects[currentIndex].title}
                     fill
-                    className="rounded-lg object-cover"
+                    className={`rounded-lg object-cover transition-opacity duration-300 ${
+                      imageLoadingStates[currentIndex] ? "opacity-0" : "opacity-100"
+                    }`}
+                    onLoad={() => handleImageLoad(currentIndex)}
+                    priority={currentIndex === 0}
                   />
                 </div>
                 <div className="md:w-1/2 flex flex-col justify-center p-8">

@@ -1,13 +1,26 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ImageSkeleton from "@/components/ImageSkeleton";
 import { categories } from "@/constants";
 import { getProductsByCategory } from "@/utils/productUtils";
 
 const CategoryPage = ({ params }: { params: { category: string } }) => {
   const products = getProductsByCategory(params.category);
+  const [imageLoadingStates, setImageLoadingStates] = useState<{[key: string]: boolean}>(
+    products.reduce((acc, product) => ({ ...acc, [product.id]: true }), {})
+  );
+
+  const handleImageLoad = (productId: string) => {
+    setImageLoadingStates(prev => ({
+      ...prev,
+      [productId]: false
+    }));
+  };
 
   const currentCategory = categories.find(
     (cat) => cat.slug === params.category
@@ -53,12 +66,19 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                 className="bg-white rounded-lg shadow-lg overflow-hidden"
               >
                 <div className="relative w-full h-64">
+                  {imageLoadingStates[product.id] && (
+                    <ImageSkeleton className="absolute inset-0 w-full h-full rounded-t-lg" />
+                  )}
                   <Link href={`/products/${product.category}/${product.id}`}>
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      className="transition-transform duration-300 hover:scale-105 object-contain"
+                      className={`transition-all duration-300 hover:scale-105 object-contain ${
+                        imageLoadingStates[product.id] ? "opacity-0" : "opacity-100"
+                      }`}
+                      onLoad={() => handleImageLoad(product.id)}
+                      loading="lazy"
                     />
                   </Link>
                 </div>
