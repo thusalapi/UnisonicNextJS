@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "Unisonic Furniture",
     images: [
       {
-        url: "https://unisonic.lk/images/pantry2.png",
+        url: "https://unisonic.lk/images/unisonic.png",
         width: 1200,
         height: 630,
         alt: "Unisonic Custom Furniture Design",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "Unisonic - Premium Custom Furniture Design",
     description:
       "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship since 1995.",
-    images: ["https://unisonic.lk/images/pantry2.png"],
+    images: ["https://unisonic.lk/images/unisonic.png"],
   },
   verification: {
     google: "your-google-verification-code", // Add your Google Search Console verification code

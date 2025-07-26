@@ -4,7 +4,7 @@ export const seoConfig = {
   defaultTitle: "Unisonic - Premium Custom Furniture Design in Sri Lanka",
   defaultDescription:
     "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995.",
-  defaultImage: "/images/pantry2.png",
+  defaultImage: "/images/unisonic.png",
   social: {
     facebook: "https://www.facebook.com/unisonicsolutions",
     instagram: "https://www.instagram.com/unisonicfurniture/",
