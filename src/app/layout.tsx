@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
+import LocalSEOStructuredData from "@/components/LocalSEOStructuredData";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -21,18 +22,25 @@ export const metadata: Metadata = {
     template: "Unisonic | %s",
   },
   description:
-    "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving worldwide.",
+    "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving Colombo, Piliyandala, Negombo and nationwide.",
   keywords: [
     "custom furniture Sri Lanka",
-    "office furniture design",
-    "home furniture",
-    "pantry cupboards",
-    "bespoke furniture",
-    "interior design",
+    "furniture shop near me",
+    "office furniture Colombo",
+    "home furniture Piliyandala",
+    "pantry cupboards Negombo",
+    "bespoke furniture Sri Lanka",
+    "interior design Colombo",
+    "furniture store Sri Lanka",
+    "custom wardrobe Sri Lanka",
+    "office furniture near me",
+    "furniture manufacturer Sri Lanka",
+    "living room furniture Colombo",
+    "bedroom furniture Sri Lanka",
+    "dining furniture near me",
     "sustainable furniture",
     "aluminum furniture",
     "eco-friendly furniture",
-    "furniture manufacturer Sri Lanka",
   ],
   authors: [{ name: "Unisonic Furniture" }],
   creator: "Unisonic Furniture",
@@ -107,6 +115,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <LocalSEOStructuredData />
         {children}
         <Analytics />
         <AnalyticsProvider />
