@@ -10,10 +10,46 @@ const nextConfig = {
     // Enable compression
     compress: true,
 
+    // Trailing slash configuration
+    trailingSlash: false,
+
     // Enable experimental features for better performance
     experimental: {
         // optimizeCss: true, // Temporarily disabled due to critters dependency issues
         optimizePackageImports: ['react-icons'],
+    },
+
+    // Redirects for common URL variations
+    async redirects() {
+        return [
+            {
+                source: '/home',
+                destination: '/',
+                permanent: true,
+            },
+            {
+                source: '/index',
+                destination: '/',
+                permanent: true,
+            },
+            {
+                source: '/index.html',
+                destination: '/',
+                permanent: true,
+            },
+            // Handle trailing slashes consistently
+            {
+                source: '/:path*/',
+                has: [
+                    {
+                        type: 'host',
+                        value: 'unisonic.lk',
+                    },
+                ],
+                destination: '/:path*',
+                permanent: true,
+            },
+        ];
     },
 
     // Security headers

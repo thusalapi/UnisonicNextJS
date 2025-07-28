@@ -91,6 +91,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://unisonic.lk",
+    languages: {
+      en: "https://unisonic.lk",
+    },
   },
   category: "Business",
   classification: "Furniture Design and Manufacturing",
