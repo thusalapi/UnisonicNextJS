@@ -53,6 +53,37 @@ const nextConfig = {
                 destination: '/products',
                 permanent: true,
             },
+            // Category redirects for common variations
+            {
+                source: '/products/pantry',
+                destination: '/products/pantry-cupboard',
+                permanent: true,
+            },
+            {
+                source: '/products/pantry_cupboard',
+                destination: '/products/pantry-cupboard',
+                permanent: true,
+            },
+            {
+                source: '/products/living',
+                destination: '/products/living-room',
+                permanent: true,
+            },
+            {
+                source: '/products/living_room',
+                destination: '/products/living-room',
+                permanent: true,
+            },
+            {
+                source: '/products/stair',
+                destination: '/products/under-staircase-cabinets',
+                permanent: true,
+            },
+            {
+                source: '/products/custom',
+                destination: '/products/custom-made',
+                permanent: true,
+            },
             // Simple path redirects
             {
                 source: '/home',
@@ -70,7 +101,7 @@ const nextConfig = {
                 has: [
                     {
                         type: 'host',
-                        value: 'www.https://unisonic.lk',
+                        value: 'www.unisonic.lk',
                     },
                 ],
                 destination: 'https://unisonic.lk/:path*',

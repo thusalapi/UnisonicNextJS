@@ -25,5 +25,28 @@ export default function BlogsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Unisonic Furniture Blog",
+    description:
+      "Expert insights on furniture design, interior decorating tips, and custom furniture inspiration from Unisonic's experienced designers.",
+    url: "https://unisonic.lk/blogs",
+    publisher: {
+      "@type": "Organization",
+      name: "Unisonic Furniture",
+      url: "https://unisonic.lk",
+    },
+    mainEntityOfPage: "https://unisonic.lk/blogs",
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

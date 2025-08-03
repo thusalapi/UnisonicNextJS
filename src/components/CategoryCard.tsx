@@ -15,7 +15,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
 }) => {
   return (
     <Link
-      href={`/products/${name.toLowerCase().replace(" ", "-")}`}
+      href={`/products/${name.toLowerCase().replace(/\s+/g, "-")}`}
       className="block bg-white rounded-lg hover:bg-gray-200 transition-colors duration-300 shadow-lg"
     >
       <div className="relative w-full h-72">
