@@ -22,17 +22,7 @@ const nextConfig = {
     // Redirects for common URL variations
     async redirects() {
         return [
-            // Old HTML site redirects
-            {
-                source: '/home',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/index',
-                destination: '/',
-                permanent: true,
-            },
+            // Old HTML site redirects - specific first
             {
                 source: '/index.html',
                 destination: '/',
@@ -63,22 +53,27 @@ const nextConfig = {
                 destination: '/products',
                 permanent: true,
             },
-            // Handle www redirects
+            // Simple path redirects
+            {
+                source: '/home',
+                destination: '/',
+                permanent: true,
+            },
+            {
+                source: '/index',
+                destination: '/',
+                permanent: true,
+            },
+            // Handle www redirects (only if www is used)
             {
                 source: '/:path*',
                 has: [
                     {
                         type: 'host',
-                        value: 'www.unisonic.lk',
+                        value: 'www.https://unisonic.lk',
                     },
                 ],
                 destination: 'https://unisonic.lk/:path*',
-                permanent: true,
-            },
-            // Handle trailing slashes consistently - but exclude API routes and files
-            {
-                source: '/((?!api|_next|favicon.ico).*?)/',
-                destination: '/$1',
                 permanent: true,
             },
         ];
