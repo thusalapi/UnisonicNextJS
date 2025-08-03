@@ -22,6 +22,7 @@ const nextConfig = {
     // Redirects for common URL variations
     async redirects() {
         return [
+            // Old HTML site redirects
             {
                 source: '/home',
                 destination: '/',
@@ -37,16 +38,47 @@ const nextConfig = {
                 destination: '/',
                 permanent: true,
             },
-            // Handle trailing slashes consistently
             {
-                source: '/:path*/',
+                source: '/home.html',
+                destination: '/',
+                permanent: true,
+            },
+            {
+                source: '/about.html',
+                destination: '/about',
+                permanent: true,
+            },
+            {
+                source: '/contact.html',
+                destination: '/contact',
+                permanent: true,
+            },
+            {
+                source: '/services.html',
+                destination: '/services',
+                permanent: true,
+            },
+            {
+                source: '/products.html',
+                destination: '/products',
+                permanent: true,
+            },
+            // Handle www redirects
+            {
+                source: '/:path*',
                 has: [
                     {
                         type: 'host',
-                        value: 'unisonic.lk',
+                        value: 'www.unisonic.lk',
                     },
                 ],
-                destination: '/:path*',
+                destination: 'https://unisonic.lk/:path*',
+                permanent: true,
+            },
+            // Handle trailing slashes consistently - but exclude API routes and files
+            {
+                source: '/((?!api|_next|favicon.ico).*)/',
+                destination: '/:1',
                 permanent: true,
             },
         ];
@@ -81,6 +113,33 @@ const nextConfig = {
                     {
                         key: 'Content-Security-Policy',
                         value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://vercel.live https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://www.google-analytics.com https://analytics.google.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+                    }
+                ]
+            },
+            // SEO-specific headers for crawlers
+            {
+                source: '/sitemap.xml',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
+                    },
+                    {
+                        key: 'Content-Type',
+                        value: 'application/xml'
+                    }
+                ]
+            },
+            {
+                source: '/robots.txt',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
+                    },
+                    {
+                        key: 'Content-Type',
+                        value: 'text/plain'
                     }
                 ]
             }

@@ -89,12 +89,6 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
-  alternates: {
-    canonical: "https://unisonic.lk",
-    languages: {
-      en: "https://unisonic.lk",
-    },
-  },
   category: "Business",
   classification: "Furniture Design and Manufacturing",
   icons: {
@@ -106,6 +100,16 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   manifest: "/manifest.json",
+  other: {
+    "revisit-after": "7 days",
+    "content-language": "en",
+    distribution: "global",
+    rating: "general",
+    "geo.region": "LK",
+    "geo.placename": "Sri Lanka",
+    "geo.position": "6.9271;79.8612",
+    ICBM: "6.9271, 79.8612",
+  },
 };
 
 export default function RootLayout({
