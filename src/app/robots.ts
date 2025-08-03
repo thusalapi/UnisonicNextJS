@@ -1,10 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl =
-    process.env.NODE_ENV === "production"
-      ? "https://unisonicfurniture.lk"
-      : "https://unisonic.lk";
+  const baseUrl = "https://unisonic.lk";
 
   return {
     rules: [
