@@ -19,58 +19,17 @@ const nextConfig = {
         optimizePackageImports: ['react-icons'],
     },
 
-    // Redirects for common URL variations
+    // Essential redirects only
     async redirects() {
         return [
-            // Old HTML site redirects - specific first
-            {
-                source: '/index.html',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/home.html',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/about.html',
-                destination: '/about',
-                permanent: true,
-            },
-            {
-                source: '/contact.html',
-                destination: '/contact',
-                permanent: true,
-            },
-            {
-                source: '/services.html',
-                destination: '/services',
-                permanent: true,
-            },
-            {
-                source: '/products.html',
-                destination: '/products',
-                permanent: true,
-            },
-            // Category redirects for common variations
+            // Keep only essential product category redirects if they're actually needed
             {
                 source: '/products/pantry',
                 destination: '/products/pantry-cupboard',
                 permanent: true,
             },
             {
-                source: '/products/pantry_cupboard',
-                destination: '/products/pantry-cupboard',
-                permanent: true,
-            },
-            {
                 source: '/products/living',
-                destination: '/products/living-room',
-                permanent: true,
-            },
-            {
-                source: '/products/living_room',
                 destination: '/products/living-room',
                 permanent: true,
             },
@@ -84,18 +43,7 @@ const nextConfig = {
                 destination: '/products/custom-made',
                 permanent: true,
             },
-            // Simple path redirects
-            {
-                source: '/home',
-                destination: '/',
-                permanent: true,
-            },
-            {
-                source: '/index',
-                destination: '/',
-                permanent: true,
-            },
-            // Handle www redirects (only if www is used)
+            // WWW to non-WWW redirect (this is essential for SEO)
             {
                 source: '/:path*',
                 has: [
