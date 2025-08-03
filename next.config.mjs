@@ -77,8 +77,8 @@ const nextConfig = {
             },
             // Handle trailing slashes consistently - but exclude API routes and files
             {
-                source: '/((?!api|_next|favicon.ico).*)/',
-                destination: '/:1',
+                source: '/((?!api|_next|favicon.ico).*?)/',
+                destination: '/$1',
                 permanent: true,
             },
         ];
