@@ -19,33 +19,6 @@ const nextConfig = {
         optimizePackageImports: ['react-icons'],
     },
 
-    // Essential redirects only
-    async redirects() {
-        return [
-            // Product category redirects - only keep if these old URLs are actually being used
-            {
-                source: '/products/pantry',
-                destination: '/products/pantry-cupboard',
-                permanent: true,
-            },
-            {
-                source: '/products/living',
-                destination: '/products/living-room',
-                permanent: true,
-            },
-            {
-                source: '/products/stair',
-                destination: '/products/under-staircase-cabinets',
-                permanent: true,
-            },
-            {
-                source: '/products/custom',
-                destination: '/products/custom-made',
-                permanent: true,
-            },
-        ];
-    },
-
     // Security headers
     async headers() {
         return [
@@ -75,6 +48,60 @@ const nextConfig = {
                     {
                         key: 'Content-Security-Policy',
                         value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://vercel.live https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://www.google-analytics.com https://analytics.google.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+                    }
+                ]
+            },
+            // SEO files headers
+            {
+                source: '/sitemap.xml',
+                headers: [
+                    {
+                        key: 'Content-Type',
+                        value: 'application/xml'
+                    },
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
+                    }
+                ]
+            },
+            {
+                source: '/robots.txt',
+                headers: [
+                    {
+                        key: 'Content-Type',
+                        value: 'text/plain'
+                    },
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
+                    }
+                ]
+            },
+            // SEO files headers
+            {
+                source: '/sitemap.xml',
+                headers: [
+                    {
+                        key: 'Content-Type',
+                        value: 'application/xml'
+                    },
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
+                    }
+                ]
+            },
+            {
+                source: '/robots.txt',
+                headers: [
+                    {
+                        key: 'Content-Type',
+                        value: 'text/plain'
+                    },
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, s-maxage=86400'
                     }
                 ]
             }

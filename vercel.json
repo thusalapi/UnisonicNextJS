@@ -1,11 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "https://www.unisonic.lk/(.*)",
-      "destination": "https://unisonic.lk/$1",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/sitemap.xml",
