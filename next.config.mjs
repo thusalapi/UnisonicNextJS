@@ -22,7 +22,7 @@ const nextConfig = {
     // Essential redirects only
     async redirects() {
         return [
-            // Keep only essential product category redirects if they're actually needed
+            // Product category redirects - only keep if these old URLs are actually being used
             {
                 source: '/products/pantry',
                 destination: '/products/pantry-cupboard',
@@ -41,18 +41,6 @@ const nextConfig = {
             {
                 source: '/products/custom',
                 destination: '/products/custom-made',
-                permanent: true,
-            },
-            // WWW to non-WWW redirect (this is essential for SEO)
-            {
-                source: '/:path*',
-                has: [
-                    {
-                        type: 'host',
-                        value: 'www.unisonic.lk',
-                    },
-                ],
-                destination: 'https://unisonic.lk/:path*',
                 permanent: true,
             },
         ];
@@ -87,33 +75,6 @@ const nextConfig = {
                     {
                         key: 'Content-Security-Policy',
                         value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://vercel.live https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://www.google-analytics.com https://analytics.google.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';"
-                    }
-                ]
-            },
-            // SEO-specific headers for crawlers
-            {
-                source: '/sitemap.xml',
-                headers: [
-                    {
-                        key: 'Cache-Control',
-                        value: 'public, max-age=86400, s-maxage=86400'
-                    },
-                    {
-                        key: 'Content-Type',
-                        value: 'application/xml'
-                    }
-                ]
-            },
-            {
-                source: '/robots.txt',
-                headers: [
-                    {
-                        key: 'Cache-Control',
-                        value: 'public, max-age=86400, s-maxage=86400'
-                    },
-                    {
-                        key: 'Content-Type',
-                        value: 'text/plain'
                     }
                 ]
             }

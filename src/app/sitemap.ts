@@ -43,21 +43,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/blogs`,
       lastModified: new Date(),
       changeFrequency: "daily" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/furniture-shop-near-me`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
       priority: 0.9,
     },
   ];
