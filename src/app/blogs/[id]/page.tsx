@@ -1,59 +1,201 @@
-"use client";
 import React from "react";
-import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
 import { blogPosts } from "@/constants/blogData";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Image from "next/image";
-import img4 from "@/assets/images/img2.png";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import BlogCard from "@/components/BlogCard";
+import { Clock, User, ArrowLeft, Calendar } from "lucide-react";
 
-const BlogPostPage: React.FC = () => {
-  const { id } = useParams();
-  const post = blogPosts.find((post) => post.id === Number(id));
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-charcoal">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-green-950 to-black text-white flex items-center justify-center">
-        Post not found
-      </div>
-    );
+function renderContent(content: string): React.ReactNode[] {
+  const blocks = content.trim().split(/\n\n+/);
+  const nodes: React.ReactNode[] = [];
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i].trim();
+
+    if (!block) continue;
+
+    if (block.startsWith("## ")) {
+      nodes.push(
+        <h2
+          key={i}
+          className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-10 mb-4"
+        >
+          {block.slice(3)}
+        </h2>
+      );
+    } else if (block.startsWith("### ")) {
+      nodes.push(
+        <h3
+          key={i}
+          className="font-serif text-xl font-semibold text-charcoal mt-8 mb-3"
+        >
+          {block.slice(4)}
+        </h3>
+      );
+    } else if (block.split("\n").some((l) => l.trim().startsWith("- "))) {
+      const items = block
+        .split("\n")
+        .filter((l) => l.trim().startsWith("- "))
+        .map((l) => l.trim().slice(2));
+      nodes.push(
+        <ul key={i} className="my-5 space-y-2.5 pl-1">
+          {items.map((item, j) => (
+            <li key={j} className="flex items-start gap-3 text-charcoal-600">
+              <span className="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
+              <span className="leading-relaxed">{renderInline(item)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    } else {
+      nodes.push(
+        <p key={i} className="text-charcoal-600 leading-relaxed mb-5">
+          {renderInline(block)}
+        </p>
+      );
+    }
   }
 
+  return nodes;
+}
+
+export default function BlogPostPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const post = blogPosts.find((p) => p.id === Number(params.id));
+  if (!post) notFound();
+
+  const relatedPosts = blogPosts
+    .filter((p) => p.id !== post.id)
+    .slice(0, 2);
+
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Blog", href: "/blogs" },
+    {
+      label:
+        post.title.length > 40 ? post.title.slice(0, 40) + "…" : post.title,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-200 text-black">
+    <div className="flex flex-col min-h-screen bg-cream">
       <Navbar />
-      <div className="container w-2/4 mx-auto px-4 py-12 mb-12">
-        <Image
-          src={img4}
-          alt={post.title}
-          className="w-full h-64 object-cover rounded-lg mb-8 mt-44"
-          width={800}
-          height={256}
-        />
-        <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-        <div className="flex justify-between items-center mb-8">
-          <span className="text-gray-400">{post.author}</span>
-          <span className="text-gray-400">{post.date}</span>
-        </div>
-        <div className="prose prose-lg prose-invert max-w-none mb-8">
-          {post.content.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="mb-4">
-              {paragraph}
-            </p>
-          ))}
+
+      <main className="flex-grow pt-20">
+        {/* Hero Image */}
+        <div className="relative w-full h-[55vh] min-h-[300px] max-h-[480px] overflow-hidden bg-charcoal-900">
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            className="object-cover opacity-90"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-charcoal-900/20 to-transparent" />
+          <div className="absolute top-6 left-6 sm:left-8">
+            <span className="text-xs font-semibold uppercase tracking-widest text-white bg-brand px-4 py-1.5 rounded-full">
+              {post.category}
+            </span>
+          </div>
+          <div className="absolute bottom-3 right-4">
+            <span className="text-[10px] text-white/50">{post.imageCredit}</span>
+          </div>
         </div>
 
-        <Link
-          href="/blogs"
-          className="mt-4 px-4 py-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold transition duration-300"
-        >
-          Go Back to Blogs
-        </Link>
-      </div>
+        {/* Article */}
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="py-5">
+            <Breadcrumbs items={breadcrumbs} />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs text-stone mb-6">
+            <span className="flex items-center gap-1.5">
+              <User size={13} />
+              {post.author}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar size={13} />
+              {post.date}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Clock size={13} />
+              {post.readTime}
+            </span>
+          </div>
+
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal leading-tight mb-8">
+            {post.title}
+          </h1>
+
+          <p className="text-base sm:text-lg text-stone leading-relaxed border-l-4 border-gold pl-5 mb-10 italic">
+            {post.excerpt}
+          </p>
+
+          <div className="h-px bg-cream-300 mb-10" />
+
+          <div className="text-base sm:text-[1.0625rem]">
+            {renderContent(post.content)}
+          </div>
+
+          <div className="mt-14 pt-8 border-t border-cream-300 flex items-center justify-between">
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-brand-dark transition-colors"
+            >
+              <ArrowLeft size={15} />
+              Back to Blog
+            </Link>
+            <Link
+              href="/contact"
+              className="px-6 py-2.5 bg-brand text-white text-sm font-semibold rounded-full hover:bg-brand-light transition-colors"
+            >
+              Get a Quote
+            </Link>
+          </div>
+        </div>
+
+        {/* More Articles */}
+        {relatedPosts.length > 0 && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex-grow h-px bg-cream-300" />
+              <span className="text-xs text-stone uppercase tracking-widest font-semibold flex-shrink-0">
+                More Articles
+              </span>
+              <div className="flex-grow h-px bg-cream-300" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {relatedPosts.map((p) => (
+                <Link href={`/blogs/${p.id}`} key={p.id} className="flex">
+                  <BlogCard post={p} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
       <Footer />
     </div>
   );
-};
-
-export default BlogPostPage;
+}
