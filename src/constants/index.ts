@@ -182,7 +182,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-10",
     name: "Ottoman",
-    price: 199,
+    price: "",
     image: img10,
     category: "living-room",
     description:
@@ -191,7 +191,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-11",
     name: "Entertainment Center",
-    price: 799,
+    price: "",
     image: img11,
     category: "living-room",
     description:
@@ -200,7 +200,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-12",
     name: "Accent Chair",
-    price: 349,
+    price: "",
     image: img12,
     category: "living-room",
     description:
@@ -209,7 +209,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-13",
     name: "Console Table",
-    price: 249,
+    price: "",
     image: img13,
     category: "living-room",
     description:
@@ -218,7 +218,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-14",
     name: "Loveseat",
-    price: 699,
+    price: "",
     image: img14,
     category: "living-room",
     description: "A cozy loveseat that offers comfortable seating for two.",
@@ -572,7 +572,7 @@ const bedroomProducts: Product[] = [
   {
     id: "bedroom-1",
     name: "BDW 001 — Sliding Wardrobe",
-    price: 52500,
+    price: "",
     image: bedroomImg1,
     category: "bedroom",
     description: `60" x 24" x 84"`,
@@ -580,7 +580,7 @@ const bedroomProducts: Product[] = [
   {
     id: "bedroom-2",
     name: "BDW 002 — 3-Door Wardrobe",
-    price: 64800,
+    price: "",
     image: bedroomImg2,
     category: "bedroom",
     description: `72" x 24" x 84"`,
@@ -588,7 +588,7 @@ const bedroomProducts: Product[] = [
   {
     id: "bedroom-3",
     name: "BDW 003 — 2-Door Wardrobe",
-    price: 41200,
+    price: "",
     image: bedroomImg3,
     category: "bedroom",
     description: `48" x 20" x 80"`,
@@ -596,7 +596,7 @@ const bedroomProducts: Product[] = [
   {
     id: "bedroom-4",
     name: "BDW 004 — Walk-In Wardrobe",
-    price: 78000,
+    price: "",
     image: bedroomImg4,
     category: "bedroom",
     description: `84" x 24" x 84"`,
