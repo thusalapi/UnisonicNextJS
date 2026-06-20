@@ -200,10 +200,25 @@ export const categoryMetadata = {
       "personalized furniture",
     ],
   },
+  bedroom: {
+    title: "Bedroom Furniture",
+    description:
+      "Unisonic's custom bedroom furniture collection. Wardrobes, beds, dressing tables, and storage solutions built to your exact dimensions in Sri Lanka.",
+    keywords: [
+      ...furnitureKeywords.home,
+      "bedroom furniture Sri Lanka",
+      "custom wardrobes",
+      "built-in wardrobes",
+      "bedroom storage",
+      "dressing tables",
+      "bedroom sets",
+    ],
+  },
 };
 
 // Generate blog post metadata
 export const generateBlogMetadata = (post: {
+  id: number;
   title: string;
   excerpt: string;
   author: string;
@@ -213,7 +228,7 @@ export const generateBlogMetadata = (post: {
   return generatePageMetadata({
     title: post.title,
     description: post.excerpt,
-    path: `/blogs/${post.title.toLowerCase().replace(/\s+/g, "-")}`,
+    path: `/blogs/${post.id}`,
     type: "article",
     keywords: [
       ...furnitureKeywords.general,

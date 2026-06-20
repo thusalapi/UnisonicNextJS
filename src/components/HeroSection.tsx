@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ImageSkeleton from "./ImageSkeleton";
 
 import slide1 from "../assets/images/pantry3.png";
@@ -12,136 +13,158 @@ import slide3 from "../assets/images/pantry2.png";
 const slides = [
   {
     image: slide2,
-    title: "Office",
-    description: "Redefine your environment stylishly.",
+    eyebrow: "Office & Workspace",
+    title: "Where Productivity\nMeets Design",
+    description: "Precision-crafted office furniture built to inspire.",
+    cta: { label: "Shop Office", href: "/products/office" },
   },
   {
     image: slide1,
-    title: "Home",
-    description: "Style meets comfort at Home & Living.",
+    eyebrow: "Pantry & Kitchen",
+    title: "Your Kitchen,\nPerfectly Organised",
+    description: "Custom pantry cupboards tailored to your space.",
+    cta: { label: "Shop Pantry", href: "/products/pantry-cupboard" },
   },
   {
     image: slide3,
-    title: "Custom Made",
-    description: "Shape your space with bespoke designs",
+    eyebrow: "Bespoke Creations",
+    title: "Crafted to Your\nExact Vision",
+    description: "Completely custom furniture made to order.",
+    cta: { label: "Explore Custom", href: "/products/custom-made" },
   },
 ];
 
 const HeroSection = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [textAnimation, setTextAnimation] = useState(false);
-  const [imageLoadingStates, setImageLoadingStates] = useState<boolean[]>(
-    new Array(slides.length).fill(true)
+  const [current, setCurrent] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const [loadedImages, setLoadedImages] = useState<boolean[]>(
+    new Array(slides.length).fill(false)
   );
 
+  const goTo = (index: number) => {
+    if (animating || index === current) return;
+    setAnimating(true);
+    setCurrent(index);
+    setTimeout(() => setAnimating(false), 600);
+  };
+
+  const prev = () => goTo((current - 1 + slides.length) % slides.length);
+  const next = () => goTo((current + 1) % slides.length);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setCurrent((c) => (c + 1) % slides.length);
+    }, 7000);
+    return () => clearInterval(id);
+  }, []);
+
   const handleImageLoad = (index: number) => {
-    setImageLoadingStates((prev) => {
-      const newStates = [...prev];
-      newStates[index] = false;
-      return newStates;
+    setLoadedImages((prev) => {
+      const arr = [...prev];
+      arr[index] = true;
+      return arr;
     });
   };
 
-  const goToPreviousSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-    setTextAnimation(true);
-  };
-
-  const goToNextSlide = () => {
-    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    setTextAnimation(true);
-  };
-
-  useEffect(() => {
-    const intervalId = setInterval(goToNextSlide, 7000);
-    return () => clearInterval(intervalId);
-  }, []);
-
-  useEffect(() => {
-    if (textAnimation) {
-      const timer = setTimeout(() => setTextAnimation(false), 500);
-      return () => clearTimeout(timer);
-    }
-  }, [textAnimation]);
-
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full h-screen overflow-hidden bg-charcoal-900">
+      {/* Slides */}
       <div
-        className="absolute inset-0 flex transition-transform duration-1000 ease-in-out"
-        style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+        className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
+        style={{ transform: `translateX(-${current * 100}%)` }}
       >
-        {slides.map((slide, index) => (
-          <div key={index} className="relative w-full h-full flex-shrink-0">
-            {imageLoadingStates[index] && (
+        {slides.map((slide, i) => (
+          <div key={i} className="relative w-full h-full flex-shrink-0">
+            {!loadedImages[i] && (
               <ImageSkeleton className="absolute inset-0 w-full h-full" />
             )}
             <Image
               src={slide.image}
               alt={slide.title}
               fill
-              className={`object-cover transition-opacity duration-300 ${
-                imageLoadingStates[index] ? "opacity-0" : "opacity-100"
+              className={`object-cover transition-opacity duration-500 ${
+                loadedImages[i] ? "opacity-100" : "opacity-0"
               }`}
-              onLoad={() => handleImageLoad(index)}
-              priority={index === 0}
+              onLoad={() => handleImageLoad(i)}
+              priority={i === 0}
             />
-            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-60">
-              <div className="text-center text-white px-6 md:px-12 max-w-4xl">
-                <h1
-                  className={`text-6xl md:text-8xl lg:text-9xl font-extrabold mb-4 transition-transform duration-500 ${
-                    textAnimation
-                      ? "translate-x-full opacity-0"
-                      : "translate-x-0 opacity-100"
-                  }`}
-                  style={{ fontSize: "clamp(2rem, 8vw, 6rem)" }}
-                >
-                  {slide.title}
-                </h1>
-                <p
-                  className={`text-2xl md:text-2xl mb-8 transition-transform duration-500 delay-100 ${
-                    textAnimation
-                      ? "translate-x-full opacity-0"
-                      : "translate-x-0 opacity-100"
-                  }`}
-                >
-                  {slide.description}
-                </p>
-              </div>
-            </div>
+            {/* Gradient overlay — premium dark tint */}
+            <div className="absolute inset-0 bg-gradient-to-r from-charcoal-900/80 via-charcoal-900/50 to-transparent" />
           </div>
         ))}
       </div>
-      <div className="absolute inset-y-0 left-0 md:flex hidden items-center">
-        <button
-          onClick={goToPreviousSlide}
-          aria-label="Previous slide"
-          className="text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-r-full p-2 ml-4"
-        >
-          <FaArrowLeft className="h-8 w-8" />
-        </button>
+
+      {/* Content */}
+      <div className="absolute inset-0 flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div
+            key={current}
+            className="max-w-xl animate-fade-in-up"
+          >
+            <div className="text-gold text-xs uppercase tracking-widest font-semibold mb-4">
+              {slides[current].eyebrow}
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-5 whitespace-pre-line">
+              {slides[current].title}
+            </h1>
+            <p className="text-white/70 text-base sm:text-lg mb-8 max-w-sm leading-relaxed">
+              {slides[current].description}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={slides[current].cta.href}
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-charcoal font-semibold text-sm rounded-full hover:bg-cream-200 transition-colors"
+              >
+                {slides[current].cta.label}
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/products/all"
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/40 text-white font-medium text-sm rounded-full hover:bg-white/10 transition-colors"
+              >
+                All Collections
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="absolute inset-y-0 right-0 md:flex hidden items-center">
-        <button
-          onClick={goToNextSlide}
-          aria-label="Next slide"
-          className="text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-l-full p-2 mr-4"
-        >
-          <FaArrowRight className="h-8 w-8" />
-        </button>
-      </div>
-      <div className="absolute bottom-4 w-full flex justify-center gap-2">
-        {slides.map((_, index) => (
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={prev}
+        aria-label="Previous"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+      >
+        <ChevronLeft size={20} />
+      </button>
+      <button
+        onClick={next}
+        aria-label="Next"
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+      >
+        <ChevronRight size={20} />
+      </button>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+        {slides.map((_, i) => (
           <button
-            key={index}
-            aria-label={`Go to slide ${index + 1} - ${slides[index].title}`}
-            className={`w-3 h-3 rounded-full cursor-pointer transition-colors duration-300 ${
-              index === currentSlide
-                ? "bg-green-600"
-                : "bg-white bg-opacity-50 hover:bg-opacity-100"
+            key={i}
+            onClick={() => goTo(i)}
+            aria-label={`Slide ${i + 1}`}
+            className={`transition-all duration-300 rounded-full ${
+              i === current
+                ? "w-8 h-2 bg-gold"
+                : "w-2 h-2 bg-white/40 hover:bg-white/60"
             }`}
-            onClick={() => setCurrentSlide(index)}
           />
         ))}
+      </div>
+
+      {/* Slide counter */}
+      <div className="absolute bottom-8 right-8 text-white/40 text-xs font-mono">
+        {String(current + 1).padStart(2, "0")} /{" "}
+        {String(slides.length).padStart(2, "0")}
       </div>
     </div>
   );

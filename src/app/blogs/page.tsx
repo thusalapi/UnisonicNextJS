@@ -5,164 +5,227 @@ import { blogPosts } from "@/constants/blogData";
 import BlogCard from "@/components/BlogCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { FaSearch } from "react-icons/fa";
-import Image from "next/image";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { Search, X } from "lucide-react";
 
 const ITEMS_PER_PAGE = 6;
+const CATEGORIES = ["All", "Design", "Tips", "Trends"];
 
-const FurnitureBlogPage: React.FC = () => {
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Blog" },
+];
+
+export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Filter and search logic
   const filteredPosts = useMemo(() => {
     return blogPosts.filter((post) => {
+      const q = searchQuery.toLowerCase();
       const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+        !q ||
+        post.title.toLowerCase().includes(q) ||
+        post.excerpt.toLowerCase().includes(q) ||
+        post.category.toLowerCase().includes(q);
       const matchesCategory =
         activeCategory === "All" || post.category === activeCategory;
       return matchesSearch && matchesCategory;
     });
   }, [searchQuery, activeCategory]);
 
-  // Pagination logic
-  const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
-  const paginatedPosts = filteredPosts.slice(
+  const isFiltered = searchQuery !== "" || activeCategory !== "All";
+  const featuredPost = !isFiltered ? blogPosts[0] : null;
+  const postsForGrid = isFiltered ? filteredPosts : filteredPosts.slice(1);
+  const totalPages = Math.ceil(postsForGrid.length / ITEMS_PER_PAGE);
+  const gridPosts = postsForGrid.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
 
+  const handleCategory = (cat: string) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
-    setCurrentPage(1); // Reset to first page on search
+    setCurrentPage(1);
   };
 
-  const handleCategoryClick = (category: string) => {
-    setActiveCategory(category);
-    setCurrentPage(1); // Reset to first page on category change
+  const clearFilters = () => {
+    setSearchQuery("");
+    setActiveCategory("All");
+    setCurrentPage(1);
   };
+
   return (
-    <div className="min-h-screen bg-gray-200 text-black">
-      <Navbar textColor="text-black" />
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-5xl font-bold text-gray-800 mb-8 text-center mt-44">
-            Our Blog
-          </h1>
-          <p className="text-xl text-center max-w-2xl mx-auto">
-            Discover the latest trends, tips, and inspiration for your furniture
-            journey
-          </p>
-        </div>
-      </div>
+    <div className="flex flex-col min-h-screen bg-cream">
+      <Navbar />
 
-      <div className="w-3/4 mx-auto px-4">
-        {/* Search and Filter */}
-        <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
-          <div className="relative flex-1 max-w-md">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={handleSearch}
-              placeholder="Search articles..."
-              className="w-full px-4 py-2 pl-10 rounded-lg border focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-            <FaSearch className="absolute left-3 top-3 text-gray-400" />
-          </div>
-          <div className="flex gap-4">
-            {["All", "Design", "Tips", "Trends"].map((category) => (
-              <button
-                key={category}
-                onClick={() => handleCategoryClick(category)}
-                className={`px-4 py-2 rounded-full ${
-                  activeCategory === category
-                    ? "bg-green-600 text-white"
-                    : "bg-white hover:bg-green-50"
-                } transition-colors`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Featured Post */}
-        {searchQuery === "" && activeCategory === "All" && blogPosts[0] && (
-          <div className="mb-12">
-            <Link href={`/blogs/${blogPosts[0].id}`}>
-              <div className="group relative rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
-                <div className="aspect-w-16 aspect-h-9 relative">
-                  <Image
-                    src={blogPosts[0].imageUrl}
-                    alt={blogPosts[0].title}
-                    width={1200}
-                    height={400}
-                    priority
-                    className="object-cover w-full h-[400px]"
-                  />
-                  <div className="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-30 transition-all duration-300" />
-                  <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                    <span className="bg-green-600 px-4 py-1 rounded-full text-sm mb-4 inline-block">
-                      Featured
-                    </span>
-                    <h2 className="text-3xl font-bold mb-2">
-                      {blogPosts[0].title}
-                    </h2>
-                    <p className="text-gray-200">{blogPosts[0].excerpt}</p>
-                  </div>
-                </div>
+      <main className="flex-grow pt-20">
+        {/* Header */}
+        <div className="bg-white border-b border-cream-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <Breadcrumbs items={breadcrumbs} />
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+              <div>
+                <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+                  Insights & Ideas
+                </h1>
+                <p className="text-stone mt-2 max-w-lg text-sm leading-relaxed">
+                  Design tips, furniture guides, and inspiration from the
+                  Unisonic team.
+                </p>
               </div>
-            </Link>
-          </div>
-        )}
+              {/* Search */}
+              <div className="relative w-full sm:w-72 flex-shrink-0">
+                <Search
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone pointer-events-none"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={handleSearch}
+                  placeholder="Search articles…"
+                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-full border border-cream-300 bg-cream focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand text-charcoal placeholder:text-stone/60"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => {
+                      setSearchQuery("");
+                      setCurrentPage(1);
+                    }}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone hover:text-charcoal"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
 
-        <div className="relative flex py-8 items-center mb-12">
-          <div className="flex-grow border-t border-black"></div>
-          <span className="flex-shrink mx-4 text-black text-4xl font-semibold">
-            Blogs
-          </span>
-          <div className="flex-grow border-t border-black"></div>
+            {/* Category Pills */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => handleCategory(cat)}
+                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                    activeCategory === cat
+                      ? "bg-brand text-white"
+                      : "bg-cream-200 text-stone hover:bg-cream-300"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+              {isFiltered && (
+                <button
+                  onClick={clearFilters}
+                  className="px-4 py-1.5 rounded-full text-sm text-stone flex items-center gap-1.5 hover:text-charcoal"
+                >
+                  <X size={12} />
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Blog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {paginatedPosts.map((post) => (
-            <Link href={`/blogs/${post.id}`} key={post.id}>
-              <BlogCard post={post} />
-            </Link>
-          ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Featured Post */}
+          {featuredPost && (
+            <div className="mb-12">
+              <Link href={`/blogs/${featuredPost.id}`}>
+                <BlogCard post={featuredPost} featured />
+              </Link>
+            </div>
+          )}
+
+          {/* Section Divider */}
+          {featuredPost && gridPosts.length > 0 && (
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex-grow h-px bg-cream-300" />
+              <span className="text-xs text-stone uppercase tracking-widest font-semibold flex-shrink-0">
+                All Articles
+              </span>
+              <div className="flex-grow h-px bg-cream-300" />
+            </div>
+          )}
+
+          {/* Blog Grid */}
+          {gridPosts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {gridPosts.map((post) => (
+                <Link href={`/blogs/${post.id}`} key={post.id} className="flex">
+                  <BlogCard post={post} />
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-20">
+              <p className="font-serif text-2xl text-charcoal mb-2">
+                No articles found
+              </p>
+              <p className="text-stone text-sm mb-6">
+                Try a different search or browse all categories.
+              </p>
+              <button
+                onClick={clearFilters}
+                className="px-6 py-2.5 bg-brand text-white rounded-full text-sm font-medium hover:bg-brand-light transition-colors"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="mt-12 flex justify-center gap-2">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                (page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-10 h-10 rounded-full text-sm font-medium transition-colors ${
+                      currentPage === page
+                        ? "bg-brand text-white"
+                        : "bg-white border border-cream-300 text-stone hover:border-brand hover:text-brand"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                )
+              )}
+            </div>
+          )}
         </div>
 
-        {paginatedPosts.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-gray-600 text-lg">
-              No blog posts found matching your criteria.
-            </p>
-          </div>
-        )}
-
-        {/* Pagination */}
-        <div className="mt-16 flex justify-center gap-2 mb-12">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-            <button
-              key={page}
-              onClick={() => setCurrentPage(page)}
-              className={`w-10 h-10 rounded-full ${
-                currentPage === page
-                  ? "bg-green-600 text-white"
-                  : "bg-white hover:bg-green-50"
-              } transition-colors flex items-center justify-center`}
+        {/* CTA Banner */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="bg-brand rounded-2xl p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="text-white">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold mb-2">
+                Ready to transform your space?
+              </h2>
+              <p className="text-brand-100 text-sm max-w-md">
+                Speak with our design team and get a custom quote for your
+                project.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="flex-shrink-0 px-8 py-3.5 bg-white text-brand font-semibold rounded-full hover:bg-cream-100 transition-colors whitespace-nowrap text-sm"
             >
-              {page}
-            </button>
-          ))}
+              Get in Touch
+            </Link>
+          </div>
         </div>
-      </div>
+      </main>
+
       <Footer />
     </div>
   );
-};
-
-export default FurnitureBlogPage;
+}

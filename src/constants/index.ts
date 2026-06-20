@@ -57,6 +57,11 @@ import customImg3 from "@/assets/images/custom/wardobes2.png";
 import customImg4 from "@/assets/images/custom/wardobes3.png";
 import customImg5 from "@/assets/images/custom/wardobes4.png";
 
+import bedroomImg1 from "@/assets/images/custom/wardobes1.png";
+import bedroomImg2 from "@/assets/images/custom/wardobes2.png";
+import bedroomImg3 from "@/assets/images/custom/wardobes3.png";
+import bedroomImg4 from "@/assets/images/custom/wardobes4.png";
+
 import { Product, Category, NavLink } from "@/types";
 
 export const navLinks: NavLink[] = [
@@ -77,6 +82,7 @@ export const navLinks: NavLink[] = [
     href: "/products",
     dropdown: [
       { label: "Living Room", href: "/products/living-room" },
+      { label: "Bedroom", href: "/products/bedroom" },
       { label: "Office", href: "/products/office" },
       { label: "Children", href: "/products/children" },
       { label: "Pantry Cupboard", href: "/products/pantry-cupboard" },
@@ -100,6 +106,7 @@ export const navLinks: NavLink[] = [
 export const categories: Category[] = [
   { name: "All", slug: "all" },
   { name: "Living Room", slug: "living-room" },
+  { name: "Bedroom", slug: "bedroom" },
   { name: "Office", slug: "office" },
   { name: "Children", slug: "children" },
   { name: "Pantry Cupboard", slug: "pantry-cupboard" },
@@ -113,7 +120,7 @@ const livingRoomProducts: Product[] = [
     name: "DC 001-48/3D",
     price: 59550,
     image: img1,
-    category: "living-room",
+    category: "bedroom",
     description: `48" x 16" x 80" `,
   },
   {
@@ -129,7 +136,7 @@ const livingRoomProducts: Product[] = [
     name: "DRS 002",
     price: 16350,
     image: img3,
-    category: "living-room",
+    category: "bedroom",
     description: `24" x 16" x 72" `,
   },
   {
@@ -137,7 +144,7 @@ const livingRoomProducts: Product[] = [
     name: "WR 005-18",
     price: 53650,
     image: img4,
-    category: "living-room",
+    category: "bedroom",
     description: `48" x 18" x 72" `,
   },
   {
@@ -153,7 +160,7 @@ const livingRoomProducts: Product[] = [
     name: "WR 001-18",
     price: 35900,
     image: img7,
-    category: "living-room",
+    category: "bedroom",
     description: `32" x 18" x 72" `,
   },
   {
@@ -161,7 +168,7 @@ const livingRoomProducts: Product[] = [
     name: "WR-001-18M",
     price: 37550,
     image: img8,
-    category: "living-room",
+    category: "bedroom",
     description: `32" x 18" x 72" `,
   },
   {
@@ -169,13 +176,13 @@ const livingRoomProducts: Product[] = [
     name: "WR 004",
     price: 58000,
     image: img9,
-    category: "living-room",
+    category: "bedroom",
     description: `48" x 18" x 72" `,
   },
   {
     id: "living-10",
     name: "Ottoman",
-    price: 199,
+    price: "",
     image: img10,
     category: "living-room",
     description:
@@ -184,7 +191,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-11",
     name: "Entertainment Center",
-    price: 799,
+    price: "",
     image: img11,
     category: "living-room",
     description:
@@ -193,7 +200,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-12",
     name: "Accent Chair",
-    price: 349,
+    price: "",
     image: img12,
     category: "living-room",
     description:
@@ -202,7 +209,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-13",
     name: "Console Table",
-    price: 249,
+    price: "",
     image: img13,
     category: "living-room",
     description:
@@ -211,7 +218,7 @@ const livingRoomProducts: Product[] = [
   {
     id: "living-14",
     name: "Loveseat",
-    price: 699,
+    price: "",
     image: img14,
     category: "living-room",
     description: "A cozy loveseat that offers comfortable seating for two.",
@@ -229,7 +236,7 @@ const livingRoomProducts: Product[] = [
     name: "DRS 003",
     price: 21050,
     image: img16,
-    category: "living-room",
+    category: "bedroom",
     description: `32" x 16" x 75" `,
   },
   {
@@ -561,9 +568,45 @@ const customMadeProducts: Product[] = [
   },
 ];
 
+const bedroomProducts: Product[] = [
+  {
+    id: "bedroom-1",
+    name: "BDW 001 — Sliding Wardrobe",
+    price: "",
+    image: bedroomImg1,
+    category: "bedroom",
+    description: `60" x 24" x 84"`,
+  },
+  {
+    id: "bedroom-2",
+    name: "BDW 002 — 3-Door Wardrobe",
+    price: "",
+    image: bedroomImg2,
+    category: "bedroom",
+    description: `72" x 24" x 84"`,
+  },
+  {
+    id: "bedroom-3",
+    name: "BDW 003 — 2-Door Wardrobe",
+    price: "",
+    image: bedroomImg3,
+    category: "bedroom",
+    description: `48" x 20" x 80"`,
+  },
+  {
+    id: "bedroom-4",
+    name: "BDW 004 — Walk-In Wardrobe",
+    price: "",
+    image: bedroomImg4,
+    category: "bedroom",
+    description: `84" x 24" x 84"`,
+  },
+];
+
 export const products: Product[] = [
   ...livingRoomProducts,
   ...officeProducts,
+  ...bedroomProducts,
   ...childrenProducts,
   ...pantryCupboardProducts,
   ...underStaircaseCabinetsProducts,

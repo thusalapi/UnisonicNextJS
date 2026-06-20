@@ -29,8 +29,8 @@ export const organizationSchema: Organization = {
     },
   ],
   sameAs: [
-    "https://www.facebook.com/unisonicinterior",
-    "https://www.instagram.com/unisonicinterior",
+    "https://www.facebook.com/unisonicsolutions",
+    "https://www.instagram.com/unisonicfurniture/",
   ],
 };
 
@@ -47,7 +47,7 @@ export const localBusinessSchema: LocalBusiness = {
   priceRange: "$$",
   paymentAccepted: "Cash, Credit Card, Bank Transfer",
   currenciesAccepted: "LKR",
-  openingHours: ["Mo-Sa 08:00-18:00"],
+  openingHours: ["Mo-Fr 09:00-18:00", "Sa 09:00-16:00"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "173A, Siddamulla",

@@ -1,10 +1,23 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import aboutus from "@/assets/images/aboutus.png";
+import img20 from "@/assets/images/img20.png";
 import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
+import {
+  Ruler,
+  Leaf,
+  Clock,
+  Users,
+  ArrowRight,
+  MapPin,
+  Phone,
+  Mail,
+} from "lucide-react";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "About",
@@ -23,87 +36,337 @@ export const metadata: Metadata = generatePageMetadata({
   ],
 });
 
-const AboutPage = () => {
-  return (
-    <div className="bg-gray-200">
-      <Navbar textColor="text-black" />
-      <div className="container mx-auto px-4 py-16">
-        <h1 className="text-5xl font-bold text-gray-800 mb-12 mt-44">
-          About Unisonic
-        </h1>
+const values = [
+  {
+    icon: Ruler,
+    title: "Precision Craftsmanship",
+    description:
+      "Every dimension is taken from your actual space. Every edge is finished to specification. There is no shortcut in a well-made piece of furniture — and we haven't taken one in 30 years.",
+  },
+  {
+    icon: Leaf,
+    title: "Sustainable Materials",
+    description:
+      "We build with eco boards and aluminum — materials chosen for their environmental footprint as much as their performance. Lower carbon, longer life, better for the planet you live in.",
+  },
+  {
+    icon: Clock,
+    title: "Built to Last",
+    description:
+      "We don't design furniture for next season. We design it for the next decade. Every piece is built to hold its quality through years of daily use, not just look good on delivery day.",
+  },
+  {
+    icon: Users,
+    title: "Client-Centred Design",
+    description:
+      "Our range is a starting point, not a limit. Every project begins with your space, your life, and your vision. The design follows your brief — not the other way around.",
+  },
+];
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <Image
-              src={aboutus}
-              alt="Unisonic workshop"
-              width={600}
-              height={400}
-              className="rounded-lg shadow-lg"
-            />
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold text-gray-700 mb-4">
-              Our Story
-            </h2>
-            <p className="text-gray-600 mb-4">
-              Founded in 1995, Unisonic has been at the forefront of innovative
-              furniture design and manufacturing. Our journey began with a
-              passion for creating unique, high-quality pieces that blend
-              functionality with aesthetic appeal.
-            </p>
-            <p className="text-gray-600 mb-4">
-              Over the years, we&apos;ve grown from a small workshop to a
-              leading name in the furniture industry, never losing sight of our
-              commitment to craftsmanship and customer satisfaction.
-            </p>
-            <h2 className="text-2xl font-semibold text-gray-700 my-4">
-              Our Mission
-            </h2>
-            <p className="text-gray-600">
-              At Unisonic, our mission is to transform living spaces with
-              thoughtfully designed, meticulously crafted furniture. We strive
-              to combine traditional techniques with modern innovation, creating
-              pieces that are not just functional, but also works of art.
-            </p>
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "About" },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="flex flex-col min-h-screen bg-cream">
+      <Navbar />
+
+      <main className="flex-grow pt-20">
+        {/* ── Page Header ── */}
+        <div className="bg-white border-b border-cream-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <Breadcrumbs items={breadcrumbs} />
+            <div className="mt-5">
+              <div className="text-xs text-brand uppercase tracking-widest font-semibold mb-3">
+                Our Story
+              </div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal leading-tight max-w-2xl">
+                Crafting premium furniture since 1995
+              </h1>
+              <p className="text-stone mt-4 text-base leading-relaxed max-w-lg">
+                Three decades of custom furniture design, manufacturing, and
+                installation — all from our workshop in Piliyandala, Sri Lanka.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-20 pb-8">
-          <h2 className="text-2xl font-semibold text-gray-700 mb-6">
-            Our Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Quality",
-                description:
-                  "We never compromise on the quality of our materials or craftsmanship.",
-              },
-              {
-                title: "Innovation",
-                description:
-                  "We constantly push the boundaries of design and functionality.",
-              },
-              {
-                title: "Sustainability",
-                description:
-                  "We&apos;re committed to environmentally responsible practices in our production.",
-              },
-            ].map((value, index) => (
-              <div key={index} className="bg-gray-100 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-gray-600">{value.description}</p>
+        {/* ── Story Section ── */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Image */}
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
+                <Image
+                  src={aboutus}
+                  alt="Unisonic showroom and workshop"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                {/* Year badge */}
+                <div className="absolute bottom-6 left-6 bg-white rounded-xl px-5 py-4 shadow-card">
+                  <div className="font-serif text-3xl font-semibold text-brand leading-none">
+                    1995
+                  </div>
+                  <div className="text-xs text-stone mt-1">
+                    Year we were founded
+                  </div>
+                </div>
+              </div>
+              {/* Decorative accent */}
+              <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-gold/10 -z-10" />
+              <div className="absolute -top-4 -left-4 w-20 h-20 rounded-xl bg-brand/5 -z-10" />
+            </div>
+
+            {/* Story Text */}
+            <div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-6 leading-tight">
+                A workshop that became a
+                <span className="text-brand"> standard</span>
+              </h2>
+
+              <div className="space-y-4 text-stone text-sm leading-relaxed mb-8">
+                <p>
+                  Unisonic began in 1995 in Piliyandala with a single guiding
+                  principle: furniture should be built for the person who will
+                  use it, not adapted from something that already exists. That
+                  meant taking measurements from real rooms, understanding how
+                  people actually live, and refusing to cut corners in materials
+                  or construction.
+                </p>
+                <p>
+                  Over three decades, the scale has grown. The craft hasn&apos;t
+                  changed. We&apos;ve expanded from a local joinery into one of
+                  Sri Lanka&apos;s most trusted custom furniture manufacturers —
+                  building across six categories, serving homes and offices from
+                  Colombo to the south coast.
+                </p>
+                <p>
+                  Every piece we build is still made in our Piliyandala
+                  workshop. Every measurement is still taken from your actual
+                  space. Every material is still chosen for what it will do over
+                  ten years, not just what it looks like on delivery day.
+                </p>
+              </div>
+
+              {/* Pull Quote */}
+              <blockquote className="border-l-4 border-gold pl-6 py-1 mb-8">
+                <p className="font-serif text-lg text-charcoal italic leading-snug">
+                  &ldquo;We don&apos;t sell furniture. We build what your space
+                  needs.&rdquo;
+                </p>
+              </blockquote>
+
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white text-sm font-semibold rounded-full hover:bg-brand-light transition-colors"
+              >
+                Explore our collections
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Stats Strip ── */}
+        <div className="bg-brand">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
+              {[
+                { value: "1995", label: "Founded in Piliyandala" },
+                { value: "30+", label: "Years of craftsmanship" },
+                { value: "6", label: "Furniture categories" },
+                { value: "100%", label: "Custom built to order" },
+              ].map(({ value, label }) => (
+                <div key={label}>
+                  <div className="font-serif text-3xl sm:text-4xl font-semibold text-gold mb-1">
+                    {value}
+                  </div>
+                  <div className="text-xs text-brand-100 uppercase tracking-wider">
+                    {label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── Mission Statement ── */}
+        <section className="bg-white border-b border-cream-300">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 text-center">
+            <div className="text-xs text-brand uppercase tracking-widest font-semibold mb-5">
+              Our Mission
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal leading-tight mb-6">
+              &ldquo;To build furniture that earns its place in a home —
+              piece by piece, room by room, decade after decade.&rdquo;
+            </h2>
+            <div className="w-12 h-0.5 bg-gold mx-auto mb-6" />
+            <p className="text-stone text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+              We measure success not by how many pieces we ship, but by how many
+              of those pieces are still standing — still looking right, still
+              working perfectly — ten years after we delivered them. That long
+              view shapes every material we choose, every joint we make, and
+              every conversation we have with a client at the start of a project.
+            </p>
+          </div>
+        </section>
+
+        {/* ── Values ── */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <div className="text-center mb-12">
+            <div className="text-xs text-brand uppercase tracking-widest font-semibold mb-3">
+              What We Stand For
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+              Our Values
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {values.map(({ icon: Icon, title, description }, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl border border-cream-300 shadow-card p-8 flex gap-5"
+              >
+                <div className="w-11 h-11 rounded-xl bg-brand/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Icon size={20} className="text-brand" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-semibold text-charcoal mb-2">
+                    {title}
+                  </h3>
+                  <p className="text-stone text-sm leading-relaxed">
+                    {description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </section>
+
+        {/* ── Workshop & Showroom ── */}
+        <section className="bg-white border-t border-cream-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Text */}
+              <div>
+                <div className="text-xs text-brand uppercase tracking-widest font-semibold mb-3">
+                  Visit Us
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-5 leading-tight">
+                  Our showroom is in
+                  <br /> Piliyandala — and
+                  <br /> worth the visit
+                </h2>
+                <p className="text-stone text-sm leading-relaxed mb-8 max-w-md">
+                  The best way to understand what we do is to come and see it in
+                  person. Our Piliyandala showroom has finished pieces across all
+                  six categories, material samples you can touch, and a design
+                  team ready to talk through your project with no obligation.
+                </p>
+
+                <div className="space-y-4 mb-8">
+                  <div className="flex items-start gap-3">
+                    <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
+                    <div>
+                      <div className="text-sm font-medium text-charcoal">
+                        Showroom & Workshop
+                      </div>
+                      <div className="text-sm text-stone">
+                        173A, Siddamulla, Piliyandala, Sri Lanka
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone size={16} className="text-gold flex-shrink-0" />
+                    <a
+                      href="tel:+94777878663"
+                      className="text-sm text-stone hover:text-charcoal transition-colors"
+                    >
+                      +94 777 878 663
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail size={16} className="text-gold flex-shrink-0" />
+                    <a
+                      href="mailto:info@unisonic.lk"
+                      className="text-sm text-stone hover:text-charcoal transition-colors"
+                    >
+                      info@unisonic.lk
+                    </a>
+                  </div>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white text-sm font-semibold rounded-full hover:bg-brand-light transition-colors"
+                >
+                  Book a consultation
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+
+              {/* Image */}
+              <div className="relative">
+                <div className="rounded-2xl overflow-hidden aspect-[3/2]">
+                  <Image
+                    src={img20}
+                    alt="Unisonic furniture display"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/20 to-transparent" />
+                </div>
+                {/* Floating card */}
+                <div className="absolute -bottom-5 -left-5 bg-white rounded-xl shadow-card-hover px-6 py-4 border border-cream-300">
+                  <div className="text-xs text-stone uppercase tracking-wider mb-1">
+                    Open for visits
+                  </div>
+                  <div className="font-serif text-sm font-semibold text-charcoal">
+                    Mon – Sat, 9am – 6pm
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── CTA Banner ── */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="bg-brand rounded-2xl px-8 sm:px-12 py-12 flex flex-col sm:flex-row items-center justify-between gap-8">
+            <div className="text-white max-w-lg">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold mb-3">
+                Ready to work with us?
+              </h2>
+              <p className="text-brand-100 text-sm leading-relaxed">
+                Start with a conversation. Tell us about your space, your style,
+                and what you need — and we&apos;ll take it from there.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-brand font-semibold rounded-full hover:bg-cream-100 transition-colors text-sm whitespace-nowrap"
+              >
+                Get in Touch
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-8 py-3.5 border border-white/30 text-white font-medium rounded-full hover:bg-white/10 transition-colors text-sm whitespace-nowrap"
+              >
+                Browse Collections
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
       <Footer />
     </div>
   );
-};
-
-export default AboutPage;
+}
