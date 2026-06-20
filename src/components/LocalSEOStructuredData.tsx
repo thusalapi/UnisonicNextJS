@@ -4,25 +4,30 @@ import {
   websiteSchema,
 } from "@/lib/schema";
 
+const withContext = (schema: object) => ({
+  "@context": "https://schema.org",
+  ...schema,
+});
+
 export default function LocalSEOStructuredData() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema, null, 2),
+          __html: JSON.stringify(withContext(organizationSchema as object)),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema, null, 2),
+          __html: JSON.stringify(withContext(localBusinessSchema as object)),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema, null, 2),
+          __html: JSON.stringify(withContext(websiteSchema as object)),
         }}
       />
     </>

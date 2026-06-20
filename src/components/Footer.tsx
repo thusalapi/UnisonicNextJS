@@ -57,7 +57,7 @@ const Footer = () => {
                 <FaFacebookF size={14} />
               </a>
               <a
-                href="https://www.instagram.com/unisonicsolutions"
+                href="https://www.instagram.com/unisonicfurniture/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

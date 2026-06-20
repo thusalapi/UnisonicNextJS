@@ -17,6 +17,18 @@ const nextConfig = {
         ],
     },
 
+    // Redirect short/alternative category slugs to canonical versions
+    async redirects() {
+        return [
+            { source: '/products/living', destination: '/products/living-room', permanent: true },
+            { source: '/products/custom', destination: '/products/custom-made', permanent: true },
+            { source: '/products/pantry', destination: '/products/pantry-cupboard', permanent: true },
+            { source: '/products/stair', destination: '/products/under-stairbase-cabinets', permanent: true },
+            { source: '/products/bedroom-wardrobes', destination: '/products/bedroom', permanent: true },
+            { source: '/products/children-furniture', destination: '/products/children', permanent: true },
+        ];
+    },
+
     // Enable compression
     compress: true,
 
@@ -88,33 +100,6 @@ const nextConfig = {
                     }
                 ]
             },
-            // SEO files headers
-            {
-                source: '/sitemap.xml',
-                headers: [
-                    {
-                        key: 'Content-Type',
-                        value: 'application/xml'
-                    },
-                    {
-                        key: 'Cache-Control',
-                        value: 'public, max-age=86400, s-maxage=86400'
-                    }
-                ]
-            },
-            {
-                source: '/robots.txt',
-                headers: [
-                    {
-                        key: 'Content-Type',
-                        value: 'text/plain'
-                    },
-                    {
-                        key: 'Cache-Control',
-                        value: 'public, max-age=86400, s-maxage=86400'
-                    }
-                ]
-            }
         ]
     }
 };
