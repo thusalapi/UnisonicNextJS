@@ -59,7 +59,7 @@ const getStepDescription = (step: string) => {
 const ServicesPage = () => {
   return (
     <div className="bg-gray-200">
-      <Navbar textColor="text-black" />
+      <Navbar />
       <div className="container mx-auto px-4 py-12">
         <h1 className="text-5xl font-bold text-gray-800 mb-12 text-center mt-44">
           Our Services

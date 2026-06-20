@@ -22,7 +22,7 @@ const BlogPostPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-200 text-black">
-      <Navbar textColor="text-black" />
+      <Navbar />
       <div className="container w-2/4 mx-auto px-4 py-12 mb-12">
         <Image
           src={img4}

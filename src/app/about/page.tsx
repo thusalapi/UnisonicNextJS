@@ -25,82 +25,101 @@ export const metadata: Metadata = generatePageMetadata({
 
 const AboutPage = () => {
   return (
-    <div className="bg-gray-200">
-      <Navbar textColor="text-black" />
-      <div className="container mx-auto px-4 py-16">
-        <h1 className="text-5xl font-bold text-gray-800 mb-12 mt-44">
-          About Unisonic
-        </h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <Image
-              src={aboutus}
-              alt="Unisonic workshop"
-              width={600}
-              height={400}
-              className="rounded-lg shadow-lg"
-            />
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold text-gray-700 mb-4">
-              Our Story
-            </h2>
-            <p className="text-gray-600 mb-4">
-              Founded in 1995, Unisonic has been at the forefront of innovative
-              furniture design and manufacturing. Our journey began with a
-              passion for creating unique, high-quality pieces that blend
-              functionality with aesthetic appeal.
-            </p>
-            <p className="text-gray-600 mb-4">
-              Over the years, we&apos;ve grown from a small workshop to a
-              leading name in the furniture industry, never losing sight of our
-              commitment to craftsmanship and customer satisfaction.
-            </p>
-            <h2 className="text-2xl font-semibold text-gray-700 my-4">
-              Our Mission
-            </h2>
-            <p className="text-gray-600">
-              At Unisonic, our mission is to transform living spaces with
-              thoughtfully designed, meticulously crafted furniture. We strive
-              to combine traditional techniques with modern innovation, creating
-              pieces that are not just functional, but also works of art.
+    <div className="flex flex-col min-h-screen bg-cream">
+      <Navbar />
+      <main className="flex-grow pt-20">
+        <div className="bg-white border-b border-cream-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              About Unisonic
+            </h1>
+            <p className="text-stone mt-2">
+              Premium furniture craftsmanship since 1995
             </p>
           </div>
         </div>
 
-        <div className="mt-20 pb-8">
-          <h2 className="text-2xl font-semibold text-gray-700 mb-6">
-            Our Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Quality",
-                description:
-                  "We never compromise on the quality of our materials or craftsmanship.",
-              },
-              {
-                title: "Innovation",
-                description:
-                  "We constantly push the boundaries of design and functionality.",
-              },
-              {
-                title: "Sustainability",
-                description:
-                  "We&apos;re committed to environmentally responsible practices in our production.",
-              },
-            ].map((value, index) => (
-              <div key={index} className="bg-gray-100 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-gray-600">{value.description}</p>
-              </div>
-            ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center mb-16">
+            <div>
+              <Image
+                src={aboutus}
+                alt="Unisonic workshop"
+                width={600}
+                height={400}
+                className="rounded-2xl shadow-card w-full"
+              />
+            </div>
+            <div>
+              <h2 className="font-serif text-2xl font-semibold text-charcoal mb-4">
+                Our Story
+              </h2>
+              <p className="text-stone mb-4 leading-relaxed">
+                Founded in 1995, Unisonic has been at the forefront of innovative
+                furniture design and manufacturing. Our journey began with a
+                passion for creating unique, high-quality pieces that blend
+                functionality with aesthetic appeal.
+              </p>
+              <p className="text-stone mb-6 leading-relaxed">
+                Over the years, we&apos;ve grown from a small workshop to a
+                leading name in the furniture industry, never losing sight of our
+                commitment to craftsmanship and customer satisfaction.
+              </p>
+              <h2 className="font-serif text-2xl font-semibold text-charcoal mb-4">
+                Our Mission
+              </h2>
+              <p className="text-stone leading-relaxed">
+                At Unisonic, our mission is to transform living spaces with
+                thoughtfully designed, meticulously crafted furniture. We strive
+                to combine traditional techniques with modern innovation, creating
+                pieces that are not just functional, but also works of art.
+              </p>
+            </div>
+          </div>
+
+          <div className="pb-8">
+            <h2 className="font-serif text-2xl font-semibold text-charcoal mb-8">
+              Our Values
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  title: "Quality",
+                  description:
+                    "We never compromise on the quality of our materials or craftsmanship.",
+                },
+                {
+                  title: "Innovation",
+                  description:
+                    "We constantly push the boundaries of design and functionality.",
+                },
+                {
+                  title: "Sustainability",
+                  description:
+                    "We&apos;re committed to environmentally responsible practices in our production.",
+                },
+              ].map((value, index) => (
+                <div
+                  key={index}
+                  className="bg-white border border-cream-300 p-7 rounded-2xl shadow-card"
+                >
+                  <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center mb-4">
+                    <span className="text-brand font-bold text-sm">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
+                    {value.title}
+                  </h3>
+                  <p className="text-stone text-sm leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

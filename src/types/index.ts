@@ -19,3 +19,10 @@ export interface NavLink {
   href: string;
   dropdown?: { label: string; href: string }[];
 }
+
+export type SortOption =
+  | "default"
+  | "price-asc"
+  | "price-desc"
+  | "name-asc"
+  | "name-desc";

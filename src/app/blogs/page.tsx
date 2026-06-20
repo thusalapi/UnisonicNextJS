@@ -45,7 +45,7 @@ const FurnitureBlogPage: React.FC = () => {
   };
   return (
     <div className="min-h-screen bg-gray-200 text-black">
-      <Navbar textColor="text-black" />
+      <Navbar />
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="text-5xl font-bold text-gray-800 mb-8 text-center mt-44">

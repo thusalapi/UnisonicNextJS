@@ -20,7 +20,7 @@ const ContactPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b bg-gray-200 text-white">
-      <Navbar textColor="text-black" />
+      <Navbar />
       <div className="container mx-auto px-4 py-12 pb-36">
         <h1 className="text-5xl font-bold text-center mb-12 text-black mt-44">
           Contact Us
