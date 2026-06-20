@@ -8,6 +8,42 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BlogCard from "@/components/BlogCard";
 import { Clock, User, ArrowLeft, Calendar } from "lucide-react";
+import type { Metadata } from "next";
+
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ id: String(post.id) }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Promise<Metadata> {
+  const post = blogPosts.find((p) => p.id === Number(params.id));
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      url: `https://unisonic.lk/blogs/${post.id}`,
+      images: [{ url: post.image, width: 1200, height: 630, alt: post.title }],
+      publishedTime: post.date,
+      authors: [post.author],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
+    },
+    alternates: {
+      canonical: `https://unisonic.lk/blogs/${post.id}`,
+    },
+  };
+}
 
 function renderInline(text: string): React.ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/).map((part, i) => {
@@ -97,8 +133,31 @@ export default function BlogPostPage({
     },
   ];
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image,
+    datePublished: post.date,
+    author: { "@type": "Person", name: post.author },
+    publisher: {
+      "@type": "Organization",
+      name: "Unisonic Furniture",
+      logo: { "@type": "ImageObject", url: "https://unisonic.lk/logo.png" },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://unisonic.lk/blogs/${post.id}`,
+    },
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Navbar />
 
       <main className="flex-grow pt-20">

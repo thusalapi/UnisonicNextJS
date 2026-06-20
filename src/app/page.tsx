@@ -4,7 +4,6 @@ import HeroSection from "@/components/HeroSection";
 import FurnitureCategory from "@/components/FurnitureCategory";
 import ProductCard from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
-import StructuredData from "@/components/StructuredData";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -21,22 +20,26 @@ import aboutus from "@/assets/images/aboutus.png";
 import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = generatePageMetadata({
-  title: "",
-  description:
-    "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving island-wide.",
-  path: "/",
-  keywords: [
-    ...furnitureKeywords.general,
-    ...furnitureKeywords.home,
-    ...furnitureKeywords.office,
-    "furniture manufacturer Sri Lanka",
-    "interior design",
-    "sustainable furniture",
-    "eco-friendly furniture",
-    "aluminum furniture",
-  ],
-});
+export const metadata: Metadata = {
+  ...generatePageMetadata({
+    description:
+      "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving island-wide.",
+    path: "/",
+    keywords: [
+      ...furnitureKeywords.general,
+      ...furnitureKeywords.home,
+      ...furnitureKeywords.office,
+      "furniture manufacturer Sri Lanka",
+      "interior design",
+      "sustainable furniture",
+      "eco-friendly furniture",
+      "aluminum furniture",
+    ],
+  }),
+  title: {
+    absolute: "Unisonic | Premium Custom Furniture in Sri Lanka since 1995",
+  },
+};
 
 const trustItems = [
   { value: "30+", label: "Years of craft" },
@@ -86,8 +89,6 @@ export default function Home() {
 
   return (
     <>
-      <StructuredData type="organization" data={{}} />
-      <StructuredData type="website" data={{}} />
       <Navbar />
       <HeroSection />
 
