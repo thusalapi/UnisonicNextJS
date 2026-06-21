@@ -6,20 +6,20 @@ import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ImageSkeleton from "./ImageSkeleton";
 
-import slide1 from "../assets/images/pantry3.png";
-import slide2 from "../assets/images/hero-bg-1.png";
-import slide3 from "../assets/images/pantry2.png";
+import slide1 from "../assets/images/hero/hero-1.jpg";
+import slide2 from "../assets/images/hero/hero-2.jpg";
+import slide3 from "../assets/images/hero/hero-3.jpg";
 
 const slides = [
   {
-    image: slide2,
+    image: slide1,
     eyebrow: "Office & Workspace",
     title: "Where Productivity\nMeets Design",
     description: "Precision-crafted office furniture built to inspire.",
     cta: { label: "Shop Office", href: "/products/office" },
   },
   {
-    image: slide1,
+    image: slide2,
     eyebrow: "Pantry & Kitchen",
     title: "Your Kitchen,\nPerfectly Organised",
     description: "Custom pantry cupboards tailored to your space.",
