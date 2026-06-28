@@ -163,9 +163,17 @@ const Footer = () => {
             &copy; {year} Unisonic Interior Solutions Pvt Ltd. All rights
             reserved.
           </p>
-          <p className="text-xs text-white/40">
-            Crafting premium furniture since 1995
-          </p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy-policy"
+              className="text-xs text-white/60 hover:text-white transition-colors"
+            >
+              Privacy &amp; Cookie Policy
+            </Link>
+            <span className="text-xs text-white/40">
+              Crafting premium furniture since 1995
+            </span>
+          </div>
         </div>
       </div>
     </footer>

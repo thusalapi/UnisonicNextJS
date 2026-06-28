@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
+import CookieConsent from "@/components/CookieConsent";
 import LocalSEOStructuredData from "@/components/LocalSEOStructuredData";
 import "./globals.css";
 
@@ -133,6 +134,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <AnalyticsProvider />
+        <CookieConsent />
       </body>
     </html>
   );

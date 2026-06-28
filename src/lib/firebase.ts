@@ -1,6 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
 import { getAnalytics, Analytics } from "firebase/analytics";
+import { hasAnalyticsConsent } from "./consent";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -22,9 +23,16 @@ app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 // Initialize Analytics only on client side
 let analytics: Analytics | null = null;
 
-// Function to get analytics instance
+// Function to get analytics instance.
+// Analytics is only initialised after the visitor has granted consent, so no
+// Google Analytics / Firebase cookies are set or events sent until then.
 export const getAnalyticsInstance = (): Analytics | null => {
-  if (typeof window !== "undefined" && !analytics && app) {
+  if (
+    typeof window !== "undefined" &&
+    !analytics &&
+    app &&
+    hasAnalyticsConsent()
+  ) {
     analytics = getAnalytics(app);
   }
   return analytics;
