@@ -24,6 +24,8 @@ const nextConfig = {
             { source: '/products/custom', destination: '/products/custom-made', permanent: true },
             { source: '/products/pantry', destination: '/products/pantry-cupboard', permanent: true },
             { source: '/products/stair', destination: '/products/under-stairbase-cabinets', permanent: true },
+            { source: '/products/under-staircase-cabinets', destination: '/products/under-stairbase-cabinets', permanent: true },
+            { source: '/products/under-staircase-cabinets/:id', destination: '/products/under-stairbase-cabinets/:id', permanent: true },
             { source: '/products/bedroom-wardrobes', destination: '/products/bedroom', permanent: true },
             { source: '/products/children-furniture', destination: '/products/children', permanent: true },
         ];

@@ -174,7 +174,7 @@ export const categoryMetadata = {
       "children storage",
     ],
   },
-  "under-staircase-cabinets": {
+  "under-stairbase-cabinets": {
     title: "Under Staircase Cabinets",
     description:
       "Transform unused space under stairs into functional storage. Custom-designed under staircase cabinets and storage solutions.",

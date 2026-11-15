@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/constants/blogData";
+import { categories, products } from "@/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://unisonic.lk";
@@ -50,20 +51,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Product category pages
-  const productCategories = [
-    "living-room",
-    "office",
-    "pantry-cupboard",
-    "under-staircase-cabinets",
-    "children",
-    "custom-made",
-  ];
-  const productCategoryPages = productCategories.map((category) => ({
-    url: `${baseUrl}/products/${category}`,
+  // Product category pages (same slugs the site links to)
+  const productCategoryPages = categories.map(({ slug }) => ({
+    url: `${baseUrl}/products/${slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: 0.8,
+    priority: slug === "all" ? 0.6 : 0.8,
+  }));
+
+  // Individual product pages, under the category each product belongs to
+  const productPages = products.map((product) => ({
+    url: `${baseUrl}/products/${product.category}/${product.id}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
   }));
 
   // Blog pages
@@ -74,5 +75,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...productCategoryPages, ...blogPages];
+  return [...staticPages, ...productCategoryPages, ...productPages, ...blogPages];
 }
