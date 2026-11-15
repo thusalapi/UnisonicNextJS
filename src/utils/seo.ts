@@ -149,9 +149,9 @@ export const categoryMetadata = {
     ],
   },
   "pantry-cupboard": {
-    title: "Pantry Cupboards",
+    title: "Pantry Cupboards in Sri Lanka | Custom Designs",
     description:
-      "Maximize your kitchen storage with Unisonic's custom pantry cupboards. Modular designs, efficient organization, and premium materials.",
+      "Custom pantry cupboards made in Sri Lanka at our Piliyandala workshop since 1995. Modern and woodgrain designs, island-wide delivery and installation. Free quote.",
     keywords: [
       ...furnitureKeywords.pantry,
       "kitchen cupboards",

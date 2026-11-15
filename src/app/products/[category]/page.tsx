@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { categories } from "@/constants";
+import { categoryContent } from "@/constants/categoryContent";
 import { getProductsByCategory, sortProducts } from "@/utils/productUtils";
 import { SortOption } from "@/types";
 
@@ -44,6 +45,17 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
     return sortProducts(filtered, sort);
   }, [allProducts, searchQuery, sort]);
 
+  const content = categoryContent[params.category];
+  const faqSchema = content && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
@@ -60,11 +72,18 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <Breadcrumbs items={breadcrumbs} />
             <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-3">
-              {params.category === "all"
-                ? "All Collections"
-                : `${categoryName} Collection`}
+              {content
+                ? content.heading
+                : params.category === "all"
+                  ? "All Collections"
+                  : `${categoryName} Collection`}
             </h1>
-            <p className="text-stone mt-1 text-sm">
+            {content && (
+              <p className="text-charcoal-600 mt-3 max-w-3xl leading-relaxed">
+                {content.intro}
+              </p>
+            )}
+            <p className={`text-stone text-sm ${content ? "mt-2" : "mt-1"}`}>
               {displayProducts.length} piece
               {displayProducts.length !== 1 ? "s" : ""} available
             </p>
@@ -221,6 +240,48 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
                 Request a Custom Order
               </Link>
             </div>
+          )}
+
+          {/* Category guide + FAQ (SEO copy) */}
+          {content && (
+            <section className="mt-16 grid gap-10 lg:grid-cols-2">
+              <div className="space-y-8">
+                {content.sections.map((section) => (
+                  <div key={section.title}>
+                    <h2 className="font-serif text-2xl font-semibold text-charcoal mb-3">
+                      {section.title}
+                    </h2>
+                    <p className="text-charcoal-600 leading-relaxed">
+                      {section.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <h2 className="font-serif text-2xl font-semibold text-charcoal mb-4">
+                  Frequently asked questions
+                </h2>
+                <div className="divide-y divide-cream-300 bg-white rounded-2xl border border-cream-300">
+                  {content.faqs.map((faq) => (
+                    <details key={faq.question} className="group p-5">
+                      <summary className="cursor-pointer list-none font-medium text-charcoal flex justify-between gap-4">
+                        <h3 className="text-base">{faq.question}</h3>
+                        <span className="text-brand transition-transform group-open:rotate-45">
+                          +
+                        </span>
+                      </summary>
+                      <p className="mt-3 text-sm text-charcoal-600 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+              />
+            </section>
           )}
         </div>
       </main>

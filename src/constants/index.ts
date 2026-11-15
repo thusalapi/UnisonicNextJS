@@ -460,37 +460,39 @@ const childrenProducts: Product[] = [
 const pantryCupboardProducts: Product[] = [
   {
     id: "pantry-1",
-    name: "Pantry Cupboard",
+    name: "Two-Tone Kitchen Pantry Cupboard",
     price: "",
     image: pantryImg1,
     category: "pantry-cupboard",
-    description: "A spacious pantry cupboard to keep your kitchen organized.",
+    description:
+      "A two-tone kitchen pantry cupboard with open spice shelves, a built-in wine rack and pull-out basket storage for dry goods.",
   },
   {
     id: "pantry-2",
-    name: "Pantry Cupboard",
+    name: "Tall Pantry Cupboard with Shelves",
     price: "",
     image: pantryImg2,
     category: "pantry-cupboard",
     description:
-      "A stylish pantry cupboard with ample storage for kitchen essentials.",
+      "A tall pantry cupboard with adjustable shelves for jars, crockery and dry goods, built to sit flush with your kitchen cabinets.",
   },
   {
     id: "pantry-3",
-    name: "Pantry Cupboard",
+    name: "Pull-Out Tall Pantry Unit",
     price: "",
     image: pantryImg3,
     category: "pantry-cupboard",
-    description: "A modern pantry cupboard to keep your kitchen clutter-free.",
+    description:
+      "A modern pull-out pantry unit that turns a narrow gap into easy-reach storage, finished in a woodgrain laminate.",
   },
   {
     id: "pantry-4",
-    name: "Pantry Cupboard",
+    name: "Modern Pantry Base Cabinets",
     price: "",
     image: pantryImg4,
     category: "pantry-cupboard",
     description:
-      "A versatile pantry cupboard with adjustable shelves for storage.",
+      "Modern pantry base cabinets with deep drawers and adjustable shelves that keep your kitchen clutter-free.",
   },
 ];
 
