@@ -140,13 +140,13 @@ const HeroSection = () => {
       <button
         onClick={next}
         aria-label="Next"
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+        className="absolute right-4 min-[521px]:right-[calc(clamp(0.75rem,2.5vw,3rem)+clamp(2.75rem,3.2vw,3.5rem)+1.5rem)] top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
       >
         <ChevronRight size={20} />
       </button>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+      <div className="absolute bottom-20 min-[521px]:bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -162,7 +162,7 @@ const HeroSection = () => {
       </div>
 
       {/* Slide counter */}
-      <div className="absolute bottom-8 right-8 text-white/40 text-xs font-mono">
+      <div className="absolute bottom-20 right-6 min-[521px]:bottom-8 min-[521px]:right-8 text-white/40 text-xs font-mono">
         {String(current + 1).padStart(2, "0")} /{" "}
         {String(slides.length).padStart(2, "0")}
       </div>

@@ -7,7 +7,7 @@ export const seoConfig = {
   defaultImage: "/images/unisonic.png",
   social: {
     facebook: "https://www.facebook.com/unisonicsolutions",
-    instagram: "https://www.instagram.com/unisonicfurniture/",
+    linkedin: "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited",
   },
 };
 

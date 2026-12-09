@@ -3,12 +3,20 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Phone, Mail, CheckCircle } from "lucide-react";
+import { ArrowLeft, Phone, Mail, CheckCircle, MessageSquare } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getProductById, getProductsByCategory } from "@/utils/productUtils";
+import {
+  ENQUIRY_EMAIL,
+  PHONE_TEL,
+  SITE_URL,
+  buildWhatsAppMessageUrl,
+} from "@/lib/contact";
+import { trackButtonClick } from "@/utils/analytics";
 
 const formatPrice = (price: number | string) =>
   `Rs. ${Number(price).toLocaleString()}`;
@@ -63,6 +71,28 @@ export default function ProductPage({
   const relatedProducts = getProductsByCategory(product.category)
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
+
+  // Enquiry links pre-filled with this product's details
+  const productUrl = `${SITE_URL}/products/${product.category}/${product.id}`;
+  const productSummary = [
+    formatCategory(product.category),
+    product.price ? formatPrice(product.price) : null,
+    product.description || null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const whatsappUrl = buildWhatsAppMessageUrl(
+    `Hi Unisonic, I'm interested in ${product.name} (${productSummary}). Is it available? ${productUrl}`
+  );
+  const emailUrl =
+    `mailto:${ENQUIRY_EMAIL}` +
+    `?subject=${encodeURIComponent(`Enquiry: ${product.name}`)}` +
+    `&body=${encodeURIComponent(
+      `Hi Unisonic,\n\nI'm interested in ${product.name} (${productSummary}).\n${productUrl}\n\n`
+    )}`;
+  const contactUrl = `/contact?product=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}`;
+  const track = (action: string) =>
+    trackButtonClick(`product_${action}`, `${product.category}/${product.id}`);
 
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -162,20 +192,42 @@ export default function ProductPage({
 
                 {/* CTAs */}
                 <div className="space-y-3 mt-auto">
-                  <Link
-                    href="/contact"
-                    className="flex items-center justify-center gap-2 w-full bg-brand text-white py-3.5 rounded-xl font-semibold hover:bg-brand-light transition-colors"
-                  >
-                    <Phone size={16} />
-                    Enquire About This Piece
-                  </Link>
                   <a
-                    href="mailto:info@unisonic.lk"
-                    className="flex items-center justify-center gap-2 w-full border border-brand text-brand py-3.5 rounded-xl font-medium hover:bg-brand-50 transition-colors"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("whatsapp")}
+                    className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-3.5 rounded-xl font-semibold hover:bg-[#1EBE5A] transition-colors"
                   >
-                    <Mail size={16} />
-                    Email Us
+                    <FaWhatsapp size={20} aria-hidden="true" />
+                    Enquire on WhatsApp
                   </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a
+                      href={PHONE_TEL}
+                      onClick={() => track("call")}
+                      className="flex items-center justify-center gap-2 border border-brand text-brand py-3 rounded-xl text-sm font-medium hover:bg-brand-50 transition-colors"
+                    >
+                      <Phone size={16} aria-hidden="true" />
+                      Call Us
+                    </a>
+                    <Link
+                      href={contactUrl}
+                      onClick={() => track("message")}
+                      className="flex items-center justify-center gap-2 border border-brand text-brand py-3 rounded-xl text-sm font-medium hover:bg-brand-50 transition-colors"
+                    >
+                      <MessageSquare size={16} aria-hidden="true" />
+                      Send Message
+                    </Link>
+                    <a
+                      href={emailUrl}
+                      onClick={() => track("email")}
+                      className="flex items-center justify-center gap-2 border border-brand text-brand py-3 rounded-xl text-sm font-medium hover:bg-brand-50 transition-colors"
+                    >
+                      <Mail size={16} aria-hidden="true" />
+                      Email Us
+                    </a>
+                  </div>
                   <Link
                     href={`/products/${product.category}`}
                     className="flex items-center justify-center gap-2 w-full text-stone py-3 text-sm hover:text-charcoal transition-colors"

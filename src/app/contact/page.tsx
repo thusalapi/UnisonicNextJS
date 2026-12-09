@@ -3,7 +3,7 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Mail,
@@ -13,7 +13,11 @@ import {
   Send,
   CheckCircle,
   ArrowRight,
+  AlertCircle,
 } from "lucide-react";
+import { sendEnquiry } from "@/lib/emailjs";
+import { buildWhatsAppUrl } from "@/lib/contact";
+import { trackContactFormSubmission } from "@/utils/analytics";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -24,8 +28,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Email Us",
-    value: "info@unisonic.lk",
-    href: "mailto:info@unisonic.lk",
+    value: "unisonic.enquiries@gmail.com",
+    href: "mailto:unisonic.enquiries@gmail.com",
     detail: "We reply within one business day",
   },
   {
@@ -80,6 +84,29 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  // Spam trap: real visitors never see or fill this field.
+  const [honeypot, setHoneypot] = useState("");
+
+  // Pre-fill the form when coming from a product page (/contact?product=...&category=...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product");
+    if (!product) return;
+    const category = params.get("category") ?? "";
+    const interestByCategory: Record<string, string> = {
+      bedroom: "Bedroom furniture",
+      "living-room": "Living room furniture",
+      office: "Office furniture",
+      "pantry-cupboard": "Pantry cupboard",
+      "custom-made": "Custom furniture order",
+    };
+    setFormData((current) => ({
+      ...current,
+      interest: interestByCategory[category] ?? "General enquiry",
+      message: current.message || `I'm interested in ${product}. `,
+    }));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -91,10 +118,30 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Bots fill hidden fields; pretend success without sending anything.
+    if (honeypot) {
+      setIsSubmitted(true);
+      return;
+    }
+
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1000));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    setSubmitError(false);
+    try {
+      await sendEnquiry({ ...formData, page: window.location.href });
+      setIsSubmitted(true);
+      try {
+        trackContactFormSubmission("contact_form");
+      } catch {
+        // Analytics must never block a successful enquiry.
+      }
+    } catch (error) {
+      console.error("Contact form failed to send:", error);
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -201,6 +248,21 @@ export default function ContactPage() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
+                      {/* Spam trap, hidden from people and screen readers */}
+                      <div aria-hidden="true" className="hidden">
+                        <label>
+                          Leave this field empty
+                          <input
+                            type="text"
+                            name="website"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={honeypot}
+                            onChange={(e) => setHoneypot(e.target.value)}
+                          />
+                        </label>
+                      </div>
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         {/* Name */}
                         <div>
@@ -287,6 +349,32 @@ export default function ContactPage() {
                           className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors resize-none"
                         />
                       </div>
+
+                      {submitError && (
+                        <div
+                          role="alert"
+                          className="flex gap-3 items-start p-4 rounded-xl border border-red-200 bg-red-50 text-sm text-red-800"
+                        >
+                          <AlertCircle size={18} className="flex-shrink-0 mt-0.5" aria-hidden="true" />
+                          <p>
+                            Sorry, your message couldn&apos;t be sent. Please try again,
+                            or{" "}
+                            <a
+                              href={buildWhatsAppUrl("/contact")}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold underline"
+                            >
+                              message us on WhatsApp
+                            </a>{" "}
+                            or call{" "}
+                            <a href="tel:+94777878663" className="font-semibold underline">
+                              +94 777 878 663
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      )}
 
                       <button
                         type="submit"

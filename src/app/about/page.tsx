@@ -293,10 +293,10 @@ export default function AboutPage() {
                   <div className="flex items-center gap-3">
                     <Mail size={16} className="text-gold flex-shrink-0" />
                     <a
-                      href="mailto:info@unisonic.lk"
+                      href="mailto:unisonic.enquiries@gmail.com"
                       className="text-sm text-stone hover:text-charcoal transition-colors"
                     >
-                      info@unisonic.lk
+                      unisonic.enquiries@gmail.com
                     </a>
                   </div>
                 </div>

@@ -37,7 +37,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
           },
           sameAs: [
             "https://www.facebook.com/unisonicsolutions",
-            "https://www.instagram.com/unisonicfurniture/",
+            "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited",
           ],
           hasOfferCatalog: {
             "@type": "OfferCatalog",

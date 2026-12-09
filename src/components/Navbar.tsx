@@ -4,7 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Search, X, Menu, ChevronDown } from "lucide-react";
+import { Search, X, Menu, ChevronDown, Phone } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
+import { trackButtonClick } from "@/utils/analytics";
 import logo from "../../public/logo.png";
 import { navLinks } from "../constants";
 import { searchProducts } from "../utils/productUtils";
@@ -159,9 +161,27 @@ const Navbar: React.FC = () => {
                 <Search size={20} />
               </button>
 
+              {/* Call: icon on mobile, number on desktop */}
+              <a
+                href={PHONE_TEL}
+                onClick={() => trackButtonClick("navbar_call", window.location.href)}
+                aria-label={`Call Unisonic on ${PHONE_DISPLAY}`}
+                className="xl:hidden p-2 rounded-full text-brand hover:bg-cream-200 transition-colors"
+              >
+                <Phone size={20} aria-hidden="true" />
+              </a>
+              <a
+                href={PHONE_TEL}
+                onClick={() => trackButtonClick("navbar_call", window.location.href)}
+                className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2.5 border border-brand text-brand text-sm font-medium rounded-full hover:bg-brand hover:text-white transition-colors duration-200"
+              >
+                <Phone size={16} aria-hidden="true" />
+                {PHONE_DISPLAY}
+              </a>
+
               <Link
                 href="/contact"
-                className="hidden lg:inline-flex items-center px-5 py-2.5 bg-brand text-white text-sm font-medium rounded-full hover:bg-brand-light transition-colors duration-200"
+                className="hidden lg:inline-flex items-center whitespace-nowrap px-5 py-2.5 bg-brand text-white text-sm font-medium rounded-full hover:bg-brand-light transition-colors duration-200"
               >
                 Get a Quote
               </Link>
@@ -414,7 +434,7 @@ const Navbar: React.FC = () => {
                 Get a Quote
               </Link>
               <div className="mt-4 text-xs text-stone text-center">
-                +94 777 878 663 · info@unisonic.lk
+                +94 777 878 663 · unisonic.enquiries@gmail.com
               </div>
             </div>
           </div>

@@ -9,7 +9,7 @@ export const organizationSchema: Organization = {
   description:
     "Premium custom furniture design and manufacturing company in Sri Lanka since 1995",
   foundingDate: "1995",
-  email: "info@unisonic.lk",
+  email: "unisonic.enquiries@gmail.com",
   telephone: "+94777878663",
   address: [
     {
@@ -30,7 +30,7 @@ export const organizationSchema: Organization = {
   ],
   sameAs: [
     "https://www.facebook.com/unisonicsolutions",
-    "https://www.instagram.com/unisonicfurniture/",
+    "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited",
   ],
 };
 
@@ -43,7 +43,7 @@ export const localBusinessSchema: LocalBusiness = {
     "Custom furniture design, office furniture, home furniture, pantry cupboards, and interior design services in Sri Lanka",
   url: "https://unisonic.lk",
   telephone: "+94777878663",
-  email: "info@unisonic.lk",
+  email: "unisonic.enquiries@gmail.com",
   priceRange: "$$",
   paymentAccepted: "Cash, Credit Card, Bank Transfer",
   currenciesAccepted: "LKR",

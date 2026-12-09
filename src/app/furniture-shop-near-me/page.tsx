@@ -52,7 +52,7 @@ export default function FurnitureShopNearMe() {
                     <strong>Phone:</strong> +94 777 878 663
                   </p>
                   <p>
-                    <strong>Email:</strong> info@unisonic.lk
+                    <strong>Email:</strong> unisonic.enquiries@gmail.com
                   </p>
                   <p>
                     <strong>Hours:</strong> Monday - Saturday: 8:00 AM - 6:00 PM
@@ -83,7 +83,7 @@ export default function FurnitureShopNearMe() {
                     <strong>Phone:</strong> +94 777 878 663
                   </p>
                   <p>
-                    <strong>Email:</strong> info@unisonic.lk
+                    <strong>Email:</strong> unisonic.enquiries@gmail.com
                   </p>
                   <p>
                     <strong>Hours:</strong> Monday - Saturday: 8:00 AM - 6:00 PM

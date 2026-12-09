@@ -16,9 +16,14 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase only once
-let app: FirebaseApp | null = null;
+const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
+);
 
-app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+let app: FirebaseApp | null = null;
+if (isFirebaseConfigured) {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+}
 
 // Initialize Analytics only on client side
 let analytics: Analytics | null = null;
@@ -33,7 +38,11 @@ export const getAnalyticsInstance = (): Analytics | null => {
     app &&
     hasAnalyticsConsent()
   ) {
-    analytics = getAnalytics(app);
+    try {
+      analytics = getAnalytics(app);
+    } catch (error) {
+      console.warn("Firebase Analytics could not start:", error);
+    }
   }
   return analytics;
 };

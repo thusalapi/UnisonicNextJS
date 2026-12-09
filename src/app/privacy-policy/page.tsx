@@ -213,10 +213,10 @@ export default function PrivacyPolicyPage() {
                 <li>
                   Email:{" "}
                   <a
-                    href="mailto:info@unisonic.lk"
+                    href="mailto:unisonic.enquiries@gmail.com"
                     className="text-brand font-semibold hover:text-gold transition-colors"
                   >
-                    info@unisonic.lk
+                    unisonic.enquiries@gmail.com
                   </a>
                 </li>
                 <li>Phone: +94 777 878 663</li>

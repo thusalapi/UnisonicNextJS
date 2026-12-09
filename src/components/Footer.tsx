@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { MapPin, Phone, Mail } from "lucide-react";
 import logo from "../../public/logo.png";
 
@@ -55,15 +55,6 @@ const Footer = () => {
                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
                 <FaFacebookF size={14} />
-              </a>
-              <a
-                href="https://www.instagram.com/unisonicfurniture/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-              >
-                <FaInstagram size={14} />
               </a>
               <a
                 href="https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited"
@@ -139,10 +130,10 @@ const Footer = () => {
               <li className="flex items-center gap-3">
                 <Mail size={15} className="flex-shrink-0 text-gold" />
                 <a
-                  href="mailto:info@unisonic.lk"
+                  href="mailto:unisonic.enquiries@gmail.com"
                   className="text-sm text-white/80 hover:text-white transition-colors"
                 >
-                  info@unisonic.lk
+                  unisonic.enquiries@gmail.com
                 </a>
               </li>
             </ul>
@@ -158,7 +149,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-20 min-[521px]:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-white/50">
             &copy; {year} Unisonic Interior Solutions Pvt Ltd. All rights
             reserved.
