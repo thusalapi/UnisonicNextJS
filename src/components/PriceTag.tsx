@@ -13,8 +13,8 @@ type PriceTagProps = {
 
 /**
  * Product price. During the promotion, priced products show the old price
- * crossed out, the sale price and a "-10%" badge. "Price on request" items
- * are unchanged.
+ * crossed out, the sale price and the saving in rupees ("You save Rs. ..."),
+ * not a percentage badge. "Price on request" items are unchanged.
  */
 export default function PriceTag({ price, size = "card", showTerms = false }: PriceTagProps) {
   const promoActive = usePromotion();
@@ -37,17 +37,19 @@ export default function PriceTag({ price, size = "card", showTerms = false }: Pr
 
   const sale = formatRupees(getSalePrice(price));
   const was = formatRupees(price);
-  // The -10% badge wears a small Santa hat on its corner during the seasonal offer
-  const badge = (
+  const saving = formatRupees(Number(price) - getSalePrice(price));
+  // The saving, in a gold tag that wears a small Santa hat on its corner
+  const youSave = (
     <span
-      className={`relative inline-flex items-center rounded-full bg-[#B3261E] text-white font-bold leading-none ${
-        size === "page" ? "px-2.5 py-1 text-xs mt-2 mr-4" : "px-2 py-0.5 text-[11px] mt-1.5 mr-3.5"
+      className={`relative inline-flex items-center gap-1 rounded-full border border-gold-light bg-[#FFF6E0] text-[#7A5A12] font-bold leading-none whitespace-nowrap ${
+        size === "page" ? "px-3 py-1.5 text-sm mt-2 mr-4" : "px-2 py-1 text-[11px] mt-1.5 mr-3.5"
       }`}
     >
-      -{PROMOTION.percentOff}%
+      You save {saving}
+      {size === "page" && <span className="font-semibold"> · until {PROMOTION.endLabel}</span>}
       <SantaHat
         className={`absolute rotate-[18deg] ${
-          size === "page" ? "w-[34px] h-[27px] -right-[17px] -top-[19px]" : "w-[28px] h-[22px] -right-[14px] -top-[15px]"
+          size === "page" ? "w-[30px] h-[24px] -right-[15px] -top-[16px]" : "w-[24px] h-[19px] -right-[12px] -top-[13px]"
         }`}
       />
     </span>
@@ -59,10 +61,10 @@ export default function PriceTag({ price, size = "card", showTerms = false }: Pr
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-3xl font-bold text-[#B3261E]">{sale}</span>
           <s className="text-lg text-stone" aria-label={`Was ${was}`}>{was}</s>
-          {badge}
         </div>
+        {youSave}
         <div className="mt-1.5 text-xs font-semibold text-brand">
-          🎄 {PROMOTION.priceLabel} price until {PROMOTION.endLabel}
+          🎄 {PROMOTION.priceLabel} price
           {showTerms && <span className="font-normal text-stone"> · {PROMOTION.termsShort}</span>}
         </div>
       </div>
@@ -73,7 +75,8 @@ export default function PriceTag({ price, size = "card", showTerms = false }: Pr
     <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
       <span className="text-[#B3261E] font-semibold text-base">{sale}</span>
       <s className="text-stone text-xs" aria-label={`Was ${was}`}>{was}</s>
-      {badge}
+      <span className="basis-full h-0" aria-hidden="true" />
+      {youSave}
     </span>
   );
 }

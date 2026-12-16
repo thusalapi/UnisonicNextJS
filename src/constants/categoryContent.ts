@@ -17,7 +17,7 @@ export const categoryContent: Record<string, CategoryContent> = {
   "pantry-cupboard": {
     heading: "Pantry Cupboards in Sri Lanka",
     intro:
-      "Custom kitchen pantry cupboards designed and built in our Piliyandala workshop since 1995. Tall pantry units, pull-out pantries and base cabinets made to fit your kitchen, with delivery and installation in the Colombo District (other areas on request).",
+      "Custom kitchen pantry cupboards designed and built in our Piliyandala workshop since 1995. Tall pantry units, pull-out pantries and base cabinets made to fit your kitchen, with free delivery within about 25 km of our Kandana showroom or Piliyandala workshop (further on request).",
     sections: [
       {
         title: "Pantry cupboard designs we build",
@@ -48,9 +48,9 @@ export const categoryContent: Record<string, CategoryContent> = {
           "Because kitchens vary so much, we build each pantry to your exact measurements so it fits perfectly. Visit our Kandana showroom to see our finishes and workmanship.",
       },
       {
-        question: "Do you deliver and install outside Colombo?",
+        question: "Do you deliver and install, and is delivery free?",
         answer:
-          "We deliver and install within the Colombo District. For other areas, such as Negombo or Kandy, we can arrange delivery and installation on request — just ask when you get your quote.",
+          "Yes. Delivery is free within about 25 km of our Kandana showroom or our Piliyandala workshop. For places further away, such as Kandy or Galle, we can arrange delivery and installation on request — just ask when you get your quote.",
       },
       {
         question: "Can I get a wooden-look pantry cupboard?",

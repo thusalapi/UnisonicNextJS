@@ -11,7 +11,7 @@ import { PHONE_DISPLAY, PHONE_TEL, buildWhatsAppMessageUrl } from "@/lib/contact
 export const metadata: Metadata = generatePageMetadata({
   title: "Frequently Asked Questions",
   description:
-    "Answers about Unisonic's custom furniture: made-to-measure orders, free design consultations, delivery and installation in the Colombo District, materials and showroom hours.",
+    "Answers about Unisonic's custom furniture: made-to-measure orders, free consultations and site visits, payment, free delivery within 25 km, warranty and showroom hours.",
   path: "/faq",
   keywords: ["furniture FAQ", "custom furniture Sri Lanka", "furniture delivery Colombo", "Unisonic showroom"],
 });
@@ -28,7 +28,10 @@ const faqJsonLd = {
     .map((q) => ({
       "@type": "Question",
       name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.steps ? `${q.answer} ${q.steps.map((s, i) => `${i + 1}. ${s}`).join(" ")}` : q.answer,
+      },
     })),
 };
 
@@ -56,7 +59,7 @@ export default function FaqPage() {
                 Frequently asked questions
               </h1>
               <p className="text-stone leading-relaxed">
-                Quick answers about ordering, delivery, our materials and visiting our showrooms.
+                Quick answers about ordering, prices and payment, delivery, warranty and visiting us.
                 Can&apos;t find what you need? We&apos;re a message away.
               </p>
             </div>
@@ -78,7 +81,7 @@ export default function FaqPage() {
         {/* Questions */}
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
           {faqGroups.map((group) => (
-            <section key={group.title} id={slug(group.title)} className="scroll-mt-32">
+            <section key={group.title} id={slug(group.title)} className="scroll-mt-36">
               <h2 className="font-serif text-2xl font-semibold text-charcoal mb-4">{group.title}</h2>
               <div className="bg-white rounded-2xl border border-cream-300 divide-y divide-cream-300 overflow-hidden">
                 {group.items.map((item) => (
@@ -93,6 +96,13 @@ export default function FaqPage() {
                     </summary>
                     <div className="px-5 sm:px-6 pb-5 -mt-1 text-sm text-stone leading-relaxed">
                       <p>{item.answer}</p>
+                      {item.steps && (
+                        <ol className="mt-2 list-decimal pl-5 space-y-1.5 marker:font-semibold marker:text-brand">
+                          {item.steps.map((step) => (
+                            <li key={step}>{step}</li>
+                          ))}
+                        </ol>
+                      )}
                       {item.link && !item.pending && (
                         <Link
                           href={item.link.href}

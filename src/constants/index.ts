@@ -14,10 +14,12 @@ import img14 from "@/assets/images/living/live14.png";
 import img15 from "@/assets/images/living/live15.png";
 import img16 from "@/assets/images/living/live16.png";
 import img17 from "@/assets/images/living/live17.png";
+import img18 from "@/assets/images/living/live18.png";
 import tv1 from "@/assets/images/living/tv1.png";
 import tv2 from "@/assets/images/living/tv2.png";
 import tv3 from "@/assets/images/living/tv3.png";
 import tv4 from "@/assets/images/living/tv4.png";
+import tv5 from "@/assets/images/living/tv5.png";
 
 import officeImg1 from "@/assets/images/office/1.png";
 import officeImg2 from "@/assets/images/office/2.png";
@@ -38,9 +40,11 @@ import officeImg16 from "@/assets/images/office/16.png";
 import officeImg18 from "@/assets/images/office/18.png";
 import officeImg19 from "@/assets/images/office/19.png";
 import officeImg20 from "@/assets/images/office/20.png";
+import officeImg21 from "@/assets/images/office/21.png";
 
 import childrenImg1 from "@/assets/images/children/children1.png";
 import childrenImg2 from "@/assets/images/children/children2.png";
+import childrenImg3 from "@/assets/images/children/children3.png";
 
 import pantryImg1 from "@/assets/images/pantry/pantry1.png";
 import pantryImg2 from "@/assets/images/pantry/pantry2.png";
@@ -122,7 +126,7 @@ const livingRoomProducts: Product[] = [
     price: 64450,
     image: img1,
     category: "bedroom",
-    description: `48" x 16" x 80" `,
+    description: `48" x 16" / 12" top x 80"`,
   },
   {
     id: "living-2",
@@ -162,21 +166,21 @@ const livingRoomProducts: Product[] = [
   },
   {
     id: "living-7",
-    code: "WR 001-18",
+    code: "WR 001-16",
     name: "2-Door Wardrobe",
-    price: 38830,
+    price: 32700,
     image: img7,
     category: "bedroom",
-    description: `32" x 18" x 72" `,
+    description: `32" x 16" x 72" `,
   },
   {
     id: "living-8",
-    code: "WR-001-18M",
+    code: "WR-001-16M",
     name: "2-Door Wardrobe with Mirror",
-    price: 40610,
+    price: 36650,
     image: img8,
     category: "bedroom",
-    description: `32" x 18" x 72" `,
+    description: `32" x 16" x 72" `,
   },
   {
     id: "living-9",
@@ -255,6 +259,15 @@ const livingRoomProducts: Product[] = [
     description: `48" x 16" x 30" `,
   },
   {
+    id: "living-18",
+    code: "DC 002",
+    name: "2-Door Glass Display Cabinet",
+    price: 43750,
+    image: img18,
+    category: "bedroom",
+    description: `32" x 16" x 80"`,
+  },
+  {
     id: "tv-1",
     code: "AVR 54 G",
     name: "TV Unit with Back Panel",
@@ -270,7 +283,7 @@ const livingRoomProducts: Product[] = [
     price: 16450,
     image: tv2,
     category: "living-room",
-    description: `36" x 14" x 21" `,
+    description: `48" x 14" x 22"`,
   },
   {
     id: "tv-3",
@@ -289,6 +302,15 @@ const livingRoomProducts: Product[] = [
     image: tv4,
     category: "living-room",
     description: `36" x 14" x 21"`,
+  },
+  {
+    id: "tv-5",
+    code: "AVR 60RG",
+    name: 'TV Cabinet with Glass Door 60"',
+    price: 20120,
+    image: tv5,
+    category: "living-room",
+    description: `60" x 14" x 22"`,
   },
 ];
 
@@ -464,6 +486,15 @@ const officeProducts: Product[] = [
     category: "office",
     description: `48" x 24" x 30" `,
   },
+  {
+    id: "office-21",
+    code: "SC 80/5D",
+    name: "5-Door Locker Cupboard",
+    price: 24800,
+    image: officeImg21,
+    category: "office",
+    description: `16" x 16" x 80" `,
+  },
 ];
 
 const childrenProducts: Product[] = [
@@ -484,6 +515,15 @@ const childrenProducts: Product[] = [
     category: "children",
     description:
       "A compact study desk for children with ample storage for books and supplies.",
+  },
+  {
+    id: "children-3",
+    code: "STNC 001",
+    name: "Study Table with Hutch & Cupboard",
+    price: 31600,
+    image: childrenImg3,
+    category: "children",
+    description: `18" x 16" x 56" `,
   },
 ];
 

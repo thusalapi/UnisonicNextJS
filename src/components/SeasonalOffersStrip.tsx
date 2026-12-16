@@ -8,12 +8,19 @@ import Snowfall from "./Snowfall";
 import PriceTag from "./PriceTag";
 import { products } from "@/constants";
 import { usePromotion } from "@/hooks/usePromotion";
-import { PROMOTION, getSalePrice } from "@/lib/promotion";
+import { PROMOTION, formatRupees, getSalePrice } from "@/lib/promotion";
+import { bestComboSaving } from "@/lib/combos";
 
 // Offer pieces, biggest saving first
 const saleItems = products
   .filter((p) => Number(p.price) > 0)
   .sort((a, b) => Number(b.price) - getSalePrice(b.price) - (Number(a.price) - getSalePrice(a.price)));
+
+// The biggest saving this season, on a single piece or a combo, for the heading ("Save up to Rs. ...")
+const bestSaving = Math.max(
+  saleItems.length ? Number(saleItems[0].price) - getSalePrice(saleItems[0].price) : 0,
+  bestComboSaving
+);
 
 function useTimeLeft() {
   const [left, setLeft] = useState<{ days: number; hours: number; mins: number } | null>(null);
@@ -189,7 +196,7 @@ export default function SeasonalOffersStrip() {
               🎄 {PROMOTION.name} · until {PROMOTION.endLabel}
             </div>
             <h2 id="offers-strip-title" className="font-serif text-2xl sm:text-3xl font-semibold">
-              {PROMOTION.percentOff}% off every listed price
+              Save up to {formatRupees(bestSaving)} this season
             </h2>
           </div>
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">

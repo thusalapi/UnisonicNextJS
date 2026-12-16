@@ -21,6 +21,7 @@ import {
 import { trackButtonClick } from "@/utils/analytics";
 import { trackMetaPixel } from "@/lib/metaPixel";
 import PriceTag from "@/components/PriceTag";
+import ComboSuggestion from "@/components/ComboSuggestion";
 import MobileContactBar from "@/components/MobileContactBar";
 import { usePromotion } from "@/hooks/usePromotion";
 import { PROMOTION, getSalePrice } from "@/lib/promotion";
@@ -145,7 +146,7 @@ export default function ProductPage({
         {/* Breadcrumb Row */}
         <div className="bg-white border-b border-cream-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <Breadcrumbs items={breadcrumbs} />
+            <Breadcrumbs items={breadcrumbs} backOnMobile />
           </div>
         </div>
 
@@ -239,14 +240,14 @@ export default function ProductPage({
                     <FaWhatsapp size={20} aria-hidden="true" />
                     Enquire on WhatsApp
                   </a>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <a
                       href={PHONE_TEL}
                       onClick={() => track("call")}
                       className="flex items-center justify-center gap-2 border border-brand text-brand py-3 rounded-xl text-sm font-medium hover:bg-brand-50 transition-colors"
                     >
                       <Phone size={16} aria-hidden="true" />
-                      Call {PHONE_DISPLAY}
+                      Call<span className="hidden sm:inline"> {PHONE_DISPLAY}</span>
                     </a>
                     <a
                       href={emailUrl}
@@ -254,9 +255,12 @@ export default function ProductPage({
                       className="flex items-center justify-center gap-2 border border-brand text-brand py-3 rounded-xl text-sm font-medium hover:bg-brand-50 transition-colors"
                     >
                       <Mail size={16} aria-hidden="true" />
-                      Email Us
+                      Email<span className="hidden sm:inline"> Us</span>
                     </a>
                   </div>
+                  {/* Part of a combo deal: offer the partner piece, after the main buttons */}
+                  <ComboSuggestion productId={product.id} />
+
                   <Link
                     href={`/products/${product.category}`}
                     className="flex items-center justify-center gap-2 w-full text-stone py-3 text-sm hover:text-charcoal transition-colors"

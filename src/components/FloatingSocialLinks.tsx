@@ -2,11 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import type { IconType } from "react-icons";
-import { FaFacebookF, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaPhoneAlt, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { trackButtonClick } from "@/utils/analytics";
 import {
   FACEBOOK_URL,
-  LINKEDIN_URL,
+  TIKTOK_URL,
   PHONE_TEL,
 } from "@/lib/contact";
 import { getPageWhatsAppUrl } from "@/lib/chatPrompts";
@@ -42,7 +42,7 @@ const railClass = [
   // 521px and wider: vertical rail on the right edge, centred
   "min-[521px]:flex-col min-[521px]:gap-[clamp(0.35rem,0.6vw,0.7rem)]",
   "min-[521px]:left-auto min-[521px]:translate-x-0 min-[521px]:bottom-auto",
-  "min-[521px]:top-1/2 min-[521px]:-translate-y-1/2 min-[521px]:right-[clamp(0.75rem,2.5vw,3rem)]",
+  "min-[521px]:top-1/2 min-[521px]:-translate-y-1/2 min-[521px]:right-[clamp(0.75rem,2.5vw,3rem)] xl:right-[clamp(0.5rem,calc((100vw_-_80rem)/2_-_3.75rem),3rem)]",
 ].join(" ");
 
 const linkClass = [
@@ -73,10 +73,10 @@ export default function FloatingSocialLinks() {
       external: true,
     },
     {
-      key: "linkedin",
-      label: "Unisonic on LinkedIn (opens in a new tab)",
-      href: LINKEDIN_URL,
-      icon: FaLinkedinIn,
+      key: "tiktok",
+      label: "Unisonic on TikTok (opens in a new tab)",
+      href: TIKTOK_URL,
+      icon: FaTiktok,
       external: true,
     },
     {

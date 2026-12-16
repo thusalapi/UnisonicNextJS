@@ -11,6 +11,7 @@ import logo from "../../public/logo.png";
 import { navLinks } from "../constants";
 import { searchProducts } from "../utils/productUtils";
 import { usePromotion } from "@/hooks/usePromotion";
+import { COMBO_HREF } from "@/lib/combos";
 import { PROMOTION } from "@/lib/promotion";
 import { Product } from "../types";
 import PriceTag from "./PriceTag";
@@ -90,7 +91,7 @@ const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between gap-6 xl:gap-7 h-20">
             {/* Logo */}
             <Link href="/" className="flex-shrink-0">
               <Image
@@ -105,7 +106,7 @@ const Navbar: React.FC = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex flex-1 justify-center items-center gap-5 xl:gap-6">
               {navLinks.map((item) => (
                 <Fragment key={item.label}>
                 <div className="relative group">
@@ -127,6 +128,15 @@ const Navbar: React.FC = () => {
                           >
                             View All Collections
                           </Link>
+                          {item.href === "/products" && promoActive && (
+                            <Link
+                              href={COMBO_HREF}
+                              className="mx-2 my-0.5 flex items-center gap-2 rounded-lg bg-[#FFF6E0] px-2 py-2.5 text-sm font-bold text-[#7A5A12] hover:bg-[#FDEFC8] transition-colors"
+                            >
+                              🎁 Combo deals
+                              <span className="rounded-full bg-[#B3261E] px-1.5 py-0.5 text-[10px] font-bold text-white">NEW</span>
+                            </Link>
+                          )}
                           <div className="h-px bg-cream-300 mx-4 my-1.5" />
                           {item.dropdown.map((sub) => (
                             <Link
@@ -152,7 +162,7 @@ const Navbar: React.FC = () => {
                 {item.href === "/products" && promoActive && (
                   <Link
                     href={PROMOTION.shopHref}
-                    className="whitespace-nowrap rounded-full bg-[#FDECEA] px-3.5 py-1.5 text-sm font-bold text-[#B3261E] hover:bg-[#FAD9D5] transition-colors"
+                    className="-mx-1 whitespace-nowrap rounded-full bg-[#FDECEA] px-3.5 py-1.5 text-sm font-bold text-[#B3261E] hover:bg-[#FAD9D5] transition-colors"
                   >
                     🎄 {PROMOTION.name}
                   </Link>
@@ -162,7 +172,7 @@ const Navbar: React.FC = () => {
             </nav>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 lg:gap-3">
               {/* Phones and tablets: offers one tap away (desktop has the pill in the menu) */}
               {promoActive && (
                 <Link
@@ -203,7 +213,7 @@ const Navbar: React.FC = () => {
 
               <Link
                 href="/contact"
-                className="hidden lg:inline-flex items-center whitespace-nowrap px-5 py-2.5 bg-brand text-white text-sm font-medium rounded-full hover:bg-brand-light transition-colors duration-200"
+                className="hidden xl:inline-flex items-center whitespace-nowrap px-5 py-2.5 bg-brand text-white text-sm font-medium rounded-full hover:bg-brand-light transition-colors duration-200"
               >
                 Get a Quote
               </Link>
@@ -450,7 +460,19 @@ const Navbar: React.FC = () => {
                         onClick={() => setIsMobileOpen(false)}
                         className="block py-3 px-2 font-bold text-[#B3261E] hover:bg-[#FDECEA] rounded-lg transition-colors"
                       >
-                        🎄 {PROMOTION.name}: {PROMOTION.percentOff}% off
+                        🎄 {PROMOTION.name}
+                      </Link>
+                    </li>
+                  )}
+                  {item.href === "/products" && promoActive && (
+                    <li>
+                      <Link
+                        href={COMBO_HREF}
+                        onClick={() => setIsMobileOpen(false)}
+                        className="flex items-center gap-2 py-3 px-2 font-bold text-[#7A5A12] hover:bg-[#FFF6E0] rounded-lg transition-colors"
+                      >
+                        🎁 Combo deals
+                        <span className="rounded-full bg-[#B3261E] px-1.5 py-0.5 text-[10px] font-bold text-white">NEW</span>
                       </Link>
                     </li>
                   )}

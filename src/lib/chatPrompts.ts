@@ -6,6 +6,7 @@
 
 import { SITE_URL, buildWhatsAppMessageUrl, buildWhatsAppUrl } from "./contact";
 import { PROMOTION, isPromotionActive } from "./promotion";
+import { COMBO_HREF, comboById, comboWhatsAppMessage, combos } from "./combos";
 
 export type ChatChoice = { label: string; message: string };
 
@@ -130,6 +131,37 @@ export function getChatPrompt(pathname: string | null): ChatPrompt | null {
 
   const room = path.match(/^\/products\/([^/]+)$/)?.[1];
   if (room) return { ...(ROOM_PROMPTS[room] ?? CHOOSE_HELP), ...DEFAULTS };
+
+  const comboId = path.match(/^\/combo-deals\/([^/]+)$/)?.[1];
+  const combo = comboId ? comboById(comboId) : undefined;
+  if (combo && isPromotionActive()) {
+    return {
+      title: "🎁 Interested in this combo?",
+      text: "Ask us about sizes, finishes or delivery. We'll reply on WhatsApp.",
+      cta: "Ask about this combo",
+      message: comboWhatsAppMessage(combo),
+      ...DEFAULTS,
+    };
+  }
+
+  if (path === COMBO_HREF && isPromotionActive() && combos.length > 0) {
+    return {
+      title: "🎁 Ask about our combo deals",
+      text: "Which combo are you interested in? We'll reply on WhatsApp.",
+      message: "Hi Unisonic, I'm interested in your combo deals.",
+      // The four biggest savings, then a general choice, so the card stays short on phones
+      choices: [
+        ...[...combos]
+          .sort((x, y) => y.saving - x.saving)
+          .slice(0, 4)
+          .map((c) => ({ label: c.short, message: comboWhatsAppMessage(c) })),
+        ...(combos.length > 4
+          ? [{ label: "Another combo", message: "Hi Unisonic, I'm interested in one of your combo deals." }]
+          : []),
+      ],
+      ...DEFAULTS,
+    };
+  }
 
   if (path === PROMOTION.shopHref && isPromotionActive()) {
     return {

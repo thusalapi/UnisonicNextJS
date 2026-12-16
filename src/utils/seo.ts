@@ -151,7 +151,7 @@ export const categoryMetadata = {
   "pantry-cupboard": {
     title: "Pantry Cupboards in Sri Lanka | Custom Designs",
     description:
-      "Custom pantry cupboards made in Sri Lanka at our Piliyandala workshop since 1995. Modern and woodgrain designs, delivery and installation in the Colombo District, other areas on request. Free quote.",
+      "Custom pantry cupboards made in Sri Lanka at our Piliyandala workshop since 1995. Modern and woodgrain designs, free delivery within 25 km of Kandana or Piliyandala. Free quote.",
     keywords: [
       ...furnitureKeywords.pantry,
       "kitchen cupboards",

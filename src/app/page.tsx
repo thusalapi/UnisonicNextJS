@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import SeasonalOffersStrip from "@/components/SeasonalOffersStrip";
+import ComboDealsSection from "@/components/ComboDealsSection";
 import FurnitureCategory from "@/components/FurnitureCategory";
 import ProductCard from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
@@ -47,7 +48,7 @@ const trustItems = [
   { value: "30+", label: "Years of craft" },
   { value: "7", label: "Collections" },
   { value: "100%", label: "Custom built" },
-  { value: "Colombo District", label: "Delivery & installation" },
+  { value: "Free", label: "Delivery within 25 km" },
 ];
 
 const whyItems = [
@@ -73,7 +74,7 @@ const whyItems = [
     icon: Truck,
     title: "Full-Service Installation",
     description:
-      "We deliver, assemble and position every piece ourselves within the Colombo District, and can arrange delivery and installation to other areas on request. We don't leave until everything sits exactly right.",
+      "We deliver, assemble and position every piece ourselves. Delivery is free within about 25 km of our Kandana showroom or Piliyandala workshop, and we can arrange delivery further away on request. We don't leave until everything sits exactly right.",
   },
 ];
 
@@ -94,6 +95,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <SeasonalOffersStrip />
+      <ComboDealsSection />
 
       {/* ── Trust Strip ── */}
       <div className="bg-white border-b border-cream-300">

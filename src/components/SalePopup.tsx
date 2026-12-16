@@ -3,11 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { PROMOTION, isPromotionActive } from "@/lib/promotion";
+import { PROMOTION, formatRupees, getSalePrice, isPromotionActive } from "@/lib/promotion";
+import { products } from "@/constants";
 import tvUnit from "@/assets/images/christmas/sale-tv-unit.webp";
 import wardrobe from "@/assets/images/christmas/sale-wardrobe.webp";
 
 const SEEN_KEY = "unisonic-sale-popup-seen";
+
+// The example under the headline: the wardrobe standing in the picture, with its real prices
+const example = products.find((p) => p.id === "living-9");
 
 // Hanging baubles: left position, string length, colour, size (fixed, so server and browser match)
 const BAUBLES = [
@@ -18,7 +22,7 @@ const BAUBLES = [
 ];
 
 /**
- * The "10% OFF" announcement shown over the Seasonal Offers page when a visitor
+ * The "Christmas savings" announcement shown over the Seasonal Offers page when a visitor
  * arrives from the top banner (?from=banner). Once per visit; closes with
  * "See the deals", the X, Esc or a click outside, revealing the deals underneath.
  */
@@ -104,12 +108,24 @@ export default function SalePopup({ itemCount }: { itemCount: number }) {
                 Unisonic {PROMOTION.name}
               </div>
               <h2 id="sale-popup-title" className="font-serif font-extrabold leading-[0.95]">
-                <span className="block text-[118px] sm:text-[150px] text-[#B3261E]">{PROMOTION.percentOff}%</span>
-                <span className="block text-[52px] sm:text-[66px] text-brand tracking-[0.06em]">OFF</span>
+                <span className="block max-[339px]:text-[48px] text-[54px] min-[380px]:text-[60px] sm:text-[84px] leading-none text-[#B3261E] mt-1.5">Christmas</span>
+                <span className="block text-[42px] sm:text-[54px] leading-none text-brand tracking-[0.12em] mt-1">SAVINGS</span>
               </h2>
-              <p className="mt-3 text-sm sm:text-base font-semibold text-charcoal">
-                every listed price · until {PROMOTION.endLabel}
+              <p className="mt-2.5 text-sm sm:text-base font-semibold text-charcoal">
+                on every listed piece · until {PROMOTION.endLabel}
               </p>
+              {example && Number(example.price) > 0 && (
+                <div className="mx-auto mt-3.5 w-fit rounded-2xl border border-gold-light bg-white/80 px-4 py-2 text-xs sm:text-sm leading-snug">
+                  <div className="text-stone">e.g. {example.name}</div>
+                  <div className="flex items-baseline justify-center gap-2">
+                    <s className="text-stone">{formatRupees(example.price)}</s>
+                    <b className="text-[#B3261E] text-[15px] sm:text-base">{formatRupees(getSalePrice(example.price))}</b>
+                    <span className="font-bold text-[#7A5A12]">
+                      save {formatRupees(Number(example.price) - getSalePrice(example.price))}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Furniture on the floor */}

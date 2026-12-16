@@ -38,6 +38,7 @@ export const organizationSchema: Organization = {
   sameAs: [
     "https://www.facebook.com/unisonicsolutions",
     "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited",
+    "https://www.tiktok.com/@unisonic.furniture",
   ],
 };
 

@@ -13,8 +13,9 @@ import { getConsent } from "@/lib/consent";
 import { PROMOTION, formatRupees, getSalePrice } from "@/lib/promotion";
 import { usePromotion } from "@/hooks/usePromotion";
 
-/** Product detail pages (/products/<category>/<id>) show their own dock with the price. */
-const isProductPage = (path: string | null) => /^\/products\/[^/]+\/[^/]+\/?$/.test(path ?? "");
+/** Product pages (/products/<category>/<id>) and combo pages (/combo-deals/<id>) show their own dock with the price. */
+const isProductPage = (path: string | null) =>
+  /^\/(products\/[^/]+\/[^/]+|combo-deals\/[^/]+)\/?$/.test(path ?? "");
 
 /** The chat card shows once per visit (browser tab session). */
 const BUBBLE_SEEN_KEY = "unisonic-chat-bubble-seen";
@@ -25,6 +26,10 @@ type Props = {
   /** Product page only: its price ("" or 0 = price on request) and ready-made WhatsApp link */
   price?: number | string;
   whatsappUrl?: string;
+  /** Combo pages: the price shown is already final; this is the price before the saving */
+  wasPrice?: number;
+  /** Words after the price, e.g. "for both" */
+  priceNote?: string;
 };
 
 const prefersReducedMotion = () =>
@@ -169,7 +174,7 @@ function useChatCard(prompt: ChatPrompt | null) {
  *   chat card once per visit whose words fit the page (see lib/chatPrompts.ts).
  *   Calling stays one tap away in the header.
  */
-export default function MobileContactBar({ price, whatsappUrl }: Props) {
+export default function MobileContactBar({ price, whatsappUrl, wasPrice, priceNote }: Props) {
   const pathname = usePathname();
   const promoActive = usePromotion();
   const forProduct = whatsappUrl !== undefined;
@@ -203,11 +208,21 @@ export default function MobileContactBar({ price, whatsappUrl }: Props) {
         <div className="h-[84px] md:hidden" aria-hidden="true" />
         <div
           role="region"
-          aria-label="Contact Unisonic about this product"
+          aria-label={wasPrice ? "Contact Unisonic about this combo" : "Contact Unisonic about this product"}
           className={`md:hidden fixed inset-x-2.5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-full bg-white/90 backdrop-blur-md border border-white/70 shadow-[0_8px_28px_rgba(0,0,0,0.22)] py-1.5 pr-1.5 pl-5 flex items-center gap-2 ${slide}`}
         >
           <div className="flex-1 min-w-0 leading-tight">
-            {hasPrice ? (
+            {hasPrice && wasPrice ? (
+              <>
+                <div className="text-[17px] font-bold text-[#B3261E] whitespace-nowrap">
+                  {formatRupees(price as number)}
+                  {priceNote && <span className="ml-1.5 text-[11px] font-medium text-stone">{priceNote}</span>}
+                </div>
+                <div className="text-[11px] text-stone whitespace-nowrap">
+                  <s>{formatRupees(wasPrice)}</s> · to {PROMOTION.endLabelShort}
+                </div>
+              </>
+            ) : hasPrice ? (
               promoActive ? (
                 <>
                   <div className="text-[17px] font-bold text-[#B3261E]">
@@ -235,7 +250,7 @@ export default function MobileContactBar({ price, whatsappUrl }: Props) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Ask about this product on WhatsApp"
+            aria-label={wasPrice ? "Ask about this combo on WhatsApp" : "Ask about this product on WhatsApp"}
             className="h-11 shrink-0 rounded-full bg-[#15803D] text-white px-5 flex items-center gap-2 font-bold text-[15px]"
           >
             <FaWhatsapp size={19} aria-hidden="true" />

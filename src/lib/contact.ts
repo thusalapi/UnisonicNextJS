@@ -19,6 +19,7 @@ export const PHONE_TEL = `tel:${PHONE_E164}`;
 export const WHATSAPP_NUMBER = phoneDigits;
 
 export const FACEBOOK_URL = "https://www.facebook.com/unisonicsolutions";
+export const TIKTOK_URL = "https://www.tiktok.com/@unisonic.furniture";
 export const LINKEDIN_URL =
   "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited";
 

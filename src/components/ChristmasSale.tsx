@@ -9,6 +9,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Snowfall from "@/components/Snowfall";
 import SantaHat from "@/components/SantaHat";
 import SalePopup from "@/components/SalePopup";
+import ComboMarquee from "@/components/ComboMarquee";
+import { COMBO_HREF, bestComboSaving, combos } from "@/lib/combos";
 import { products } from "@/constants";
 import { Product } from "@/types";
 import { productLabel } from "@/utils/productUtils";
@@ -196,8 +198,8 @@ export default function ChristmasSale() {
                 Our seasonal deals
               </h1>
               <p className="text-[#CFE3D6] leading-relaxed">
-                {PROMOTION.percentOff}% off every listed price, on {saleItems.length} pieces made in our
-                Piliyandala workshop.
+                Christmas savings on {saleItems.length} pieces made in our Piliyandala workshop. Every
+                piece shows how much you save.
               </p>
             </div>
             {left && (
@@ -234,6 +236,25 @@ export default function ChristmasSale() {
           ))}
         </div>
       </section>
+
+      {/* Combo deals */}
+      {combos.length > 0 && (
+        <section aria-labelledby="combo-deals" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-6">
+            <div>
+              <div className="text-[11px] uppercase tracking-widest font-bold text-gold-dark mb-1.5">🎁 New</div>
+              <h2 id="combo-deals" className="font-serif text-3xl font-semibold text-charcoal">
+                Combo deals: save up to {formatRupees(bestComboSaving)}
+              </h2>
+            </div>
+            <Link href={COMBO_HREF} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-dark transition-colors">
+              Combo deals page <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {/* The combos glide slowly past; pausing on hover, touch, focus or the button */}
+          <ComboMarquee combos={combos} />
+        </section>
+      )}
 
       {/* All sale items */}
       <section aria-labelledby="all-sale" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">

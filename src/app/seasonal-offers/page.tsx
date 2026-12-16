@@ -5,9 +5,9 @@ import ChristmasSale from "@/components/ChristmasSale";
 import { generatePageMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Seasonal Offers: 10% Off Listed Prices",
+  title: "Seasonal Offers: Christmas Savings on Furniture",
   description:
-    "Unisonic Seasonal Offers: 10% off every listed price until 16 January 2027. Wardrobes, TV units, display cabinets, dressing tables and office furniture made in our Piliyandala workshop.",
+    "Unisonic Seasonal Offers: Christmas savings on every listed piece until 16 January 2027. Wardrobes, TV units, display cabinets, dressing tables and office furniture made in our Piliyandala workshop.",
   path: "/seasonal-offers",
   keywords: [
     "furniture sale Sri Lanka",

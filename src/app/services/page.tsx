@@ -87,8 +87,8 @@ const services = [
     description:
       "We transport and install every piece ourselves. Our team handles everything from disassembly to final positioning — and we don't leave until everything is exactly right.",
     points: [
-      "Delivery and installation within the Colombo District",
-      "Delivery and installation to other areas arranged on request",
+      "Free delivery within about 25 km of our Kandana showroom or Piliyandala workshop",
+      "Delivery further away arranged on request",
       "Professional assembly and positioning at your location",
       "Post-installation walkthrough and adjustments",
     ],
@@ -118,7 +118,7 @@ const process = [
     step: "04",
     title: "Installation",
     description:
-      "We deliver and install within the Colombo District, and can arrange delivery to other areas — measuring, positioning, and adjusting until every piece sits perfectly.",
+      "We deliver and install every piece, free within about 25 km of our Kandana showroom or Piliyandala workshop, and arrange delivery further away on request — measuring, positioning, and adjusting until every piece sits perfectly.",
   },
 ];
 
@@ -232,7 +232,7 @@ export default function ServicesPage() {
               {[
                 { value: "30+", label: "Years of craftsmanship" },
                 { value: "7", label: "Furniture categories" },
-                { value: "Colombo", label: "District delivery & installation" },
+                { value: "Free", label: "Delivery within 25 km" },
                 { value: "100%", label: "Custom built to order" },
               ].map(({ value, label }) => (
                 <div key={label}>

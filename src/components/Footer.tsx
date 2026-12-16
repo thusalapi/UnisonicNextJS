@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaTiktok } from "react-icons/fa";
 import { MapPin, Phone, Mail } from "lucide-react";
 import logo from "../../public/logo.png";
 import FooterScene from "./FooterScene";
@@ -12,6 +12,7 @@ import {
   LANDLINE_TEL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  TIKTOK_URL,
 } from "@/lib/contact";
 
 const Footer = () => {
@@ -67,13 +68,13 @@ const Footer = () => {
                 <FaFacebookF size={14} />
               </a>
               <a
-                href="https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited"
+                href={TIKTOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn"
+                aria-label="TikTok"
                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
-                <FaLinkedinIn size={14} />
+                <FaTiktok size={14} />
               </a>
             </div>
           </div>

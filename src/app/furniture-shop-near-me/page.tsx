@@ -188,9 +188,9 @@ export default function FurnitureShopNearMe() {
             </div>
 
             <p className="text-center text-gray-600 mt-6">
-              Can&apos;t find your area? We deliver within the Colombo District
-              and can arrange delivery and installation to other areas on
-              request.
+              Can&apos;t find your area? Delivery is free within about 25 km of
+              our Kandana showroom or Piliyandala workshop, and we can arrange
+              delivery further away on request.
             </p>
           </div>
         </div>
