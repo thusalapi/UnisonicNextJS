@@ -1,32 +1,44 @@
 import { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { KANDANA_PHONE_DISPLAY, LANDLINE_DISPLAY, OPENING_HOURS, PHONE_DISPLAY } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Furniture Shop Near Me | Unisonic Interior Solutions Sri Lanka",
+  title: "Furniture Shop Near Me in Sri Lanka",
   description:
-    "Looking for a furniture shop near you in Sri Lanka? Visit Unisonic Interior Solutions in Piliyandala & Negombo. Custom furniture, office furniture, home furniture with expert craftsmanship since 1995.",
+    "Looking for a furniture shop near you in Sri Lanka? Visit Unisonic Interior Solutions in Kandana & Piliyandala. Custom furniture, office furniture, home furniture with expert craftsmanship since 1995.",
   keywords: [
     "furniture shop near me",
     "furniture store near me Sri Lanka",
     "custom furniture shop Colombo",
     "office furniture near me",
     "home furniture store Piliyandala",
-    "furniture showroom Negombo",
+    "furniture showroom Kandana",
     "best furniture shop Sri Lanka",
     "local furniture store",
     "furniture shop Colombo",
     "custom wardrobe near me",
   ],
+  alternates: {
+    canonical: "https://unisonic.lk/furniture-shop-near-me",
+  },
   openGraph: {
-    title: "Furniture Shop Near Me | Unisonic Interior Solutions",
+    title: "Furniture Shop Near Me | Unisonic Furniture",
     description:
-      "Visit our furniture showrooms in Piliyandala & Negombo for custom furniture, office furniture, and home furniture solutions.",
+      "Visit our main furniture showroom in Kandana, or our office and workshop in Piliyandala, for custom, office and home furniture.",
+    url: "https://unisonic.lk/furniture-shop-near-me",
+    type: "website",
+    images: [{ url: "https://unisonic.lk/images/unisonic.png", alt: "Unisonic Furniture" }],
   },
 };
 
 export default function FurnitureShopNearMe() {
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="container mx-auto px-4">
+    <div className="flex flex-col min-h-screen bg-gray-50">
+      <Navbar />
+
+      <main className="flex-grow pt-20">
+      <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold text-center mb-8 text-gray-900">
             Furniture Shop Near You in Sri Lanka
@@ -34,14 +46,14 @@ export default function FurnitureShopNearMe() {
 
           <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-semibold mb-6 text-green-800">
-              Visit Our Showrooms
+              Visit Us
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               {/* Piliyandala Location */}
               <div className="border rounded-lg p-6">
                 <h3 className="text-xl font-semibold mb-4 text-gray-900">
-                  Piliyandala Showroom
+                  Piliyandala Office &amp; Workshop
                 </h3>
                 <div className="space-y-2 text-gray-700">
                   <p>
@@ -49,13 +61,13 @@ export default function FurnitureShopNearMe() {
                     Lanka
                   </p>
                   <p>
-                    <strong>Phone:</strong> +94 777 878 663
+                    <strong>Phone:</strong> {PHONE_DISPLAY} (call & WhatsApp) · {LANDLINE_DISPLAY} (office)
                   </p>
                   <p>
-                    <strong>Email:</strong> info@unisonic.lk
+                    <strong>Email:</strong> unisonic.enquiries@gmail.com
                   </p>
                   <p>
-                    <strong>Hours:</strong> Monday - Saturday: 8:00 AM - 6:00 PM
+                    <strong>Hours ({OPENING_HOURS.piliyandala.label}):</strong> {OPENING_HOURS.piliyandala.short}
                   </p>
                 </div>
                 <div className="mt-4">
@@ -69,24 +81,24 @@ export default function FurnitureShopNearMe() {
                 </div>
               </div>
 
-              {/* Negombo Location */}
+              {/* Kandana Location */}
               <div className="border rounded-lg p-6">
                 <h3 className="text-xl font-semibold mb-4 text-gray-900">
-                  Kandana Branch
+                  Kandana Showroom (main showroom)
                 </h3>
                 <div className="space-y-2 text-gray-700">
                   <p>
-                    <strong>Address:</strong> 246, Negombo Road, Kandana,
-                    Negombo, Sri Lanka
+                    <strong>Address:</strong> 314, Colombo Road, Kandana, Sri
+                    Lanka
                   </p>
                   <p>
-                    <strong>Phone:</strong> +94 777 878 663
+                    <strong>Phone:</strong> {PHONE_DISPLAY} (call & WhatsApp) · {KANDANA_PHONE_DISPLAY} (showroom)
                   </p>
                   <p>
-                    <strong>Email:</strong> info@unisonic.lk
+                    <strong>Email:</strong> unisonic.enquiries@gmail.com
                   </p>
                   <p>
-                    <strong>Hours:</strong> Monday - Saturday: 8:00 AM - 6:00 PM
+                    <strong>Hours ({OPENING_HOURS.kandana.label}):</strong> {OPENING_HOURS.kandana.short}
                   </p>
                 </div>
                 <div className="mt-4">
@@ -176,12 +188,16 @@ export default function FurnitureShopNearMe() {
             </div>
 
             <p className="text-center text-gray-600 mt-6">
-              Can&apos;t find your area? We provide island-wide delivery for
-              custom furniture orders.
+              Can&apos;t find your area? Delivery is free within about 25 km of
+              our Kandana showroom or Piliyandala workshop, and we can arrange
+              delivery further away on request.
             </p>
           </div>
         </div>
       </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }

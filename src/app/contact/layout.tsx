@@ -1,10 +1,11 @@
 import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
+import { PHONE_DISPLAY } from "@/lib/contact";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Contact",
   description:
-    "Contact Unisonic for custom furniture design and manufacturing. Visit our Piliyandala or Kandana showroom. Phone: +94 777 878 663 | Email: info@unisonic.lk",
+    `Contact Unisonic for custom furniture design and manufacturing. Visit our main showroom in Kandana or our office and workshop in Piliyandala. Phone: ${PHONE_DISPLAY} | Email: unisonic.enquiries@gmail.com`,
   path: "/contact",
   keywords: [
     ...furnitureKeywords.general,

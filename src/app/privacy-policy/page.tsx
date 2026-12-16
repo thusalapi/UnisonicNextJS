@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { LANDLINE_DISPLAY, PHONE_DISPLAY } from "@/lib/contact";
 import { generatePageMetadata } from "@/utils/seo";
 import type { Metadata } from "next";
 
@@ -20,7 +21,7 @@ const breadcrumbs = [
 ];
 
 // Update this whenever the policy changes.
-const LAST_UPDATED = "28 June 2026";
+const LAST_UPDATED = "11 December 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -80,9 +81,10 @@ export default function PrivacyPolicyPage() {
                   <span className="font-semibold text-charcoal">
                     Information collected automatically.
                   </span>{" "}
-                  If you consent to analytics, we collect usage data such as the
-                  pages you view, approximate location, device and browser type,
-                  and how you interact with the site.
+                  If you consent to analytics and advertising cookies, we collect
+                  usage data such as the pages you view, approximate location,
+                  device and browser type, and how you interact with the site
+                  (for example, tapping our WhatsApp or call buttons).
                 </li>
               </ul>
             </section>
@@ -97,6 +99,11 @@ export default function PrivacyPolicyPage() {
                 <li>
                   To understand how visitors use our site (only with your
                   consent), so we can improve it.
+                </li>
+                <li>
+                  To measure how well our Facebook and Instagram ads work and to
+                  show our ads to people who have visited our site (only with
+                  your consent).
                 </li>
               </ul>
               <p className="mt-3">
@@ -131,7 +138,7 @@ export default function PrivacyPolicyPage() {
                 </div>
                 <div className="bg-white rounded-2xl border border-cream-300 p-5">
                   <h3 className="font-semibold text-charcoal mb-1">
-                    Analytics (optional)
+                    Analytics and advertising (optional)
                   </h3>
                   <p>
                     We use{" "}
@@ -144,6 +151,16 @@ export default function PrivacyPolicyPage() {
                     </span>{" "}
                     via our cookie banner. If you decline, no analytics cookies
                     are placed and no analytics data is sent.
+                  </p>
+                  <p className="mt-2">
+                    With the same consent, we use the{" "}
+                    <span className="font-semibold text-charcoal">
+                      Meta Pixel
+                    </span>{" "}
+                    (from Meta, the company behind Facebook and Instagram) to
+                    measure our ads and to show our ads to people who have
+                    visited our site. If you decline, the Meta Pixel is not
+                    loaded.
                   </p>
                   <p className="mt-2">
                     We also use{" "}
@@ -170,7 +187,8 @@ export default function PrivacyPolicyPage() {
               <p>
                 We do not sell your personal data. We share it only with service
                 providers who help us operate the site (such as our hosting
-                provider, Vercel, and Google&rsquo;s analytics services) and
+                provider, Vercel, Google&rsquo;s analytics services, and Meta, if
+                you accept advertising cookies) and
                 only as needed to provide their services. These providers may
                 process data outside Sri Lanka; where they do, appropriate
                 safeguards apply.
@@ -213,13 +231,13 @@ export default function PrivacyPolicyPage() {
                 <li>
                   Email:{" "}
                   <a
-                    href="mailto:info@unisonic.lk"
+                    href="mailto:unisonic.enquiries@gmail.com"
                     className="text-brand font-semibold hover:text-gold transition-colors"
                   >
-                    info@unisonic.lk
+                    unisonic.enquiries@gmail.com
                   </a>
                 </li>
-                <li>Phone: +94 777 878 663</li>
+                <li>Phone: {PHONE_DISPLAY} (call & WhatsApp) · {LANDLINE_DISPLAY} (office)</li>
                 <li>Address: 173A, Siddamulla, Piliyandala, Sri Lanka</li>
               </ul>
             </section>

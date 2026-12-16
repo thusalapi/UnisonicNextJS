@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { LANDLINE_DISPLAY, LANDLINE_TEL, OPENING_HOURS, PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 import aboutus from "@/assets/images/aboutus.png";
 import img20 from "@/assets/images/img20.png";
 import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
@@ -22,7 +23,7 @@ import {
 export const metadata: Metadata = generatePageMetadata({
   title: "About",
   description:
-    "Learn about Unisonic's 30-year journey in furniture design and manufacturing. Founded in 1995, we've been creating innovative, high-quality custom furniture in Sri Lanka with expert craftsmanship.",
+    "Learn about Unisonic's 30+ year journey in furniture design and manufacturing. Founded in 1995, we've been creating innovative, high-quality custom furniture in Sri Lanka with expert craftsmanship.",
   path: "/about",
   keywords: [
     ...furnitureKeywords.general,
@@ -47,7 +48,7 @@ const values = [
     icon: Leaf,
     title: "Sustainable Materials",
     description:
-      "We build with eco boards and aluminum — materials chosen for their environmental footprint as much as their performance. Lower carbon, longer life, better for the planet you live in.",
+      "We build with eco boards and powder-coated aluminium and steel frames — materials chosen for long life and low maintenance. Furniture that lasts longer is better for the planet you live in.",
   },
   {
     icon: Clock,
@@ -141,7 +142,7 @@ export default function AboutPage() {
                   Over three decades, the scale has grown. The craft hasn&apos;t
                   changed. We&apos;ve expanded from a local joinery into one of
                   Sri Lanka&apos;s most trusted custom furniture manufacturers —
-                  building across six categories, serving homes and offices from
+                  building across seven categories, serving homes and offices from
                   Colombo to the south coast.
                 </p>
                 <p>
@@ -178,7 +179,7 @@ export default function AboutPage() {
               {[
                 { value: "1995", label: "Founded in Piliyandala" },
                 { value: "30+", label: "Years of craftsmanship" },
-                { value: "6", label: "Furniture categories" },
+                { value: "7", label: "Furniture categories" },
                 { value: "100%", label: "Custom built to order" },
               ].map(({ value, label }) => (
                 <div key={label}>
@@ -258,45 +259,52 @@ export default function AboutPage() {
                   Visit Us
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-5 leading-tight">
-                  Our showroom is in
-                  <br /> Piliyandala — and
+                  Our main showroom is
+                  <br /> in Kandana — and
                   <br /> worth the visit
                 </h2>
                 <p className="text-stone text-sm leading-relaxed mb-8 max-w-md">
                   The best way to understand what we do is to come and see it in
-                  person. Our Piliyandala showroom has finished pieces across all
-                  six categories, material samples you can touch, and a design
-                  team ready to talk through your project with no obligation.
+                  person. Our Kandana showroom has finished pieces on display, and
+                  our team is ready to talk through your project with no obligation.
+                  You&apos;re also welcome to visit our office and workshop in Piliyandala, and buy there too.
                 </p>
 
                 <div className="space-y-4 mb-8">
                   <div className="flex items-start gap-3">
                     <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
                     <div>
-                      <div className="text-sm font-medium text-charcoal">
-                        Showroom & Workshop
-                      </div>
-                      <div className="text-sm text-stone">
-                        173A, Siddamulla, Piliyandala, Sri Lanka
-                      </div>
+                      <div className="text-sm font-medium text-charcoal">Main showroom</div>
+                      <div className="text-sm text-stone">314, Colombo Road, Kandana, Sri Lanka</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
+                    <div>
+                      <div className="text-sm font-medium text-charcoal">Office &amp; workshop</div>
+                      <div className="text-sm text-stone">173A, Siddamulla, Piliyandala, Sri Lanka</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone size={16} className="text-gold flex-shrink-0" />
-                    <a
-                      href="tel:+94777878663"
-                      className="text-sm text-stone hover:text-charcoal transition-colors"
-                    >
-                      +94 777 878 663
-                    </a>
+                    <span className="text-sm text-stone">
+                      <a href={PHONE_TEL} className="font-semibold text-charcoal hover:text-brand transition-colors">
+                        {PHONE_DISPLAY}
+                      </a>{" "}
+                      (call & WhatsApp) ·{" "}
+                      <a href={LANDLINE_TEL} className="hover:text-charcoal transition-colors">
+                        {LANDLINE_DISPLAY}
+                      </a>{" "}
+                      (office)
+                    </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail size={16} className="text-gold flex-shrink-0" />
                     <a
-                      href="mailto:info@unisonic.lk"
+                      href="mailto:unisonic.enquiries@gmail.com"
                       className="text-sm text-stone hover:text-charcoal transition-colors"
                     >
-                      info@unisonic.lk
+                      unisonic.enquiries@gmail.com
                     </a>
                   </div>
                 </div>
@@ -326,8 +334,15 @@ export default function AboutPage() {
                   <div className="text-xs text-stone uppercase tracking-wider mb-1">
                     Open for visits
                   </div>
-                  <div className="font-serif text-sm font-semibold text-charcoal">
-                    Mon – Sat, 9am – 6pm
+                  <div className="text-sm text-charcoal leading-snug space-y-1">
+                    <div>
+                      <span className="font-serif font-semibold">{OPENING_HOURS.kandana.label}:</span>{" "}
+                      Mon–Sat 8:30am–8pm, Sun 8:30am–5pm
+                    </div>
+                    <div>
+                      <span className="font-serif font-semibold">{OPENING_HOURS.piliyandala.label}:</span>{" "}
+                      {OPENING_HOURS.piliyandala.short}
+                    </div>
                   </div>
                 </div>
               </div>

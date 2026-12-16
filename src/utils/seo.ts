@@ -7,7 +7,7 @@ export const seoConfig = {
   defaultImage: "/images/unisonic.png",
   social: {
     facebook: "https://www.facebook.com/unisonicsolutions",
-    instagram: "https://www.instagram.com/unisonicfurniture/",
+    linkedin: "https://www.linkedin.com/company/unisonic-interior-solution-pvt-limited",
   },
 };
 
@@ -125,7 +125,7 @@ export const categoryMetadata = {
   "living-room": {
     title: "Living Room Furniture",
     description:
-      "Discover Unisonic's premium living room furniture collection. Custom sofas, coffee tables, TV units, and storage solutions designed for comfort and style.",
+      "TV units, display cabinets, bookshelves, chests and storage for your living room, made in Unisonic's Piliyandala workshop since 1995 and built to fit your space.",
     keywords: [
       ...furnitureKeywords.home,
       "living room sofas",
@@ -138,7 +138,7 @@ export const categoryMetadata = {
   office: {
     title: "Office Furniture",
     description:
-      "Professional office furniture solutions including ergonomic desks, chairs, storage cabinets, and workstations. Boost productivity with quality office furniture.",
+      "Office desks, workstations, conference and meeting tables, cupboards, bookshelves and reception counters, made in Unisonic's Piliyandala workshop since 1995.",
     keywords: [
       ...furnitureKeywords.office,
       "office desks",
@@ -151,7 +151,7 @@ export const categoryMetadata = {
   "pantry-cupboard": {
     title: "Pantry Cupboards in Sri Lanka | Custom Designs",
     description:
-      "Custom pantry cupboards made in Sri Lanka at our Piliyandala workshop since 1995. Modern and woodgrain designs, island-wide delivery and installation. Free quote.",
+      "Custom pantry cupboards made in Sri Lanka at our Piliyandala workshop since 1995. Modern and woodgrain designs, free delivery within 25 km of Kandana or Piliyandala. Free quote.",
     keywords: [
       ...furnitureKeywords.pantry,
       "kitchen cupboards",
@@ -164,7 +164,7 @@ export const categoryMetadata = {
   children: {
     title: "Children's Furniture",
     description:
-      "Child-safe furniture designed for growing kids. Beds, desks, storage, and play furniture with safety as our top priority.",
+      "Study desks with shelves and storage for children, made in Unisonic's Piliyandala workshop and built to fit their room.",
     keywords: [
       ...furnitureKeywords.general,
       "children furniture",
@@ -174,7 +174,7 @@ export const categoryMetadata = {
       "children storage",
     ],
   },
-  "under-stairbase-cabinets": {
+  "under-staircase-cabinets": {
     title: "Under Staircase Cabinets",
     description:
       "Transform unused space under stairs into functional storage. Custom-designed under staircase cabinets and storage solutions.",
@@ -203,7 +203,7 @@ export const categoryMetadata = {
   bedroom: {
     title: "Bedroom Furniture",
     description:
-      "Unisonic's custom bedroom furniture collection. Wardrobes, beds, dressing tables, and storage solutions built to your exact dimensions in Sri Lanka.",
+      "Wardrobes, sliding and walk-in wardrobes, dressing tables and display cabinets, built to your measurements in Unisonic's Piliyandala workshop since 1995.",
     keywords: [
       ...furnitureKeywords.home,
       "bedroom furniture Sri Lanka",

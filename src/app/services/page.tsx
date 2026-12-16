@@ -74,7 +74,7 @@ const services = [
     icon: Hammer,
     title: "Precision Manufacturing",
     description:
-      "Our workshop in Piliyandala is where every piece is built — using eco boards, high-pressure laminates, and aluminum frame systems chosen for durability and appearance.",
+      "Our workshop in Piliyandala is where every piece is built — using eco boards, high-pressure laminates, and powder-coated aluminium and steel frames chosen for durability and appearance.",
     points: [
       "In-house manufacturing at our Piliyandala workshop",
       "Eco board and HPL construction as standard",
@@ -87,7 +87,8 @@ const services = [
     description:
       "We transport and install every piece ourselves. Our team handles everything from disassembly to final positioning — and we don't leave until everything is exactly right.",
     points: [
-      "Island-wide delivery across Sri Lanka",
+      "Free delivery within about 25 km of our Kandana showroom or Piliyandala workshop",
+      "Delivery further away arranged on request",
       "Professional assembly and positioning at your location",
       "Post-installation walkthrough and adjustments",
     ],
@@ -111,13 +112,13 @@ const process = [
     step: "03",
     title: "Manufacturing",
     description:
-      "Your piece is built by hand at our Piliyandala workshop using precision-cut eco boards and aluminum framing systems.",
+      "Your piece is built by hand at our Piliyandala workshop using precision-cut eco boards and powder-coated aluminium and steel frames.",
   },
   {
     step: "04",
     title: "Installation",
     description:
-      "We deliver island-wide and install every piece ourselves — measuring, positioning, and adjusting until it sits perfectly.",
+      "We deliver and install every piece, free within about 25 km of our Kandana showroom or Piliyandala workshop, and arrange delivery further away on request — measuring, positioning, and adjusting until every piece sits perfectly.",
   },
 ];
 
@@ -126,7 +127,7 @@ const pillars = [
     icon: Leaf,
     title: "Sustainable Materials",
     description:
-      "Eco boards and aluminum — lower carbon footprint than solid timber, superior moisture resistance, and consistent quality.",
+      "Eco boards with powder-coated aluminium and steel frames — durable, moisture-resistant and consistent in quality.",
   },
   {
     icon: Shield,
@@ -230,8 +231,8 @@ export default function ServicesPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
               {[
                 { value: "30+", label: "Years of craftsmanship" },
-                { value: "6", label: "Furniture categories" },
-                { value: "Island-wide", label: "Delivery across Sri Lanka" },
+                { value: "7", label: "Furniture categories" },
+                { value: "Free", label: "Delivery within 25 km" },
                 { value: "100%", label: "Custom built to order" },
               ].map(({ value, label }) => (
                 <div key={label}>
@@ -350,9 +351,9 @@ export default function ServicesPage() {
                           "Made from recycled and sustainably sourced fibres. Consistent density with no warping or grain variation.",
                       },
                       {
-                        name: "Aluminum Framing",
+                        name: "Powder-Coated Aluminium & Steel Frames",
                         detail:
-                          "Used in sliding door systems and structural frames. Lightweight, corrosion-proof, and precision-milled.",
+                          "Used in sliding door systems and structural frames. Powder-coated for a durable, corrosion-resistant finish.",
                       },
                       {
                         name: "Soft-Close Hardware",

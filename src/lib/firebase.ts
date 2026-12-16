@@ -16,9 +16,15 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase only once
-let app: FirebaseApp | null = null;
+// Placeholder values copied from .env.example ("your_...") count as not set
+const isSet = (v?: string) => Boolean(v && !v.startsWith("your_"));
+const isFirebaseConfigured =
+  isSet(firebaseConfig.apiKey) && isSet(firebaseConfig.projectId) && isSet(firebaseConfig.appId);
 
-app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+let app: FirebaseApp | null = null;
+if (isFirebaseConfigured) {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+}
 
 // Initialize Analytics only on client side
 let analytics: Analytics | null = null;
@@ -33,7 +39,11 @@ export const getAnalyticsInstance = (): Analytics | null => {
     app &&
     hasAnalyticsConsent()
   ) {
-    analytics = getAnalytics(app);
+    try {
+      analytics = getAnalytics(app);
+    } catch (error) {
+      console.warn("Firebase Analytics could not start:", error);
+    }
   }
   return analytics;
 };

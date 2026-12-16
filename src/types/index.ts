@@ -2,6 +2,9 @@ import { StaticImageData } from "next/image";
 
 export interface Product {
   id: string;
+  /** Factory/accounts code, e.g. "RT 001". Shown small under the name. */
+  code?: string;
+  /** Display name customers see, e.g. "Round Meeting Table". */
   name: string;
   price: number | string;
   image: StaticImageData;

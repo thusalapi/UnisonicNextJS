@@ -3,7 +3,7 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Mail,
@@ -13,7 +13,23 @@ import {
   Send,
   CheckCircle,
   ArrowRight,
+  AlertCircle,
 } from "lucide-react";
+import { sendEnquiry } from "@/lib/emailjs";
+import {
+  KANDANA_PHONE_DISPLAY,
+  KANDANA_PHONE_TEL,
+  LANDLINE_DISPLAY,
+  LANDLINE_TEL,
+  OPENING_HOURS,
+  PHONE_DISPLAY,
+  PHONE_HOURS,
+  PHONE_TEL,
+  buildWhatsAppMessageUrl,
+  buildWhatsAppUrl,
+} from "@/lib/contact";
+import { FaWhatsapp } from "react-icons/fa";
+import { trackContactFormSubmission } from "@/utils/analytics";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -24,30 +40,32 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Email Us",
-    value: "info@unisonic.lk",
-    href: "mailto:info@unisonic.lk",
+    value: "unisonic.enquiries@gmail.com",
+    href: "mailto:unisonic.enquiries@gmail.com",
     detail: "We reply within one business day",
   },
   {
     icon: Phone,
     label: "Call Us",
-    value: "+94 777 878 663",
-    href: "tel:+94777878663",
-    detail: "Mon – Sat, 9am – 6pm",
+    value: PHONE_DISPLAY,
+    href: PHONE_TEL,
+    detail: `Calls & WhatsApp · ${PHONE_HOURS}`,
   },
   {
     icon: MapPin,
-    label: "Piliyandala Showroom",
+    label: "Kandana Showroom",
+    value: "314, Colombo Road, Kandana",
+    href: "https://maps.google.com/?q=314+Colombo+Road+Kandana+Sri+Lanka",
+    detail: "Our main showroom",
+    phone: { display: KANDANA_PHONE_DISPLAY, tel: KANDANA_PHONE_TEL },
+  },
+  {
+    icon: MapPin,
+    label: "Piliyandala Office & Workshop",
     value: "173A, Siddamulla, Piliyandala",
     href: "https://maps.google.com/?q=Unisonic+Interior+Solutions+Piliyandala",
-    detail: "Main showroom & workshop",
-  },
-  {
-    icon: MapPin,
-    label: "Kandana Branch",
-    value: "246, Negombo Road, Kandana",
-    href: "https://maps.google.com/?q=246+Negombo+Road+Kandana+Sri+Lanka",
-    detail: "Second showroom location",
+    detail: "Office and workshop. Visit and buy here too",
+    phone: { display: `${LANDLINE_DISPLAY} (office)`, tel: LANDLINE_TEL },
   },
 ];
 
@@ -61,6 +79,22 @@ const interests = [
   "Space planning",
   "General enquiry",
 ];
+
+// Sri Lankan phone numbers: exactly 10 digits starting with 0
+// (mobiles 07X XXX XXXX, landlines such as 011 XXX XXXX).
+const isValidSriLankanPhone = (value: string) => /^0[1-9]\d{8}$/.test(value);
+
+const PHONE_ERROR =
+  "Please enter a 10-digit Sri Lankan number starting with 0, e.g. 0771234567";
+
+// A real email shape: name@domain.tld (no spaces, a dot in the domain).
+const isValidEmail = (value: string) =>
+  /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/.test(value.trim());
+
+const EMAIL_ERROR = "Please enter a valid email address, e.g. name@example.com";
+
+const NAME_MAX = 100;
+const MESSAGE_MAX = 2000;
 
 type FormData = {
   name: string;
@@ -80,21 +114,86 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+  const [emailError, setEmailError] = useState("");
+  // Spam trap: real visitors never see or fill this field.
+  const [honeypot, setHoneypot] = useState("");
+
+  // Pre-fill the form when coming from a product page (/contact?product=...&category=...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product");
+    if (!product) return;
+    const category = params.get("category") ?? "";
+    const interestByCategory: Record<string, string> = {
+      bedroom: "Bedroom furniture",
+      "living-room": "Living room furniture",
+      office: "Office furniture",
+      "pantry-cupboard": "Pantry cupboard",
+      "custom-made": "Custom furniture order",
+    };
+    setFormData((current) => ({
+      ...current,
+      interest: interestByCategory[category] ?? "General enquiry",
+      message: current.message || `I'm interested in ${product}. `,
+    }));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name } = e.target;
+    let { value } = e.target;
+    if (name === "phone") {
+      // Digits only: letters, spaces and symbols can't be typed
+      let digits = value.replace(/\D/g, "");
+      // Pasted international format (+94 / 0094 / 94) becomes the local 0 format
+      if (digits.startsWith("0094")) digits = "0" + digits.slice(4);
+      else if (digits.startsWith("94") && digits.length >= 11) digits = "0" + digits.slice(2);
+      value = digits.slice(0, 10);
+      setPhoneError("");
+    }
+    if (name === "email") setEmailError("");
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Bots fill hidden fields; pretend success without sending anything.
+    if (honeypot) {
+      setIsSubmitted(true);
+      return;
+    }
+
+    // Phone is required (most customers prefer a call or WhatsApp) and must be a
+    // valid Sri Lankan number; email is optional, but if given it must be real
+    const emailInvalid = Boolean(formData.email.trim()) && !isValidEmail(formData.email);
+    const phoneInvalid = !isValidSriLankanPhone(formData.phone);
+    setEmailError(emailInvalid ? EMAIL_ERROR : "");
+    setPhoneError(phoneInvalid ? PHONE_ERROR : "");
+    if (emailInvalid || phoneInvalid) return;
+
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1000));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    setSubmitError(false);
+    try {
+      await sendEnquiry({ ...formData, page: window.location.href });
+      setIsSubmitted(true);
+      try {
+        trackContactFormSubmission("contact_form");
+      } catch {
+        // Analytics must never block a successful enquiry.
+      }
+    } catch (error) {
+      console.error("Contact form failed to send:", error);
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -120,19 +219,38 @@ export default function ContactPage() {
                 no pressure.
               </p>
             </div>
+
+            {/* WhatsApp first: how most customers prefer to reach us */}
+            <a
+              href={buildWhatsAppMessageUrl("Hi Unisonic, I'd like to ask about furniture for my space.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 max-w-3xl rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white p-5 sm:p-6 transition-colors"
+            >
+              <span className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+                <FaWhatsapp size={26} aria-hidden="true" />
+              </span>
+              <span className="flex-1">
+                <span className="block font-semibold text-lg">Chat with us on WhatsApp</span>
+                <span className="block text-sm text-white/80">
+                  The quickest way to ask a question, share photos or send your measurements.{" "}
+                  <span className="whitespace-nowrap">{PHONE_DISPLAY}</span>
+                </span>
+              </span>
+              <span className="self-start sm:self-auto inline-flex items-center gap-2 rounded-full bg-white text-[#15803D] font-semibold text-sm px-5 py-2.5">
+                Start chat <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </a>
           </div>
         </div>
 
         {/* ── Contact Info Cards ── */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {contactDetails.map(({ icon: Icon, label, value, href, detail }) => (
-              <a
+            {contactDetails.map(({ icon: Icon, label, value, href, detail, phone }) => (
+              <div
                 key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group bg-white rounded-2xl border border-cream-300 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 p-6 flex flex-col gap-3"
+                className="group relative bg-white rounded-2xl border border-cream-300 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 p-6 flex flex-col gap-3"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center flex-shrink-0">
                   <Icon size={18} className="text-brand" />
@@ -141,12 +259,27 @@ export default function ContactPage() {
                   <div className="text-xs text-stone uppercase tracking-wider mb-1">
                     {label}
                   </div>
-                  <div className="text-sm font-semibold text-charcoal group-hover:text-brand transition-colors leading-snug">
+                  {/* The whole card opens this link; the phone number below is its own link */}
+                  <a
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="block text-sm font-semibold text-charcoal group-hover:text-brand transition-colors leading-snug after:absolute after:inset-0 after:rounded-2xl"
+                  >
                     {value}
-                  </div>
+                  </a>
                   <div className="text-xs text-stone mt-1">{detail}</div>
+                  {phone && (
+                    <a
+                      href={phone.tel}
+                      className="relative z-10 inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-brand hover:underline"
+                    >
+                      <Phone size={12} aria-hidden="true" />
+                      {phone.display}
+                    </a>
+                  )}
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -201,6 +334,21 @@ export default function ContactPage() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
+                      {/* Spam trap, hidden from people and screen readers */}
+                      <div aria-hidden="true" className="hidden">
+                        <label>
+                          Leave this field empty
+                          <input
+                            type="text"
+                            name="website"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={honeypot}
+                            onChange={(e) => setHoneypot(e.target.value)}
+                          />
+                        </label>
+                      </div>
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         {/* Name */}
                         <div>
@@ -212,6 +360,8 @@ export default function ContactPage() {
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
+                            maxLength={NAME_MAX}
+                            autoComplete="name"
                             required
                             placeholder="Your name"
                             className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors"
@@ -221,17 +371,35 @@ export default function ContactPage() {
                         {/* Email */}
                         <div>
                           <label className="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">
-                            Email Address <span className="text-gold">*</span>
+                            Email Address <span className="text-stone font-normal normal-case tracking-normal">(optional)</span>
                           </label>
                           <input
                             type="email"
                             name="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            maxLength={100}
                             value={formData.email}
                             onChange={handleChange}
-                            required
+                            onBlur={() => {
+                              if (formData.email && !isValidEmail(formData.email)) {
+                                setEmailError(EMAIL_ERROR);
+                              }
+                            }}
+                            aria-invalid={emailError ? true : undefined}
+                            aria-describedby={emailError ? "email-error" : undefined}
                             placeholder="you@example.com"
-                            className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors"
+                            className={`w-full px-4 py-3 rounded-xl border bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 transition-colors ${
+                              emailError
+                                ? "border-red-400 focus:ring-red-200 focus:border-red-500"
+                                : "border-cream-300 focus:ring-brand/30 focus:border-brand"
+                            }`}
                           />
+                          {emailError && (
+                            <p id="email-error" role="alert" className="mt-1.5 text-xs text-red-700">
+                              {emailError}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -239,16 +407,35 @@ export default function ContactPage() {
                         {/* Phone */}
                         <div>
                           <label className="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">
-                            Phone Number
+                            Phone Number <span className="text-gold">*</span>
                           </label>
                           <input
                             type="tel"
                             name="phone"
+                            inputMode="numeric"
+                            autoComplete="tel-national"
                             value={formData.phone}
                             onChange={handleChange}
-                            placeholder="+94 7XX XXX XXX"
-                            className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors"
+                            onBlur={() => {
+                              if (formData.phone && !isValidSriLankanPhone(formData.phone)) {
+                                setPhoneError(PHONE_ERROR);
+                              }
+                            }}
+                            required
+                            aria-invalid={phoneError ? true : undefined}
+                            aria-describedby={phoneError ? "phone-error" : undefined}
+                            placeholder="0771234567"
+                            className={`w-full px-4 py-3 rounded-xl border bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 transition-colors ${
+                              phoneError
+                                ? "border-red-400 focus:ring-red-200 focus:border-red-500"
+                                : "border-cream-300 focus:ring-brand/30 focus:border-brand"
+                            }`}
                           />
+                          {phoneError && (
+                            <p id="phone-error" role="alert" className="mt-1.5 text-xs text-red-700">
+                              {phoneError}
+                            </p>
+                          )}
                         </div>
 
                         {/* Interest */}
@@ -281,12 +468,48 @@ export default function ContactPage() {
                           name="message"
                           value={formData.message}
                           onChange={handleChange}
+                          maxLength={MESSAGE_MAX}
+                          aria-describedby="message-count"
                           required
                           rows={5}
                           placeholder="Tell us about your project — room size, furniture you need, timeline, or anything else that helps us understand what you're looking for."
                           className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream text-charcoal text-sm placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors resize-none"
                         />
+                        <p
+                          id="message-count"
+                          className={`mt-1 text-right text-[11px] ${
+                            formData.message.length >= MESSAGE_MAX ? "text-red-700" : "text-stone"
+                          }`}
+                        >
+                          {formData.message.length.toLocaleString("en-US")} / {MESSAGE_MAX.toLocaleString("en-US")}
+                        </p>
                       </div>
+
+                      {submitError && (
+                        <div
+                          role="alert"
+                          className="flex gap-3 items-start p-4 rounded-xl border border-red-200 bg-red-50 text-sm text-red-800"
+                        >
+                          <AlertCircle size={18} className="flex-shrink-0 mt-0.5" aria-hidden="true" />
+                          <p>
+                            Sorry, your message couldn&apos;t be sent. Please try again,
+                            or{" "}
+                            <a
+                              href={buildWhatsAppUrl("/contact")}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold underline"
+                            >
+                              message us on WhatsApp
+                            </a>{" "}
+                            or call{" "}
+                            <a href={PHONE_TEL} className="font-semibold underline">
+                              {PHONE_DISPLAY}
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      )}
 
                       <button
                         type="submit"
@@ -334,32 +557,33 @@ export default function ContactPage() {
                     <Clock size={16} className="text-brand" />
                   </div>
                   <h3 className="font-serif text-base font-semibold text-charcoal">
-                    Showroom Hours
+                    Opening Hours
                   </h3>
                 </div>
-                <div className="space-y-2.5">
-                  {[
-                    { day: "Monday – Friday", hours: "9:00 am – 6:00 pm" },
-                    { day: "Saturday", hours: "9:00 am – 4:00 pm" },
-                    { day: "Sunday", hours: "Closed" },
-                  ].map(({ day, hours }) => (
-                    <div
-                      key={day}
-                      className="flex justify-between items-center text-sm border-b border-cream-200 pb-2.5 last:border-none last:pb-0"
-                    >
-                      <span className="text-stone">{day}</span>
-                      <span
-                        className={`font-medium ${
-                          hours === "Closed"
-                            ? "text-stone/50"
-                            : "text-charcoal"
-                        }`}
-                      >
-                        {hours}
-                      </span>
+                {[OPENING_HOURS.kandana, OPENING_HOURS.piliyandala].map((place) => (
+                  <div key={place.label} className="mb-5 last:mb-0">
+                    <div className="text-xs uppercase tracking-widest font-semibold text-brand mb-2">
+                      {place.label}
                     </div>
-                  ))}
-                </div>
+                    <div className="space-y-2.5">
+                      {place.rows.map(({ day, hours }) => (
+                        <div
+                          key={day}
+                          className="flex justify-between items-center text-sm border-b border-cream-200 pb-2.5 last:border-none last:pb-0"
+                        >
+                          <span className="text-stone">{day}</span>
+                          <span
+                            className={`font-medium ${
+                              hours === "Closed" ? "text-stone/50" : "text-charcoal"
+                            }`}
+                          >
+                            {hours}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
                 <div className="mt-5 pt-4 border-t border-cream-200">
                   <p className="text-xs text-stone leading-relaxed">
                     Walk-ins welcome. For a dedicated design session, we
@@ -379,7 +603,7 @@ export default function ContactPage() {
                 Prefer to browse first?
               </h2>
               <p className="text-brand-100 text-sm">
-                Explore our full range across six furniture categories before
+                Explore our full range across seven furniture categories before
                 reaching out.
               </p>
             </div>

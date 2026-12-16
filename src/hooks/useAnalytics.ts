@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { getAnalyticsInstance } from "@/lib/firebase";
 import { logEvent } from "firebase/analytics";
+import { trackMetaPixel } from "@/lib/metaPixel";
 
 // Custom hook for Firebase Analytics
 export const useAnalytics = () => {
@@ -37,6 +38,7 @@ export const useAnalytics = () => {
   // Function to track contact form submissions
   const trackContactFormSubmission = useCallback(
     (method: string = "contact_form") => {
+      trackMetaPixel("Lead", { content_name: method });
       const analytics = getAnalyticsInstance();
       if (analytics) {
         logEvent(analytics, "contact", {
