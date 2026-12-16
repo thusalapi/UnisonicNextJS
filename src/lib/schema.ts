@@ -1,4 +1,5 @@
 import { Organization, LocalBusiness, WebSite } from "schema-dts";
+import { LANDLINE_E164, PHONE_E164 } from "./contact";
 
 export const organizationSchema: Organization = {
   "@type": "Organization",
@@ -10,7 +11,13 @@ export const organizationSchema: Organization = {
     "Premium custom furniture design and manufacturing company in Sri Lanka since 1995",
   foundingDate: "1995",
   email: "unisonic.enquiries@gmail.com",
-  telephone: "+94777878663",
+  // The mobile (calls and WhatsApp) is the main number for customers, as on the
+  // Google Maps listing; the office landline is listed as a second contact.
+  telephone: PHONE_E164,
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: PHONE_E164, contactType: "sales", areaServed: "LK" },
+    { "@type": "ContactPoint", telephone: LANDLINE_E164, contactType: "customer service", areaServed: "LK" },
+  ],
   address: [
     {
       "@type": "PostalAddress",
@@ -21,9 +28,9 @@ export const organizationSchema: Organization = {
     },
     {
       "@type": "PostalAddress",
-      streetAddress: "246, Negombo Road",
+      streetAddress: "314, Colombo Road",
       addressLocality: "Kandana",
-      addressRegion: "Negombo",
+      addressRegion: "Western Province",
       addressCountry: "LK",
       name: "Unisonic Interior Solutions - Kandana",
     },
@@ -42,12 +49,13 @@ export const localBusinessSchema: LocalBusiness = {
   description:
     "Custom furniture design, office furniture, home furniture, pantry cupboards, and interior design services in Sri Lanka",
   url: "https://unisonic.lk",
-  telephone: "+94777878663",
+  telephone: PHONE_E164,
   email: "unisonic.enquiries@gmail.com",
   priceRange: "$$",
   paymentAccepted: "Cash, Credit Card, Bank Transfer",
   currenciesAccepted: "LKR",
-  openingHours: ["Mo-Fr 09:00-18:00", "Sa 09:00-16:00"],
+  // Piliyandala office (this listing's address)
+  openingHours: ["Mo-Fr 08:30-17:30"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "173A, Siddamulla",

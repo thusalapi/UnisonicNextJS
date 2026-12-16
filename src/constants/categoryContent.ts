@@ -17,7 +17,7 @@ export const categoryContent: Record<string, CategoryContent> = {
   "pantry-cupboard": {
     heading: "Pantry Cupboards in Sri Lanka",
     intro:
-      "Custom kitchen pantry cupboards designed and built in our Piliyandala workshop since 1995. Tall pantry units, pull-out pantries and base cabinets made to fit your kitchen, with delivery and installation island-wide.",
+      "Custom kitchen pantry cupboards designed and built in our Piliyandala workshop since 1995. Tall pantry units, pull-out pantries and base cabinets made to fit your kitchen, with delivery and installation in the Colombo District (other areas on request).",
     sections: [
       {
         title: "Pantry cupboard designs we build",
@@ -45,12 +45,12 @@ export const categoryContent: Record<string, CategoryContent> = {
       {
         question: "Do you sell ready-made pantry cupboards?",
         answer:
-          "You can see finished pantry cupboards at our Piliyandala showroom. Because kitchens vary so much, we build each pantry to your exact measurements so it fits perfectly.",
+          "Because kitchens vary so much, we build each pantry to your exact measurements so it fits perfectly. Visit our Kandana showroom to see our finishes and workmanship.",
       },
       {
         question: "Do you deliver and install outside Colombo?",
         answer:
-          "Yes. We deliver and install pantry cupboards island-wide, including Colombo, Piliyandala, Negombo and Kandy.",
+          "We deliver and install within the Colombo District. For other areas, such as Negombo or Kandy, we can arrange delivery and installation on request — just ask when you get your quote.",
       },
       {
         question: "Can I get a wooden-look pantry cupboard?",
@@ -58,9 +58,9 @@ export const categoryContent: Record<string, CategoryContent> = {
           "Yes. Our high-pressure laminate finishes include many woodgrain textures, giving the look of wood with a surface that is easy to clean and resists moisture.",
       },
       {
-        question: "Where is your pantry cupboard showroom?",
+        question: "Where is your showroom?",
         answer:
-          "Our showroom and workshop are at 173A, Siddamulla, Piliyandala, Sri Lanka, with easy access from Colombo.",
+          "Our main showroom is at 314, Colombo Road, Kandana. Pantry cupboards are built at our office and workshop, 173A, Siddamulla, Piliyandala, which you're welcome to visit too.",
       },
     ],
   },

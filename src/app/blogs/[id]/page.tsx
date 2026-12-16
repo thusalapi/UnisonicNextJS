@@ -21,11 +21,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const post = blogPosts.find((p) => p.id === Number(params.id));
   if (!post) return {};
+  const seoTitle = post.seoTitle ?? post.title;
   return {
-    title: post.title,
+    // Absolute: the blogs layout does not pass on the site-wide "Unisonic | ..." template
+    title: { absolute: `${seoTitle} | Unisonic` },
     description: post.excerpt,
     openGraph: {
-      title: post.title,
+      title: seoTitle,
       description: post.excerpt,
       type: "article",
       url: `https://unisonic.lk/blogs/${post.id}`,
@@ -35,7 +37,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: seoTitle,
       description: post.excerpt,
       images: [post.image],
     },

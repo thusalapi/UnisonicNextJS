@@ -19,11 +19,17 @@ const DynamicPageViewTracker = dynamic(
   }
 );
 
+const DynamicMetaPixel = dynamic(() => import("@/components/MetaPixel"), {
+  ssr: false,
+  loading: () => null,
+});
+
 export default function AnalyticsProvider() {
   return (
     <>
       <DynamicFirebaseAnalytics />
       <DynamicPageViewTracker />
+      <DynamicMetaPixel />
     </>
   );
 }

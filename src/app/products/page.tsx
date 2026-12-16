@@ -72,7 +72,7 @@ const COLLECTIONS = [
   },
   {
     name: "Under Staircase Cabinets",
-    slug: "under-stairbase-cabinets",
+    slug: "under-staircase-cabinets",
     description:
       "Clever bespoke cabinetry that transforms unused staircase space.",
     image: stairImg1,
@@ -107,7 +107,7 @@ export default function ProductsPage() {
               Our Collections
             </h1>
             <p className="text-stone mt-3 max-w-xl text-base leading-relaxed">
-              Handcrafted furniture across six categories — each piece designed
+              Handcrafted furniture across seven categories — each piece designed
               with precision and built to last.
             </p>
             <div className="mt-6">
@@ -131,12 +131,12 @@ export default function ProductsPage() {
                 className="group relative bg-white rounded-2xl overflow-hidden border border-cream-300 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
               >
                 {/* Image */}
-                <div className="relative h-60 bg-cream-100 overflow-hidden">
+                <div className="relative h-60 bg-[#E3EADF] overflow-hidden">
                   <Image
                     src={image}
                     alt={name}
                     fill
-                    className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

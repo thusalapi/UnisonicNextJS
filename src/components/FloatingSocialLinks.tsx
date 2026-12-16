@@ -8,8 +8,9 @@ import {
   FACEBOOK_URL,
   LINKEDIN_URL,
   PHONE_TEL,
-  buildWhatsAppUrl,
 } from "@/lib/contact";
+import { getPageWhatsAppUrl } from "@/lib/chatPrompts";
+import { usePageWhatsAppUrl } from "@/lib/pageWhatsApp";
 
 /**
  * Social and contact rail, styled after urbanbooth.lk:
@@ -20,8 +21,8 @@ import {
  * on screen on every page, so it has a subtle dark glass backing to keep the
  * white icons readable on light backgrounds.
  *
- * - Desktop / tablet (521px and wider): vertical rail, right edge, centred.
- * - Phone (520px and narrower): horizontal row, bottom centre.
+ * - 768px and wider: vertical rail, right edge, centred.
+ * - Phones (under 768px): hidden; MobileContactBar shows Call and WhatsApp at the bottom instead.
  *
  * To add Instagram or TikTok later, add an entry to `items`.
  */
@@ -35,7 +36,7 @@ type RailItem = {
 };
 
 const railClass = [
-  "fixed z-40 flex rounded-full bg-charcoal-900/60 backdrop-blur-md shadow-lg ring-1 ring-white/10 p-1",
+  "fixed z-40 hidden md:flex rounded-full bg-charcoal-900/60 backdrop-blur-md shadow-lg ring-1 ring-white/10 p-1",
   // Phone: row at the bottom centre, clear of the iPhone home bar
   "flex-row gap-2 left-1/2 -translate-x-1/2 bottom-[max(0.6rem,env(safe-area-inset-bottom))]",
   // 521px and wider: vertical rail on the right edge, centred
@@ -61,6 +62,7 @@ const iconClass =
 
 export default function FloatingSocialLinks() {
   const pathname = usePathname();
+  const pageWhatsAppUrl = usePageWhatsAppUrl();
 
   const items: RailItem[] = [
     {
@@ -80,7 +82,7 @@ export default function FloatingSocialLinks() {
     {
       key: "whatsapp",
       label: "Chat with Unisonic on WhatsApp (opens in a new tab)",
-      href: buildWhatsAppUrl(pathname),
+      href: pageWhatsAppUrl ?? getPageWhatsAppUrl(pathname),
       icon: FaWhatsapp,
       external: true,
     },

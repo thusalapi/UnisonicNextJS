@@ -1,9 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
+import SeasonalOffersStrip from "@/components/SeasonalOffersStrip";
 import FurnitureCategory from "@/components/FurnitureCategory";
 import ProductCard from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
+import ReviewsSection from "@/components/ReviewsSection";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -23,7 +25,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...generatePageMetadata({
     description:
-      "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving island-wide.",
+      "Transform your space with Unisonic's bespoke furniture solutions. Expert craftsmanship in office, home, and custom furniture design since 1995. Based in Sri Lanka, serving the Colombo District and beyond.",
     path: "/",
     keywords: [
       ...furnitureKeywords.general,
@@ -43,9 +45,9 @@ export const metadata: Metadata = {
 
 const trustItems = [
   { value: "30+", label: "Years of craft" },
-  { value: "6", label: "Collections" },
+  { value: "7", label: "Collections" },
   { value: "100%", label: "Custom built" },
-  { value: "Island-wide", label: "Delivery" },
+  { value: "Colombo District", label: "Delivery & installation" },
 ];
 
 const whyItems = [
@@ -65,13 +67,13 @@ const whyItems = [
     icon: Leaf,
     title: "Sustainable by Default",
     description:
-      "Eco boards, high-pressure laminates, and aluminum frames. Materials chosen for longevity and a lower environmental footprint.",
+      "Eco boards, high-pressure laminates, and powder-coated aluminium and steel frames. Materials chosen for longevity and a lower environmental footprint.",
   },
   {
     icon: Truck,
     title: "Full-Service Installation",
     description:
-      "We deliver, assemble, and position every piece ourselves — island-wide. We don't leave until everything sits exactly right.",
+      "We deliver, assemble and position every piece ourselves within the Colombo District, and can arrange delivery and installation to other areas on request. We don't leave until everything sits exactly right.",
   },
 ];
 
@@ -91,24 +93,21 @@ export default function Home() {
     <>
       <Navbar />
       <HeroSection />
+      <SeasonalOffersStrip />
 
       {/* ── Trust Strip ── */}
       <div className="bg-white border-b border-cream-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-wrap items-center justify-center sm:justify-between gap-y-4">
-            {trustItems.map(({ value, label }, i) => (
-              <div key={label} className="flex items-center gap-4">
-                <div className="text-center">
-                  <div className="font-serif text-2xl font-semibold text-brand leading-none">
-                    {value}
-                  </div>
-                  <div className="text-xs text-stone uppercase tracking-wider mt-0.5">
-                    {label}
-                  </div>
+          {/* 2 x 2 on phones, 4 equal columns on larger screens */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:divide-x md:divide-cream-300">
+            {trustItems.map(({ value, label }) => (
+              <div key={label} className="text-center px-2">
+                <div className="font-serif text-xl sm:text-2xl font-semibold text-brand leading-tight">
+                  {value}
                 </div>
-                {i < trustItems.length - 1 && (
-                  <div className="hidden sm:block h-8 w-px bg-cream-300 ml-4" />
-                )}
+                <div className="text-[11px] sm:text-xs text-stone uppercase tracking-wider mt-1">
+                  {label}
+                </div>
               </div>
             ))}
           </div>
@@ -127,7 +126,7 @@ export default function Home() {
                 Our Craft
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
-                Built across six categories
+                Built across seven categories
               </h2>
             </div>
             <Link
@@ -137,7 +136,7 @@ export default function Home() {
               View all collections <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -189,7 +188,7 @@ export default function Home() {
                 </p>
                 <p>
                   Thirty years later, we&apos;re still doing exactly that —
-                  from our workshop in Piliyandala, crafting across six
+                  from our workshop in Piliyandala, crafting across seven
                   categories for homes and offices from Colombo to the south
                   coast.
                 </p>
@@ -199,7 +198,7 @@ export default function Home() {
               <div className="flex gap-8 mb-8 pt-2">
                 {[
                   { value: "1995", label: "Founded" },
-                  { value: "6", label: "Categories" },
+                  { value: "7", label: "Categories" },
                   { value: "30+", label: "Years" },
                 ].map(({ value, label }) => (
                   <div key={label}>
@@ -294,6 +293,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Customer Reviews ── */}
+      <ReviewsSection />
 
       {/* ── Latest From Blog ── */}
       <section className="bg-cream border-t border-cream-300">

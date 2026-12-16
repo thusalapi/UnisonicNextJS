@@ -8,7 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/private/", "/admin/", "/api/", "/_next/", "*.json$"],
+        // /_next/ holds the site's images, styles and scripts: search engines need them
+        // to see the pages properly, so it stays open to all of them, as it is to Google.
+        disallow: ["/private/", "/admin/", "/api/"],
       },
       {
         userAgent: "Googlebot",

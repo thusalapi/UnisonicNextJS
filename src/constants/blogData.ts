@@ -1,6 +1,8 @@
 export interface BlogPost {
   id: number;
   title: string;
+  /** Shorter title for Google and link previews, when the headline is too long */
+  seoTitle?: string;
   excerpt: string;
   content: string;
   author: string;
@@ -15,6 +17,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 1,
     title: "Crafting a Greener Tomorrow: The Rise of Sustainable Furniture Design",
+    seoTitle: "Sustainable Furniture Design: A Greener Tomorrow",
     excerpt:
       "How eco boards and aluminum frames are changing the way we think about custom furniture — and why Unisonic has built sustainability into every piece we craft.",
     content: `Once upon a time, in the heart of every home, the kitchen whispered tales of delicious creations, warm gatherings, and cherished memories. Today, as we navigate a world that calls for sustainable living, the story of your kitchen can take on a new chapter with an eco-friendly customised pantry cupboard.
@@ -111,6 +114,7 @@ If you're investing in bedroom furniture that you'll use every day for the next 
   {
     id: 3,
     title: "5 Office Furniture Mistakes That Are Killing Your Productivity",
+    seoTitle: "5 Office Furniture Mistakes Killing Productivity",
     excerpt:
       "The difference between a workspace that energises you and one that drains you comes down to the furniture. Here are the five most common mistakes — and how to fix them.",
     content: `The difference between a workspace that energises you and one that drains you often comes down to the furniture. Not in a vague, aesthetic way — but in specific, measurable ways that affect your posture, focus, and output every single day.
@@ -173,6 +177,7 @@ If you're ready to design a workspace that works as hard as you do, we'd love to
   {
     id: 4,
     title: "How to Make Any Room Feel Truly Luxurious Through Furniture Selection",
+    seoTitle: "Make Any Room Feel Luxurious with Furniture",
     excerpt:
       "Luxury isn't about spending more — it's about choosing better. Here's exactly how to select and arrange furniture so your room feels expensive, considered, and effortlessly refined.",
     content: `There's a room that most of us have walked into at some point — a hotel suite, a beautifully designed home, a boutique showroom — and felt something shift. The air feels different. Everything seems to belong exactly where it is. Nothing shouts for attention, yet everything earns it.
@@ -253,6 +258,7 @@ If you're ready to make intentional choices about your interior, we'd be glad to
   {
     id: 5,
     title: "Why Your Furniture Theme Is the Most Important Decision You Haven't Made Yet",
+    seoTitle: "Why Your Furniture Theme Matters Most",
     excerpt:
       "Before you choose a single piece of furniture, you need a theme. Here's why a clear interior style isn't a creative constraint — it's the decision that makes every other decision easier, faster, and better.",
     content: `Most people select furniture the same way: they see something they like, they buy it, then they buy something else they like, then they notice the room feels disjointed and can't explain why.
@@ -340,6 +346,7 @@ If you haven't yet decided on a theme for your space, that conversation is the b
   {
     id: 6,
     title: "Frame Mirrors Are Everywhere Right Now — Here's Exactly Why Gen Z Wants One",
+    seoTitle: "Why Gen Z Loves Frame Mirrors Right Now",
     excerpt:
       "From TikTok bedroom tours to Pinterest mood boards, the frame mirror has become the defining piece of the younger generation's room. We break down why — and what makes a great one.",
     content: `Scroll through any bedroom tour on TikTok. Browse Pinterest's home décor boards. Open Instagram and search "aesthetic room." Within seconds you'll notice something that appears again and again, styled differently in every photo but present in almost all of them: a frame mirror.

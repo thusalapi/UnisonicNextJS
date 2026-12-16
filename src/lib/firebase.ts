@@ -16,9 +16,10 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase only once
-const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
-);
+// Placeholder values copied from .env.example ("your_...") count as not set
+const isSet = (v?: string) => Boolean(v && !v.startsWith("your_"));
+const isFirebaseConfigured =
+  isSet(firebaseConfig.apiKey) && isSet(firebaseConfig.projectId) && isSet(firebaseConfig.appId);
 
 let app: FirebaseApp | null = null;
 if (isFirebaseConfigured) {

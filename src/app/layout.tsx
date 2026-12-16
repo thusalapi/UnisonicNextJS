@@ -5,6 +5,9 @@ import { Analytics } from "@vercel/analytics/next";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingSocialLinks from "@/components/FloatingSocialLinks";
+import MobileContactBar from "@/components/MobileContactBar";
+import PromoBanner from "@/components/PromoBanner";
+import PageLoader from "@/components/PageLoader";
 import LocalSEOStructuredData from "@/components/LocalSEOStructuredData";
 import "./globals.css";
 
@@ -96,7 +99,10 @@ export const metadata: Metadata = {
     creator: "@unisonicfurniture",
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    // Left out while the value is still the "your_..." placeholder from .env.example
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.startsWith("your_")
+      ? undefined
+      : process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   category: "Business",
   classification: "Furniture Design and Manufacturing",
@@ -127,13 +133,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
       >
+        <PageLoader />
         <LocalSEOStructuredData />
+        <PromoBanner />
         {children}
         <FloatingSocialLinks />
+        <MobileContactBar />
         <Analytics />
         <AnalyticsProvider />
         <CookieConsent />

@@ -42,7 +42,7 @@ const config: Config = {
           800: "#2C2C2E",
           900: "#1C1C1E",
         },
-        stone: "#7A7264",
+        stone: "#6B6356", // darker than the old #7A7264 so small text passes contrast (5.5:1 on cream)
         background: "var(--background)",
         foreground: "var(--foreground)",
       },

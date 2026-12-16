@@ -23,11 +23,14 @@ const nextConfig = {
             { source: '/products/living', destination: '/products/living-room', permanent: true },
             { source: '/products/custom', destination: '/products/custom-made', permanent: true },
             { source: '/products/pantry', destination: '/products/pantry-cupboard', permanent: true },
-            { source: '/products/stair', destination: '/products/under-stairbase-cabinets', permanent: true },
-            { source: '/products/under-staircase-cabinets', destination: '/products/under-stairbase-cabinets', permanent: true },
-            { source: '/products/under-staircase-cabinets/:id', destination: '/products/under-stairbase-cabinets/:id', permanent: true },
+            { source: '/products/stair', destination: '/products/under-staircase-cabinets', permanent: true },
+            // Old misspelled URL (still in Google's index) -> correct spelling
+            { source: '/products/under-stairbase-cabinets', destination: '/products/under-staircase-cabinets', permanent: true },
+            { source: '/products/under-stairbase-cabinets/:id', destination: '/products/under-staircase-cabinets/:id', permanent: true },
             { source: '/products/bedroom-wardrobes', destination: '/products/bedroom', permanent: true },
             { source: '/products/children-furniture', destination: '/products/children', permanent: true },
+            // Christmas Sale became Seasonal Offers (keeps ?from=banner and other query strings)
+            { source: '/christmas-sale', destination: '/seasonal-offers', permanent: true },
         ];
     },
 
@@ -71,7 +74,7 @@ const nextConfig = {
                     },
                     {
                         key: 'Content-Security-Policy',
-                        value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.emailjs.com https://vercel.live https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://www.google-analytics.com https://analytics.google.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+                        value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.emailjs.com https://vercel.live https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://www.google-analytics.com https://analytics.google.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://connect.facebook.net https://www.facebook.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com;"
                     }
                 ]
             },

@@ -9,7 +9,7 @@ import ProductCard from "@/components/ProductCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { categories } from "@/constants";
 import { categoryContent } from "@/constants/categoryContent";
-import { getProductsByCategory, sortProducts } from "@/utils/productUtils";
+import { getProductsByCategory, productMatches, sortProducts } from "@/utils/productUtils";
 import { SortOption } from "@/types";
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
@@ -37,9 +37,7 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
     if (searchQuery.trim().length >= 2) {
       const q = searchQuery.toLowerCase();
       filtered = allProducts.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
+        (p) => productMatches(p, q)
       );
     }
     return sortProducts(filtered, sort);
@@ -188,7 +186,7 @@ const CategoryPage = ({ params }: { params: { category: string } }) => {
 
           {/* Product Grid */}
           {displayProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
               {displayProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
