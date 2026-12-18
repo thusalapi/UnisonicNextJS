@@ -26,6 +26,8 @@ type Props = {
   /** Product page only: its price ("" or 0 = price on request) and ready-made WhatsApp link */
   price?: number | string;
   whatsappUrl?: string;
+  /** Product page: its own Seasonal Offer price, when it is set by hand */
+  salePrice?: number;
   /** Combo pages: the price shown is already final; this is the price before the saving */
   wasPrice?: number;
   /** Words after the price, e.g. "for both" */
@@ -174,7 +176,7 @@ function useChatCard(prompt: ChatPrompt | null) {
  *   chat card once per visit whose words fit the page (see lib/chatPrompts.ts).
  *   Calling stays one tap away in the header.
  */
-export default function MobileContactBar({ price, whatsappUrl, wasPrice, priceNote }: Props) {
+export default function MobileContactBar({ price, salePrice, whatsappUrl, wasPrice, priceNote }: Props) {
   const pathname = usePathname();
   const promoActive = usePromotion();
   const forProduct = whatsappUrl !== undefined;
@@ -226,7 +228,7 @@ export default function MobileContactBar({ price, whatsappUrl, wasPrice, priceNo
               promoActive ? (
                 <>
                   <div className="text-[17px] font-bold text-[#B3261E]">
-                    {formatRupees(getSalePrice(price as number | string))}
+                    {formatRupees(salePrice ?? getSalePrice(price as number | string))}
                   </div>
                   <div className="text-[11px] text-stone whitespace-nowrap">
                     <s>{formatRupees(price as number | string)}</s> · to {PROMOTION.endLabelShort}

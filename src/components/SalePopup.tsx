@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { PROMOTION, formatRupees, getSalePrice, isPromotionActive } from "@/lib/promotion";
+import { PROMOTION, formatRupees, salePriceOf, isPromotionActive } from "@/lib/promotion";
 import { products } from "@/constants";
 import tvUnit from "@/assets/images/christmas/sale-tv-unit.webp";
 import wardrobe from "@/assets/images/christmas/sale-wardrobe.webp";
@@ -119,9 +119,9 @@ export default function SalePopup({ itemCount }: { itemCount: number }) {
                   <div className="text-stone">e.g. {example.name}</div>
                   <div className="flex items-baseline justify-center gap-2">
                     <s className="text-stone">{formatRupees(example.price)}</s>
-                    <b className="text-[#B3261E] text-[15px] sm:text-base">{formatRupees(getSalePrice(example.price))}</b>
+                    <b className="text-[#B3261E] text-[15px] sm:text-base">{formatRupees(salePriceOf(example))}</b>
                     <span className="font-bold text-[#7A5A12]">
-                      save {formatRupees(Number(example.price) - getSalePrice(example.price))}
+                      save {formatRupees(Number(example.price) - salePriceOf(example))}
                     </span>
                   </div>
                 </div>

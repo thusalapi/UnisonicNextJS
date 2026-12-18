@@ -6,6 +6,8 @@ import { PROMOTION, formatRupees, getSalePrice } from "@/lib/promotion";
 
 type PriceTagProps = {
   price?: number | string | null;
+  /** The product's own Seasonal Offer price, when it is set by hand */
+  salePrice?: number;
   size?: "card" | "page";
   /** Page size only: show the short sale conditions after the sale line */
   showTerms?: boolean;
@@ -16,7 +18,7 @@ type PriceTagProps = {
  * crossed out, the sale price and the saving in rupees ("You save Rs. ..."),
  * not a percentage badge. "Price on request" items are unchanged.
  */
-export default function PriceTag({ price, size = "card", showTerms = false }: PriceTagProps) {
+export default function PriceTag({ price, salePrice, size = "card", showTerms = false }: PriceTagProps) {
   const promoActive = usePromotion();
 
   if (!price) {
@@ -35,9 +37,10 @@ export default function PriceTag({ price, size = "card", showTerms = false }: Pr
     );
   }
 
-  const sale = formatRupees(getSalePrice(price));
+  const saleValue = salePrice ?? getSalePrice(price);
+  const sale = formatRupees(saleValue);
   const was = formatRupees(price);
-  const saving = formatRupees(Number(price) - getSalePrice(price));
+  const saving = formatRupees(Number(price) - saleValue);
   // The saving, in a gold tag that wears a small Santa hat on its corner
   const youSave = (
     <span

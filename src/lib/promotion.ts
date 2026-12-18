@@ -41,6 +41,11 @@ export function getSalePrice(price: number | string): number {
   return Math.floor((Number(price) * (1 - PROMOTION.percentOff / 100)) / 10) * 10;
 }
 
+/** A product's Seasonal Offer price: its own set price if it has one, otherwise the usual discount. */
+export function salePriceOf(p: { price: number | string; salePrice?: number }): number {
+  return p.salePrice ?? getSalePrice(p.price);
+}
+
 // Fixed "en-US" format so prices always read "Rs. 37,400", whatever the
 // visitor's browser language (and server and browser render the same text)
 export const formatRupees = (price: number | string) =>

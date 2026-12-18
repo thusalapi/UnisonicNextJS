@@ -302,7 +302,7 @@ const Navbar: React.FC = () => {
                               )}
                               {/* Same price display as the product cards: sale price during a promotion */}
                               <div className="text-sm mt-0.5">
-                                <PriceTag price={product.price} />
+                                <PriceTag price={product.price} salePrice={product.salePrice} />
                               </div>
                             </div>
                           </button>

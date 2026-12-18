@@ -186,7 +186,8 @@ const livingRoomProducts: Product[] = [
     id: "living-9",
     code: "WR 004",
     name: "3-Door Wardrobe with Mirror",
-    price: 62750,
+    price: 54500,
+    salePrice: 49000, // Seasonal Offer price set by the showroom
     image: img9,
     category: "bedroom",
     description: `48" x 18" x 72" `,
@@ -462,7 +463,7 @@ const officeProducts: Product[] = [
   {
     id: "office-18",
     code: "OFT 48/24",
-    name: "Office Desk with Hutch",
+    name: "Office Desk with Drawer and Cupboard",
     price: 18820,
     image: officeImg18,
     category: "office",

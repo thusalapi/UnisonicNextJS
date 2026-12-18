@@ -24,7 +24,7 @@ import PriceTag from "@/components/PriceTag";
 import ComboSuggestion from "@/components/ComboSuggestion";
 import MobileContactBar from "@/components/MobileContactBar";
 import { usePromotion } from "@/hooks/usePromotion";
-import { PROMOTION, getSalePrice } from "@/lib/promotion";
+import { PROMOTION, salePriceOf } from "@/lib/promotion";
 
 const formatPrice = (price: number | string) =>
   `Rs. ${Number(price).toLocaleString("en-US")}`;
@@ -109,7 +109,7 @@ export default function ProductPage({
     formatCategory(product.category),
     product.price
       ? promoActive
-        ? `${PROMOTION.priceLabel} price ${formatPrice(getSalePrice(product.price))}, was ${formatPrice(product.price)}`
+        ? `${PROMOTION.priceLabel} price ${formatPrice(salePriceOf(product))}, was ${formatPrice(product.price)}`
         : formatPrice(product.price)
       : null,
     product.description?.trim() || null,
@@ -190,7 +190,7 @@ export default function ProductPage({
 
                 {/* Price, with the sale's conditions in the same line */}
                 <div className="mb-6">
-                  <PriceTag price={product.price} size="page" showTerms />
+                  <PriceTag price={product.price} salePrice={product.salePrice} size="page" showTerms />
                 </div>
 
                 {/* Dimensions (labelled width, depth and height), or a written description */}
@@ -301,7 +301,7 @@ export default function ProductPage({
       </main>
 
       <Footer />
-      <MobileContactBar price={product.price} whatsappUrl={whatsappUrl} />
+      <MobileContactBar price={product.price} salePrice={product.salePrice} whatsappUrl={whatsappUrl} />
     </div>
   );
 }

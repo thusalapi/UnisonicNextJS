@@ -8,17 +8,17 @@ import Snowfall from "./Snowfall";
 import PriceTag from "./PriceTag";
 import { products } from "@/constants";
 import { usePromotion } from "@/hooks/usePromotion";
-import { PROMOTION, formatRupees, getSalePrice } from "@/lib/promotion";
+import { PROMOTION, formatRupees, salePriceOf } from "@/lib/promotion";
 import { bestComboSaving } from "@/lib/combos";
 
 // Offer pieces, biggest saving first
 const saleItems = products
   .filter((p) => Number(p.price) > 0)
-  .sort((a, b) => Number(b.price) - getSalePrice(b.price) - (Number(a.price) - getSalePrice(a.price)));
+  .sort((a, b) => Number(b.price) - salePriceOf(b) - (Number(a.price) - salePriceOf(a)));
 
 // The biggest saving this season, on a single piece or a combo, for the heading ("Save up to Rs. ...")
 const bestSaving = Math.max(
-  saleItems.length ? Number(saleItems[0].price) - getSalePrice(saleItems[0].price) : 0,
+  saleItems.length ? Number(saleItems[0].price) - salePriceOf(saleItems[0]) : 0,
   bestComboSaving
 );
 
@@ -264,7 +264,7 @@ export default function SeasonalOffersStrip() {
                   <div className="p-3">
                     <h3 className="text-sm font-semibold leading-snug line-clamp-2 min-h-[2.5em]">{p.name}</h3>
                     <div className="mt-1">
-                      <PriceTag price={p.price} />
+                      <PriceTag price={p.price} salePrice={p.salePrice} />
                     </div>
                   </div>
                 </Link>
