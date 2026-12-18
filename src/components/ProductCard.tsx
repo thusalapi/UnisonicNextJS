@@ -44,7 +44,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </p>
         )}
         <div className="flex items-center justify-between pt-2 sm:pt-3 border-t border-cream-300">
-          <PriceTag price={product.price} />
+          <PriceTag price={product.price} salePrice={product.salePrice} />
           <span className="hidden sm:flex items-center gap-1 text-brand text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
             View <ArrowRight size={14} />
           </span>

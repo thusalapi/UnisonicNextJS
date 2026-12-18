@@ -7,6 +7,11 @@ export interface Product {
   /** Display name customers see, e.g. "Round Meeting Table". */
   name: string;
   price: number | string;
+  /**
+   * Seasonal Offer price when it is set by hand instead of the usual percentage
+   * off `price` (see salePriceOf in lib/promotion.ts).
+   */
+  salePrice?: number;
   image: StaticImageData;
   category: string;
   description: string;

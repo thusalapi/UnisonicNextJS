@@ -7,13 +7,13 @@ import { FaWhatsapp } from "react-icons/fa";
 import PriceTag from "./PriceTag";
 import { categories, products } from "@/constants";
 import { usePromotion } from "@/hooks/usePromotion";
-import { PROMOTION, getSalePrice } from "@/lib/promotion";
+import { PROMOTION, salePriceOf } from "@/lib/promotion";
 import { buildWhatsAppMessageUrl } from "@/lib/contact";
 
 // Pieces with a listed price, biggest saving first (also the highest prices)
 const picks = products
   .filter((p) => Number(p.price) > 0)
-  .sort((a, b) => Number(b.price) - getSalePrice(b.price) - (Number(a.price) - getSalePrice(a.price)))
+  .sort((a, b) => Number(b.price) - salePriceOf(b) - (Number(a.price) - salePriceOf(a)))
   .slice(0, 4);
 
 const rooms = categories.filter((c) => c.slug !== "all");
@@ -96,7 +96,7 @@ export default function NotFoundContent() {
                 {p.name}
               </h3>
               <div className="mt-1">
-                <PriceTag price={p.price} />
+                <PriceTag price={p.price} salePrice={p.salePrice} />
               </div>
             </div>
           </Link>

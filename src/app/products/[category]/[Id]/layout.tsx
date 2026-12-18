@@ -3,7 +3,7 @@ import { getProductById } from "@/utils/productUtils";
 import { categories } from "@/constants";
 import { generatePageMetadata, furnitureKeywords } from "@/utils/seo";
 import type { Metadata } from "next";
-import { PROMOTION, getSalePrice, isPromotionActive } from "@/lib/promotion";
+import { PROMOTION, salePriceOf, isPromotionActive } from "@/lib/promotion";
 
 export async function generateMetadata({
   params,
@@ -36,7 +36,7 @@ export async function generateMetadata({
   const priceText = !product.price
     ? " Price on request."
     : isPromotionActive()
-      ? ` ${PROMOTION.priceLabel} price ${rupees(getSalePrice(product.price))} (was ${rupees(product.price)}) until ${PROMOTION.endLabel}.`
+      ? ` ${PROMOTION.priceLabel} price ${rupees(salePriceOf(product))} (was ${rupees(product.price)}) until ${PROMOTION.endLabel}.`
       : ` Price: ${rupees(product.price)}.`;
 
   const metadata = generatePageMetadata({

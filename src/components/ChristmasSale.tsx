@@ -14,12 +14,12 @@ import { COMBO_HREF, bestComboSaving, combos } from "@/lib/combos";
 import { products } from "@/constants";
 import { Product } from "@/types";
 import { productLabel } from "@/utils/productUtils";
-import { PROMOTION, formatRupees, getSalePrice, isPromotionActive } from "@/lib/promotion";
+import { PROMOTION, formatRupees, salePriceOf, isPromotionActive } from "@/lib/promotion";
 import { SITE_URL, buildWhatsAppMessageUrl } from "@/lib/contact";
 
 /** Every product with a listed price is in the sale; "Price on request" items are not. */
 const saleItems: Product[] = products.filter((p) => Number(p.price) > 0);
-const saving = (p: Product) => Number(p.price) - getSalePrice(p.price);
+const saving = (p: Product) => Number(p.price) - salePriceOf(p);
 const byBiggestSaving = (a: Product, b: Product) => saving(b) - saving(a);
 
 const formatCategory = (slug: string) =>
@@ -59,7 +59,7 @@ function whatsAppFor(p: Product) {
   const url = `${SITE_URL}/products/${p.category}/${p.id}`;
   return buildWhatsAppMessageUrl(
     `Hi Unisonic, I'm interested in ${productLabel(p)} at the ${PROMOTION.priceLabel} price of ${formatRupees(
-      getSalePrice(p.price)
+      salePriceOf(p)
     )} (was ${formatRupees(p.price)}). Is it available? ${url}`
   );
 }
@@ -92,7 +92,7 @@ function SaleCard({ product, featured }: { product: Product; featured?: boolean 
         </p>
         <div className="flex flex-wrap items-baseline gap-x-2 mt-auto pt-2">
           <span className={`font-serif font-bold text-[#B3261E] ${featured ? "text-2xl" : "text-lg sm:text-xl"}`}>
-            {formatRupees(getSalePrice(product.price))}
+            {formatRupees(salePriceOf(product))}
           </span>
           <s className="text-xs sm:text-sm text-stone" aria-label={`Was ${formatRupees(product.price)}`}>
             {formatRupees(product.price)}
